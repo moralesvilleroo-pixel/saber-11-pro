@@ -1,0 +1,144 @@
+name: Apps (Windows y Android)
+
+# Genera el instalador de Windows (.exe y .msi) y la app de Android (APK de prueba y AAB para Google Play).
+# Se corre a mano desde Actions, en los Pull Requests que tocan las apps y al fusionar en main.
+# Al correr en main (o a mano) publica una Release con enlaces de descarga directa:
+#   https://github.com/<dueño>/<repo>/releases/latest/download/saber11-pro.apk
+#   https://github.com/<dueño>/<repo>/releases/latest/download/saber11-pro-windows.exe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "apps/offline/**"
+      - "apps/desktop/**"
+      - "apps/mobile/**"
+      - "apps/web/src/**"
+      - "banco/lotes/**"
+      - ".github/workflows/apps.yml"
+  pull_request:
+    paths:
+      - "apps/offline/**"
+      - "apps/desktop/**"
+      - "apps/mobile/**"
+      - ".github/workflows/apps.yml"
+
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @icfes/core build
+      - name: Íconos desde apps/web/public/icon.svg
+        run: pnpm --filter @icfes/desktop icons
+      - name: Compilar el instalador
+        run: pnpm --filter @icfes/desktop exec tauri build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: saber11-pro-windows
+          path: |
+            apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
+            apps/desktop/src-tauri/target/release/bundle/msi/*.msi
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    env:
+      S11_VERSION_CODE: ${{ github.run_number }}
+      S11_VERSION_NAME: 0.1.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @icfes/core build
+      - name: Preparar el proyecto Android
+        run: pnpm --filter @icfes/mobile prepare-android
+      - name: APK de prueba (se instala directo en el teléfono)
+        working-directory: apps/mobile/android
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Llave de publicación (solo si los secretos existen)
+        id: llave
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "file=$RUNNER_TEMP/upload.jks" >> "$GITHUB_OUTPUT"
+          else
+            echo "Sin el secreto ANDROID_KEYSTORE_BASE64 no se genera el AAB firmado para Google Play."
+          fi
+      - name: AAB firmado para Google Play
+        if: steps.llave.outputs.file != ''
+        working-directory: apps/mobile/android
+        env:
+          S11_KEYSTORE_FILE: ${{ steps.llave.outputs.file }}
+          S11_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          S11_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          S11_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon bundleRelease
+      - name: Renombrar archivos
+        run: |
+          mkdir -p salida
+          cp apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk "salida/saber11-pro-${S11_VERSION_NAME}-prueba.apk"
+          if [ -f apps/mobile/android/app/build/outputs/bundle/release/app-release.aab ]; then
+            cp apps/mobile/android/app/build/outputs/bundle/release/app-release.aab "salida/saber11-pro-${S11_VERSION_NAME}.aab"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: saber11-pro-android
+          path: salida/*
+          if-no-files-found: error
+
+  publicar:
+    # En los Pull Requests solo se compila; la descarga directa sale de main o de una corrida manual.
+    if: github.event_name != 'pull_request'
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: descargas
+      - name: Nombres fijos para que el enlace de descarga no cambie
+        run: |
+          mkdir -p release
+          cp descargas/saber11-pro-android/*-prueba.apk release/saber11-pro.apk
+          cp descargas/saber11-pro-windows/nsis/*.exe release/saber11-pro-windows.exe
+          cp descargas/saber11-pro-windows/msi/*.msi release/saber11-pro-windows.msi
+          if ls descargas/saber11-pro-android/*.aab >/dev/null 2>&1; then
+            cp descargas/saber11-pro-android/*.aab release/saber11-pro.aab
+          fi
+          ls -la release
+      - name: Publicar la Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v0.1.${{ github.run_number }}
+        run: |
+          gh release create "$TAG" release/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Saber11 Pro $TAG" \
+            --notes "Android: descarga saber11-pro.apk e instálalo (permite instalar apps de origen desconocido). Windows: descarga saber11-pro-windows.exe; si SmartScreen avisa, toca Más información y Ejecutar de todas formas."

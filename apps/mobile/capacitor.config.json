@@ -1,0 +1,9 @@
+{
+  "appId": "co.saber11pro.app",
+  "appName": "Saber11 Pro",
+  "webDir": "../offline/dist",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}
