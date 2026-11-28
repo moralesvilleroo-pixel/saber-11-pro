@@ -14,6 +14,8 @@ Registro vivo. Actualizar al cierre de cada Pull Request.
   copia la web, pone los íconos (desde `apps/web/public/icon.svg`) y agrega versión y firma por variables.
 - `.github/workflows/apps.yml` ("Apps (Windows y Android)"): genera `.exe`/`.msi`, APK de prueba y, si existen
   los secretos `ANDROID_KEYSTORE_*`, el AAB firmado para Google Play.
+- Al fusionar en `main` (o correrlo a mano) el mismo flujo publica una **Release** con nombres fijos, así el
+  enlace de descarga directa no cambia: `releases/latest/download/saber11-pro.apk` y `saber11-pro-windows.exe`.
 - `bankFromLotes.ts`: conversión de lotes a preguntas sin APIs de servidor, compartida por la demo y las apps.
 
 ### Decisiones

@@ -1,9 +1,21 @@
 name: Apps (Windows y Android)
 
 # Genera el instalador de Windows (.exe y .msi) y la app de Android (APK de prueba y AAB para Google Play).
-# Se corre a mano desde Actions, y también en los Pull Requests que tocan las apps.
+# Se corre a mano desde Actions, en los Pull Requests que tocan las apps y al fusionar en main.
+# Al correr en main (o a mano) publica una Release con enlaces de descarga directa:
+#   https://github.com/<dueño>/<repo>/releases/latest/download/saber11-pro.apk
+#   https://github.com/<dueño>/<repo>/releases/latest/download/saber11-pro-windows.exe
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "apps/offline/**"
+      - "apps/desktop/**"
+      - "apps/mobile/**"
+      - "apps/web/src/**"
+      - "banco/lotes/**"
+      - ".github/workflows/apps.yml"
   pull_request:
     paths:
       - "apps/offline/**"
@@ -98,3 +110,35 @@ jobs:
           name: saber11-pro-android
           path: salida/*
           if-no-files-found: error
+
+  publicar:
+    # En los Pull Requests solo se compila; la descarga directa sale de main o de una corrida manual.
+    if: github.event_name != 'pull_request'
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: descargas
+      - name: Nombres fijos para que el enlace de descarga no cambie
+        run: |
+          mkdir -p release
+          cp descargas/saber11-pro-android/*-prueba.apk release/saber11-pro.apk
+          cp descargas/saber11-pro-windows/nsis/*.exe release/saber11-pro-windows.exe
+          cp descargas/saber11-pro-windows/msi/*.msi release/saber11-pro-windows.msi
+          if ls descargas/saber11-pro-android/*.aab >/dev/null 2>&1; then
+            cp descargas/saber11-pro-android/*.aab release/saber11-pro.aab
+          fi
+          ls -la release
+      - name: Publicar la Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v0.1.${{ github.run_number }}
+        run: |
+          gh release create "$TAG" release/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Saber11 Pro $TAG" \
+            --notes "Android: descarga saber11-pro.apk e instálalo (permite instalar apps de origen desconocido). Windows: descarga saber11-pro-windows.exe; si SmartScreen avisa, toca Más información y Ejecutar de todas formas."
