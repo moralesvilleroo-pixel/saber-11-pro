@@ -2,6 +2,46 @@
 
 Registro vivo. Actualizar al cierre de cada Pull Request.
 
+## Tres paletas de color con selector (2026-11-28)
+
+### Hecho
+- Botón **Colores** en la barra superior de la web: elige entre las paletas Enfoque profundo (por defecto),
+  Gamificación y Alto rendimiento, y el modo Sistema, Claro u Oscuro. Se guarda en el navegador
+  (`s11-paleta`, `s11-modo`) y un script corto en `<head>` lo aplica antes de pintar, sin destellos.
+- Los colores viven en `apps/web/src/app/globals.css` como variables por `data-palette` y `data-theme`.
+  Nuevas variables: `--accent` (rachas, gráficos) y `--cta` (botón principal).
+
+### Decisiones
+- Se usan los colores exactos del dueño. Los de estado (éxito, error, advertencia) se oscurecen lo justo,
+  solo cuando se usan como texto, para llegar a contraste 4.5:1. En Gamificación el botón principal usa el teal y el
+  naranja queda para rachas y logros, porque texto blanco sobre ese naranja no se lee bien.
+- Modo oscuro con fondos #0B1120 (Enfoque y Alto rendimiento) y #121212 (Gamificación), con colores desaturados.
+
+### Siguiente paso
+Semanas 5-6 (Prompt 6): instalador de Windows con Tauri v2 y app Android con Expo.
+
+## Preguntas con gráficas: Sociales y Lectura Crítica (2026-11-28)
+
+### Hecho
+- 35 preguntas de Sociales (`2026-11-lote-029-sociales-graficas`) sobre 11 contextos con gráficas: barras,
+  líneas, barras apiladas, mapa esquemático de una cuenca, caricatura de opinión, tablas y debates.
+- 28 preguntas de Lectura Crítica (`2026-11-lote-030-lectura-graficas`): infografías con gráficas,
+  tira cómica, gráfica con eje que no empieza en cero, dos fuentes contrastadas, microrrelato y textos
+  argumentativos y expositivos.
+- **Banco total: 1063 preguntas** (IN 226, CN 220, LC 232, MA 183, SC 202).
+
+### Decisiones
+- El dueño compartió dos guías comerciales escaneadas (Lectura Crítica y Sociales). Se usaron solo como
+  referencia de estilo (casos largos con varios actores, infografías, fuentes contrastadas); ninguna
+  pregunta copia ni parafrasea esas guías. Datos, lugares y personas son ficticios y se dice en el contexto.
+- Nuevo generador de gráficas SVG (barras, líneas, apiladas) de menos de 4 KB, fuera del repo.
+- «Cargar a Supabase» con aplicar falló (run #6) porque el secreto `SUPABASE` tenía la conexión directa
+  (solo IPv6). Debe usar la cadena del Session pooler (`pooler.supabase.com`). El modo probar no se conecta.
+
+### Siguiente paso
+Fusionar este PR, cambiar el secreto `SUPABASE` por la cadena del Session pooler y correr "Cargar a Supabase"
+con aplicar. Después: semanas 5-6 (Prompt 6).
+
 ## Banco de 1000 preguntas - Lectura Crítica y cierre (2026-11-28)
 
 ### Hecho

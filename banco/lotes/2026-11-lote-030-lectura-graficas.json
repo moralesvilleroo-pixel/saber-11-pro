@@ -1,0 +1,1530 @@
+[
+  {
+    "id": "2763c693-6dd4-521b-a183-e772cd505dda",
+    "subject": "LC",
+    "evidence_code": "LC.E1.1",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "Infografía: ¿cuánto dormimos?",
+      "text": "Infografía de una campaña escolar ficticia. Título: «Dormir no es perder el tiempo». Texto de apoyo: «Los expertos recomiendan entre 8 y 10 horas de sueño para adolescentes. Dormir poco afecta la memoria, el ánimo y la atención en clase». Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Horas promedio de sueño por noche entre semana, por grado\" font-family=\"sans-serif\"><title>Horas promedio de sueño por noche entre semana, por grado</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">2.5</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">5</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">7.5</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">10</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><rect x=\"55\" y=\"56\" width=\"20\" height=\"134\" fill=\"#2f6db3\"/><text x=\"66\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">6.°</text><rect x=\"106\" y=\"62\" width=\"20\" height=\"128\" fill=\"#2f6db3\"/><text x=\"117\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">7.°</text><rect x=\"158\" y=\"70\" width=\"20\" height=\"120\" fill=\"#2f6db3\"/><text x=\"169\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">8.°</text><rect x=\"210\" y=\"79\" width=\"20\" height=\"111\" fill=\"#2f6db3\"/><text x=\"221\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">9.°</text><rect x=\"262\" y=\"86\" width=\"20\" height=\"104\" fill=\"#2f6db3\"/><text x=\"272\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">10.°</text><rect x=\"313\" y=\"96\" width=\"20\" height=\"94\" fill=\"#2f6db3\"/><text x=\"324\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">11.°</text></svg>",
+      "table": null
+    },
+    "stem": "Según la infografía, ¿qué grado duerme en promedio menos horas?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Sexto, con casi 9 horas.",
+        "is_correct": false,
+        "distractor_diagnosis": "Toma la barra más alta.",
+        "explanation_feedback": "Incorrecta. Sexto es el que más duerme."
+      },
+      {
+        "label": "B",
+        "text": "Noveno, con unas 7,4 horas.",
+        "is_correct": false,
+        "distractor_diagnosis": "Elige un valor intermedio.",
+        "explanation_feedback": "Incorrecta. Décimo y undécimo duermen menos."
+      },
+      {
+        "label": "C",
+        "text": "Todos duermen lo mismo.",
+        "is_correct": false,
+        "distractor_diagnosis": "No compara las barras.",
+        "explanation_feedback": "Incorrecta. Las barras bajan de forma clara."
+      },
+      {
+        "label": "D",
+        "text": "Undécimo, con poco más de 6 horas.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Es la barra más baja de la gráfica."
+      }
+    ],
+    "estimated_time_seconds": 45
+  },
+  {
+    "id": "f14d262b-8242-5c26-82c0-1df6a5f25699",
+    "subject": "LC",
+    "evidence_code": "LC.E2.5",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "Infografía: ¿cuánto dormimos?",
+      "text": "Infografía de una campaña escolar ficticia. Título: «Dormir no es perder el tiempo». Texto de apoyo: «Los expertos recomiendan entre 8 y 10 horas de sueño para adolescentes. Dormir poco afecta la memoria, el ánimo y la atención en clase». Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Horas promedio de sueño por noche entre semana, por grado\" font-family=\"sans-serif\"><title>Horas promedio de sueño por noche entre semana, por grado</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">2.5</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">5</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">7.5</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">10</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><rect x=\"55\" y=\"56\" width=\"20\" height=\"134\" fill=\"#2f6db3\"/><text x=\"66\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">6.°</text><rect x=\"106\" y=\"62\" width=\"20\" height=\"128\" fill=\"#2f6db3\"/><text x=\"117\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">7.°</text><rect x=\"158\" y=\"70\" width=\"20\" height=\"120\" fill=\"#2f6db3\"/><text x=\"169\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">8.°</text><rect x=\"210\" y=\"79\" width=\"20\" height=\"111\" fill=\"#2f6db3\"/><text x=\"221\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">9.°</text><rect x=\"262\" y=\"86\" width=\"20\" height=\"104\" fill=\"#2f6db3\"/><text x=\"272\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">10.°</text><rect x=\"313\" y=\"96\" width=\"20\" height=\"94\" fill=\"#2f6db3\"/><text x=\"324\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">11.°</text></svg>",
+      "table": null
+    },
+    "stem": "¿Qué relación hay entre la gráfica y el texto de apoyo?",
+    "options": [
+      {
+        "label": "A",
+        "text": "El texto contradice los datos de la gráfica.",
+        "is_correct": false,
+        "distractor_diagnosis": "No relaciona norma y datos.",
+        "explanation_feedback": "Incorrecta. Ambos apuntan al mismo problema."
+      },
+      {
+        "label": "B",
+        "text": "La gráfica muestra que desde 8.° los estudiantes duermen menos de lo recomendado.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. El texto da la norma (8 a 10 h) y la gráfica la compara con la realidad."
+      },
+      {
+        "label": "C",
+        "text": "El texto resume los valores de la gráfica.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde complemento con resumen.",
+        "explanation_feedback": "Incorrecta. El texto no menciona los valores."
+      },
+      {
+        "label": "D",
+        "text": "La gráfica explica las causas del poco sueño.",
+        "is_correct": false,
+        "distractor_diagnosis": "Atribuye a la gráfica algo que no muestra.",
+        "explanation_feedback": "Incorrecta. Solo muestra horas, no causas."
+      }
+    ],
+    "estimated_time_seconds": 70
+  },
+  {
+    "id": "94410382-ff11-5b70-a189-be1d79d626ac",
+    "subject": "LC",
+    "evidence_code": "LC.E3.4",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "Infografía: ¿cuánto dormimos?",
+      "text": "Infografía de una campaña escolar ficticia. Título: «Dormir no es perder el tiempo». Texto de apoyo: «Los expertos recomiendan entre 8 y 10 horas de sueño para adolescentes. Dormir poco afecta la memoria, el ánimo y la atención en clase». Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Horas promedio de sueño por noche entre semana, por grado\" font-family=\"sans-serif\"><title>Horas promedio de sueño por noche entre semana, por grado</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">2.5</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">5</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">7.5</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">10</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><rect x=\"55\" y=\"56\" width=\"20\" height=\"134\" fill=\"#2f6db3\"/><text x=\"66\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">6.°</text><rect x=\"106\" y=\"62\" width=\"20\" height=\"128\" fill=\"#2f6db3\"/><text x=\"117\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">7.°</text><rect x=\"158\" y=\"70\" width=\"20\" height=\"120\" fill=\"#2f6db3\"/><text x=\"169\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">8.°</text><rect x=\"210\" y=\"79\" width=\"20\" height=\"111\" fill=\"#2f6db3\"/><text x=\"221\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">9.°</text><rect x=\"262\" y=\"86\" width=\"20\" height=\"104\" fill=\"#2f6db3\"/><text x=\"272\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">10.°</text><rect x=\"313\" y=\"96\" width=\"20\" height=\"94\" fill=\"#2f6db3\"/><text x=\"324\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">11.°</text></svg>",
+      "table": null
+    },
+    "stem": "¿Para qué usa la campaña el título «Dormir no es perder el tiempo»?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Para describir cómo es una cama cómoda.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa un tema.",
+        "explanation_feedback": "Incorrecta. El tema es el sueño, no la cama."
+      },
+      {
+        "label": "B",
+        "text": "Para refutar una creencia común y convencer de que el sueño es útil.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Niega la idea de que dormir es tiempo desperdiciado."
+      },
+      {
+        "label": "C",
+        "text": "Para narrar la historia de un estudiante.",
+        "is_correct": false,
+        "distractor_diagnosis": "Le asigna una función narrativa.",
+        "explanation_feedback": "Incorrecta. No hay ningún relato."
+      },
+      {
+        "label": "D",
+        "text": "Para dar una cifra exacta de horas de sueño.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde el título con un dato.",
+        "explanation_feedback": "Incorrecta. El título no da cifras."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "3f8ffe43-6676-5dfc-a878-378e98e97b76",
+    "subject": "LC",
+    "evidence_code": "LC.E3.1",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "Infografía: ¿cuánto dormimos?",
+      "text": "Infografía de una campaña escolar ficticia. Título: «Dormir no es perder el tiempo». Texto de apoyo: «Los expertos recomiendan entre 8 y 10 horas de sueño para adolescentes. Dormir poco afecta la memoria, el ánimo y la atención en clase». Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Horas promedio de sueño por noche entre semana, por grado\" font-family=\"sans-serif\"><title>Horas promedio de sueño por noche entre semana, por grado</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">2.5</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">5</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">7.5</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">10</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><rect x=\"55\" y=\"56\" width=\"20\" height=\"134\" fill=\"#2f6db3\"/><text x=\"66\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">6.°</text><rect x=\"106\" y=\"62\" width=\"20\" height=\"128\" fill=\"#2f6db3\"/><text x=\"117\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">7.°</text><rect x=\"158\" y=\"70\" width=\"20\" height=\"120\" fill=\"#2f6db3\"/><text x=\"169\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">8.°</text><rect x=\"210\" y=\"79\" width=\"20\" height=\"111\" fill=\"#2f6db3\"/><text x=\"221\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">9.°</text><rect x=\"262\" y=\"86\" width=\"20\" height=\"104\" fill=\"#2f6db3\"/><text x=\"272\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">10.°</text><rect x=\"313\" y=\"96\" width=\"20\" height=\"94\" fill=\"#2f6db3\"/><text x=\"324\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">11.°</text></svg>",
+      "table": null
+    },
+    "stem": "Un estudiante concluye: «Los de 11.° duermen poco porque son perezosos». ¿Es válida esta conclusión según la infografía?",
+    "options": [
+      {
+        "label": "A",
+        "text": "No, porque la infografía no da información sobre las causas del poco sueño.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. La gráfica muestra cuánto duermen, no por qué."
+      },
+      {
+        "label": "B",
+        "text": "Sí, porque el texto dice que dormir poco es pereza.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa lo que dice el texto.",
+        "explanation_feedback": "Incorrecta. El texto habla de memoria y ánimo."
+      },
+      {
+        "label": "C",
+        "text": "Sí, porque la gráfica muestra que duermen poco.",
+        "is_correct": false,
+        "distractor_diagnosis": "Pasa de un dato a una causa sin pruebas.",
+        "explanation_feedback": "Incorrecta. Duermen poco, pero la causa no aparece."
+      },
+      {
+        "label": "D",
+        "text": "No, porque los de 11.° son los que más duermen.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal la gráfica.",
+        "explanation_feedback": "Incorrecta. Son los que menos duermen."
+      }
+    ],
+    "estimated_time_seconds": 80
+  },
+  {
+    "id": "e15035b7-0c3e-5aeb-bef6-c02cbe430457",
+    "subject": "LC",
+    "evidence_code": "LC.E1.2",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Tira: la noticia viral",
+      "text": "Tira cómica original en tres cuadros.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 160\" role=\"img\" aria-label=\"Tira cómica en tres cuadros sobre una noticia en redes\" font-family=\"sans-serif\"><title>Tira cómica en tres cuadros sobre una noticia en redes</title><rect x=\"5\" y=\"5\" width=\"150\" height=\"150\" fill=\"#fff\" stroke=\"#333\"/><ellipse cx=\"80\" cy=\"38\" rx=\"70\" ry=\"28\" fill=\"#f6f6f6\" stroke=\"#333\"/><text x=\"80\" y=\"35\" font-size=\"10\" text-anchor=\"middle\">¡Mira! Dicen que mañana</text><text x=\"80\" y=\"48\" font-size=\"10\" text-anchor=\"middle\">no hay clase.</text><circle cx=\"80\" cy=\"105\" r=\"18\" fill=\"#ffd9a8\" stroke=\"#333\"/><text x=\"80\" y=\"145\" font-size=\"10\" text-anchor=\"middle\">Tomás</text><rect x=\"160\" y=\"5\" width=\"150\" height=\"150\" fill=\"#fff\" stroke=\"#333\"/><ellipse cx=\"235\" cy=\"38\" rx=\"70\" ry=\"28\" fill=\"#f6f6f6\" stroke=\"#333\"/><text x=\"235\" y=\"35\" font-size=\"10\" text-anchor=\"middle\">¿Quién lo dice?</text><text x=\"235\" y=\"48\" font-size=\"10\" text-anchor=\"middle\">¿El colegio?</text><circle cx=\"235\" cy=\"105\" r=\"18\" fill=\"#ffd9a8\" stroke=\"#333\"/><text x=\"235\" y=\"145\" font-size=\"10\" text-anchor=\"middle\">Lina</text><rect x=\"315\" y=\"5\" width=\"150\" height=\"150\" fill=\"#fff\" stroke=\"#333\"/><ellipse cx=\"390\" cy=\"38\" rx=\"70\" ry=\"28\" fill=\"#f6f6f6\" stroke=\"#333\"/><text x=\"390\" y=\"35\" font-size=\"10\" text-anchor=\"middle\">No sé... lo compartieron</text><text x=\"390\" y=\"48\" font-size=\"10\" text-anchor=\"middle\">3.000 personas.</text><circle cx=\"390\" cy=\"105\" r=\"18\" fill=\"#ffd9a8\" stroke=\"#333\"/><text x=\"390\" y=\"145\" font-size=\"10\" text-anchor=\"middle\">Tomás</text></svg>",
+      "table": null
+    },
+    "stem": "¿Qué noticia comparte Tomás?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Que el colegio cerró para siempre.",
+        "is_correct": false,
+        "distractor_diagnosis": "Exagera la noticia.",
+        "explanation_feedback": "Incorrecta. Solo habla de mañana."
+      },
+      {
+        "label": "B",
+        "text": "Que Lina escribió una noticia falsa.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde los roles.",
+        "explanation_feedback": "Incorrecta. Lina pregunta por la fuente."
+      },
+      {
+        "label": "C",
+        "text": "Que al día siguiente no habrá clase.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Lo dice en el primer cuadro."
+      },
+      {
+        "label": "D",
+        "text": "Que 3.000 personas irán a clase.",
+        "is_correct": false,
+        "distractor_diagnosis": "Malinterpreta la cifra.",
+        "explanation_feedback": "Incorrecta. Son quienes compartieron el mensaje."
+      }
+    ],
+    "estimated_time_seconds": 45
+  },
+  {
+    "id": "ebc9e406-1a48-5681-9257-8ca700292756",
+    "subject": "LC",
+    "evidence_code": "LC.E3.3",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Tira: la noticia viral",
+      "text": "Tira cómica original en tres cuadros.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 160\" role=\"img\" aria-label=\"Tira cómica en tres cuadros sobre una noticia en redes\" font-family=\"sans-serif\"><title>Tira cómica en tres cuadros sobre una noticia en redes</title><rect x=\"5\" y=\"5\" width=\"150\" height=\"150\" fill=\"#fff\" stroke=\"#333\"/><ellipse cx=\"80\" cy=\"38\" rx=\"70\" ry=\"28\" fill=\"#f6f6f6\" stroke=\"#333\"/><text x=\"80\" y=\"35\" font-size=\"10\" text-anchor=\"middle\">¡Mira! Dicen que mañana</text><text x=\"80\" y=\"48\" font-size=\"10\" text-anchor=\"middle\">no hay clase.</text><circle cx=\"80\" cy=\"105\" r=\"18\" fill=\"#ffd9a8\" stroke=\"#333\"/><text x=\"80\" y=\"145\" font-size=\"10\" text-anchor=\"middle\">Tomás</text><rect x=\"160\" y=\"5\" width=\"150\" height=\"150\" fill=\"#fff\" stroke=\"#333\"/><ellipse cx=\"235\" cy=\"38\" rx=\"70\" ry=\"28\" fill=\"#f6f6f6\" stroke=\"#333\"/><text x=\"235\" y=\"35\" font-size=\"10\" text-anchor=\"middle\">¿Quién lo dice?</text><text x=\"235\" y=\"48\" font-size=\"10\" text-anchor=\"middle\">¿El colegio?</text><circle cx=\"235\" cy=\"105\" r=\"18\" fill=\"#ffd9a8\" stroke=\"#333\"/><text x=\"235\" y=\"145\" font-size=\"10\" text-anchor=\"middle\">Lina</text><rect x=\"315\" y=\"5\" width=\"150\" height=\"150\" fill=\"#fff\" stroke=\"#333\"/><ellipse cx=\"390\" cy=\"38\" rx=\"70\" ry=\"28\" fill=\"#f6f6f6\" stroke=\"#333\"/><text x=\"390\" y=\"35\" font-size=\"10\" text-anchor=\"middle\">No sé... lo compartieron</text><text x=\"390\" y=\"48\" font-size=\"10\" text-anchor=\"middle\">3.000 personas.</text><circle cx=\"390\" cy=\"105\" r=\"18\" fill=\"#ffd9a8\" stroke=\"#333\"/><text x=\"390\" y=\"145\" font-size=\"10\" text-anchor=\"middle\">Tomás</text></svg>",
+      "table": null
+    },
+    "stem": "¿Qué actitud valora la tira a través de Lina?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Faltar a clase cuando hay rumores.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa una conclusión.",
+        "explanation_feedback": "Incorrecta. Nadie propone faltar."
+      },
+      {
+        "label": "B",
+        "text": "Desconfiar de todo lo que dice el colegio.",
+        "is_correct": false,
+        "distractor_diagnosis": "Invierte su postura.",
+        "explanation_feedback": "Incorrecta. Ella pregunta si viene del colegio."
+      },
+      {
+        "label": "C",
+        "text": "Compartir rápido todo lo que llega.",
+        "is_correct": false,
+        "distractor_diagnosis": "Atribuye a Lina la actitud de Tomás.",
+        "explanation_feedback": "Incorrecta. Ella duda del mensaje."
+      },
+      {
+        "label": "D",
+        "text": "Verificar la fuente de una información antes de creerla.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Lina pregunta quién lo dice."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "0e0d9ab9-1162-5a04-ae8c-4d5ccf76be90",
+    "subject": "LC",
+    "evidence_code": "LC.E3.4",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Tira: la noticia viral",
+      "text": "Tira cómica original en tres cuadros.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 160\" role=\"img\" aria-label=\"Tira cómica en tres cuadros sobre una noticia en redes\" font-family=\"sans-serif\"><title>Tira cómica en tres cuadros sobre una noticia en redes</title><rect x=\"5\" y=\"5\" width=\"150\" height=\"150\" fill=\"#fff\" stroke=\"#333\"/><ellipse cx=\"80\" cy=\"38\" rx=\"70\" ry=\"28\" fill=\"#f6f6f6\" stroke=\"#333\"/><text x=\"80\" y=\"35\" font-size=\"10\" text-anchor=\"middle\">¡Mira! Dicen que mañana</text><text x=\"80\" y=\"48\" font-size=\"10\" text-anchor=\"middle\">no hay clase.</text><circle cx=\"80\" cy=\"105\" r=\"18\" fill=\"#ffd9a8\" stroke=\"#333\"/><text x=\"80\" y=\"145\" font-size=\"10\" text-anchor=\"middle\">Tomás</text><rect x=\"160\" y=\"5\" width=\"150\" height=\"150\" fill=\"#fff\" stroke=\"#333\"/><ellipse cx=\"235\" cy=\"38\" rx=\"70\" ry=\"28\" fill=\"#f6f6f6\" stroke=\"#333\"/><text x=\"235\" y=\"35\" font-size=\"10\" text-anchor=\"middle\">¿Quién lo dice?</text><text x=\"235\" y=\"48\" font-size=\"10\" text-anchor=\"middle\">¿El colegio?</text><circle cx=\"235\" cy=\"105\" r=\"18\" fill=\"#ffd9a8\" stroke=\"#333\"/><text x=\"235\" y=\"145\" font-size=\"10\" text-anchor=\"middle\">Lina</text><rect x=\"315\" y=\"5\" width=\"150\" height=\"150\" fill=\"#fff\" stroke=\"#333\"/><ellipse cx=\"390\" cy=\"38\" rx=\"70\" ry=\"28\" fill=\"#f6f6f6\" stroke=\"#333\"/><text x=\"390\" y=\"35\" font-size=\"10\" text-anchor=\"middle\">No sé... lo compartieron</text><text x=\"390\" y=\"48\" font-size=\"10\" text-anchor=\"middle\">3.000 personas.</text><circle cx=\"390\" cy=\"105\" r=\"18\" fill=\"#ffd9a8\" stroke=\"#333\"/><text x=\"390\" y=\"145\" font-size=\"10\" text-anchor=\"middle\">Tomás</text></svg>",
+      "table": null
+    },
+    "stem": "¿Qué efecto tiene la respuesta de Tomás en el último cuadro?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Resuelve la duda de Lina con un dato oficial.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde cifra con fuente.",
+        "explanation_feedback": "Incorrecta. 3.000 personas no son una fuente oficial."
+      },
+      {
+        "label": "B",
+        "text": "Demuestra que la noticia es verdadera.",
+        "is_correct": false,
+        "distractor_diagnosis": "Toma el número como prueba.",
+        "explanation_feedback": "Incorrecta. Ese es justamente el error."
+      },
+      {
+        "label": "C",
+        "text": "Explica quién escribió la noticia.",
+        "is_correct": false,
+        "distractor_diagnosis": "Contradice el «No sé».",
+        "explanation_feedback": "Incorrecta. Tomás no sabe la fuente."
+      },
+      {
+        "label": "D",
+        "text": "Muestra con humor que confunde popularidad con veracidad.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Que muchos compartan algo no lo hace cierto."
+      }
+    ],
+    "estimated_time_seconds": 80
+  },
+  {
+    "id": "c2f23d2c-e67e-5087-a394-a6831ffa882e",
+    "subject": "LC",
+    "evidence_code": "LC.E2.4",
+    "component_code": "LC.TXT.CONT.FIL",
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "¿Tenemos el deber de decir siempre la verdad?",
+      "text": "Texto original.\n\nAlgunos filósofos sostienen que mentir está mal en cualquier circunstancia: si aceptamos una sola excepción, la confianza entre las personas se derrumba. Otros piensan que lo correcto depende de las consecuencias: mentir a alguien que busca hacer daño para proteger a un inocente sería, según ellos, lo justo.\n\nAmbas posturas tienen problemas. La primera puede llevarnos a acciones crueles por obedecer una regla. La segunda nos obliga a predecir el futuro, algo que rara vez hacemos bien. Quizá la pregunta no sea si mentir está permitido, sino qué tipo de persona nos volvemos cuando mentimos con facilidad.",
+      "svg": null,
+      "table": null
+    },
+    "stem": "Según el texto, ¿por qué algunos filósofos creen que nunca se debe mentir?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Porque mentir siempre trae malas consecuencias.",
+        "is_correct": false,
+        "distractor_diagnosis": "Mezcla las posturas.",
+        "explanation_feedback": "Incorrecta. Las consecuencias son el criterio de la segunda."
+      },
+      {
+        "label": "B",
+        "text": "Porque nadie puede predecir el futuro.",
+        "is_correct": false,
+        "distractor_diagnosis": "Toma la crítica del autor.",
+        "explanation_feedback": "Incorrecta. Es una objeción a la segunda postura."
+      },
+      {
+        "label": "C",
+        "text": "Porque cualquier excepción destruiría la confianza entre las personas.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Es el argumento de la primera postura."
+      },
+      {
+        "label": "D",
+        "text": "Porque así se protege a los inocentes.",
+        "is_correct": false,
+        "distractor_diagnosis": "Toma el ejemplo de la segunda postura.",
+        "explanation_feedback": "Incorrecta. Ese es el caso a favor de mentir."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "86cb9692-e975-5fef-968c-f7bc5c9c2ff3",
+    "subject": "LC",
+    "evidence_code": "LC.E2.1",
+    "component_code": "LC.TXT.CONT.FIL",
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "¿Tenemos el deber de decir siempre la verdad?",
+      "text": "Texto original.\n\nAlgunos filósofos sostienen que mentir está mal en cualquier circunstancia: si aceptamos una sola excepción, la confianza entre las personas se derrumba. Otros piensan que lo correcto depende de las consecuencias: mentir a alguien que busca hacer daño para proteger a un inocente sería, según ellos, lo justo.\n\nAmbas posturas tienen problemas. La primera puede llevarnos a acciones crueles por obedecer una regla. La segunda nos obliga a predecir el futuro, algo que rara vez hacemos bien. Quizá la pregunta no sea si mentir está permitido, sino qué tipo de persona nos volvemos cuando mentimos con facilidad.",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Cómo está organizado el texto?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Narra una historia y al final da una moraleja.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lo trata como texto narrativo.",
+        "explanation_feedback": "Incorrecta. No hay personajes ni historia."
+      },
+      {
+        "label": "B",
+        "text": "Presenta dos posturas, señala sus problemas y propone otra forma de ver la pregunta.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Así avanzan los tres párrafos."
+      },
+      {
+        "label": "C",
+        "text": "Da una definición y luego enumera ejemplos.",
+        "is_correct": false,
+        "distractor_diagnosis": "Le asigna otra estructura.",
+        "explanation_feedback": "Incorrecta. No es un texto de definición."
+      },
+      {
+        "label": "D",
+        "text": "Defiende una postura y ataca a quien la critica.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ignora que critica las dos.",
+        "explanation_feedback": "Incorrecta. El autor no se queda con ninguna."
+      }
+    ],
+    "estimated_time_seconds": 70
+  },
+  {
+    "id": "05a690e9-020b-5e06-b25e-df5015ab0e0e",
+    "subject": "LC",
+    "evidence_code": "LC.E2.3",
+    "component_code": "LC.TXT.CONT.FIL",
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "¿Tenemos el deber de decir siempre la verdad?",
+      "text": "Texto original.\n\nAlgunos filósofos sostienen que mentir está mal en cualquier circunstancia: si aceptamos una sola excepción, la confianza entre las personas se derrumba. Otros piensan que lo correcto depende de las consecuencias: mentir a alguien que busca hacer daño para proteger a un inocente sería, según ellos, lo justo.\n\nAmbas posturas tienen problemas. La primera puede llevarnos a acciones crueles por obedecer una regla. La segunda nos obliga a predecir el futuro, algo que rara vez hacemos bien. Quizá la pregunta no sea si mentir está permitido, sino qué tipo de persona nos volvemos cuando mentimos con facilidad.",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Qué función cumple la frase «Ambas posturas tienen problemas»?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Da un ejemplo de la primera postura.",
+        "is_correct": false,
+        "distractor_diagnosis": "No identifica la función.",
+        "explanation_feedback": "Incorrecta. Es una evaluación, no un ejemplo."
+      },
+      {
+        "label": "B",
+        "text": "Repite lo que dice la segunda postura.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal la relación.",
+        "explanation_feedback": "Incorrecta. No repite, critica."
+      },
+      {
+        "label": "C",
+        "text": "Resume la conclusión final del texto.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde transición con conclusión.",
+        "explanation_feedback": "Incorrecta. La conclusión llega en la última oración."
+      },
+      {
+        "label": "D",
+        "text": "Introduce la crítica del autor a las dos posturas anteriores.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Marca el paso de la exposición a la evaluación."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "4aa90eaf-d0d6-53ce-82ad-9a6bde43a64d",
+    "subject": "LC",
+    "evidence_code": "LC.E3.1",
+    "component_code": "LC.TXT.CONT.FIL",
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "¿Tenemos el deber de decir siempre la verdad?",
+      "text": "Texto original.\n\nAlgunos filósofos sostienen que mentir está mal en cualquier circunstancia: si aceptamos una sola excepción, la confianza entre las personas se derrumba. Otros piensan que lo correcto depende de las consecuencias: mentir a alguien que busca hacer daño para proteger a un inocente sería, según ellos, lo justo.\n\nAmbas posturas tienen problemas. La primera puede llevarnos a acciones crueles por obedecer una regla. La segunda nos obliga a predecir el futuro, algo que rara vez hacemos bien. Quizá la pregunta no sea si mentir está permitido, sino qué tipo de persona nos volvemos cuando mentimos con facilidad.",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Cuál enunciado es una objeción que el autor hace a la segunda postura?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Hace que la confianza se derrumbe por completo.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde con el argumento de la primera postura.",
+        "explanation_feedback": "Incorrecta. Es un argumento, no una objeción."
+      },
+      {
+        "label": "B",
+        "text": "Acepta la mentira para proteger a un inocente.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde la tesis con su objeción.",
+        "explanation_feedback": "Incorrecta. Eso es lo que la postura defiende."
+      },
+      {
+        "label": "C",
+        "text": "Exige prever consecuencias que casi nunca anticipamos bien.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Lo dice: nos obliga a predecir el futuro."
+      },
+      {
+        "label": "D",
+        "text": "Puede llevar a actos crueles por cumplir una regla.",
+        "is_correct": false,
+        "distractor_diagnosis": "Asigna mal la objeción.",
+        "explanation_feedback": "Incorrecta. Esa crítica es a la primera postura."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "b91810d7-c291-51e8-b4e8-082ecf75bfc3",
+    "subject": "LC",
+    "evidence_code": "LC.E3.2",
+    "component_code": "LC.TXT.CONT.FIL",
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "¿Tenemos el deber de decir siempre la verdad?",
+      "text": "Texto original.\n\nAlgunos filósofos sostienen que mentir está mal en cualquier circunstancia: si aceptamos una sola excepción, la confianza entre las personas se derrumba. Otros piensan que lo correcto depende de las consecuencias: mentir a alguien que busca hacer daño para proteger a un inocente sería, según ellos, lo justo.\n\nAmbas posturas tienen problemas. La primera puede llevarnos a acciones crueles por obedecer una regla. La segunda nos obliga a predecir el futuro, algo que rara vez hacemos bien. Quizá la pregunta no sea si mentir está permitido, sino qué tipo de persona nos volvemos cuando mentimos con facilidad.",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Con cuál enunciado estaría más de acuerdo el autor?",
+    "options": [
+      {
+        "label": "A",
+        "text": "«Mentir nunca está justificado, sin excepción».",
+        "is_correct": false,
+        "distractor_diagnosis": "Le atribuye la primera postura.",
+        "explanation_feedback": "Incorrecta. El autor la critica."
+      },
+      {
+        "label": "B",
+        "text": "«Lo moral no se agota en reglas: también importa el carácter que formamos».",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Coincide con su propuesta final sobre qué persona nos volvemos."
+      },
+      {
+        "label": "C",
+        "text": "«Solo importan los resultados de nuestras acciones».",
+        "is_correct": false,
+        "distractor_diagnosis": "Le atribuye la segunda postura.",
+        "explanation_feedback": "Incorrecta. El autor también la critica."
+      },
+      {
+        "label": "D",
+        "text": "«La verdad y la mentira son lo mismo».",
+        "is_correct": false,
+        "distractor_diagnosis": "Lleva la idea a un extremo.",
+        "explanation_feedback": "Incorrecta. El autor no iguala verdad y mentira."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "b133199f-fbbe-56fa-b2d6-2d847f1329a1",
+    "subject": "LC",
+    "evidence_code": "LC.E1.1",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "Infografía: ¿qué leen los jóvenes?",
+      "text": "Fragmento de una infografía de una biblioteca pública ficticia. Encuesta a 600 jóvenes. Datos ficticios. Nota al pie: «Una persona puede leer en varios formatos; aquí se registra el formato que más usa».",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 130\" role=\"img\" aria-label=\"Formato de lectura más usado por grupo de edad, en porcentaje\" font-family=\"sans-serif\"><title>Formato de lectura más usado por grupo de edad, en porcentaje</title><rect x=\"10\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"23\" y=\"17\" font-size=\"9\">Libro impreso</text><rect x=\"98\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"111\" y=\"17\" font-size=\"9\">Pantalla</text><rect x=\"186\" y=\"8\" width=\"10\" height=\"10\" fill=\"#4a9b5a\"/><text x=\"199\" y=\"17\" font-size=\"9\">Audiolibro</text><rect x=\"274\" y=\"8\" width=\"10\" height=\"10\" fill=\"#b34a6d\"/><text x=\"287\" y=\"17\" font-size=\"9\">No lee</text><text x=\"65\" y=\"44\" font-size=\"10\" text-anchor=\"end\">12-14</text><rect x=\"70\" y=\"30\" width=\"126\" height=\"20\" fill=\"#2f6db3\"/><text x=\"133\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">45 %</text><rect x=\"196\" y=\"30\" width=\"98\" height=\"20\" fill=\"#e08a2c\"/><text x=\"245\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">35 %</text><rect x=\"294\" y=\"30\" width=\"14\" height=\"20\" fill=\"#4a9b5a\"/><rect x=\"308\" y=\"30\" width=\"42\" height=\"20\" fill=\"#b34a6d\"/><text x=\"329\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15 %</text><text x=\"65\" y=\"74\" font-size=\"10\" text-anchor=\"end\">15-17</text><rect x=\"70\" y=\"60\" width=\"84\" height=\"20\" fill=\"#2f6db3\"/><text x=\"112\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">30 %</text><rect x=\"154\" y=\"60\" width=\"134\" height=\"20\" fill=\"#e08a2c\"/><text x=\"221\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">48 %</text><rect x=\"288\" y=\"60\" width=\"20\" height=\"20\" fill=\"#4a9b5a\"/><rect x=\"308\" y=\"60\" width=\"42\" height=\"20\" fill=\"#b34a6d\"/><text x=\"329\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15 %</text><text x=\"65\" y=\"104\" font-size=\"10\" text-anchor=\"end\">18-20</text><rect x=\"70\" y=\"90\" width=\"62\" height=\"20\" fill=\"#2f6db3\"/><text x=\"101\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">22 %</text><rect x=\"132\" y=\"90\" width=\"154\" height=\"20\" fill=\"#e08a2c\"/><text x=\"209\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">55 %</text><rect x=\"286\" y=\"90\" width=\"36\" height=\"20\" fill=\"#4a9b5a\"/><text x=\"304\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">13 %</text><rect x=\"322\" y=\"90\" width=\"28\" height=\"20\" fill=\"#b34a6d\"/><text x=\"336\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">10 %</text></svg>",
+      "table": null
+    },
+    "stem": "En el grupo de 18 a 20 años, ¿qué formato es el más usado?",
+    "options": [
+      {
+        "label": "A",
+        "text": "El audiolibro, con 13 %.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee otro segmento.",
+        "explanation_feedback": "Incorrecta. Es uno de los más pequeños."
+      },
+      {
+        "label": "B",
+        "text": "No lee, con 10 %.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee el último segmento.",
+        "explanation_feedback": "Incorrecta. Es el menor."
+      },
+      {
+        "label": "C",
+        "text": "La pantalla, con 55 %.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Es el segmento más largo de esa fila."
+      },
+      {
+        "label": "D",
+        "text": "El libro impreso, con 22 %.",
+        "is_correct": false,
+        "distractor_diagnosis": "Toma el primer segmento.",
+        "explanation_feedback": "Incorrecta. No es el mayor."
+      }
+    ],
+    "estimated_time_seconds": 45
+  },
+  {
+    "id": "f98de11a-1fa9-53d3-abd6-1d7a7ce5f683",
+    "subject": "LC",
+    "evidence_code": "LC.E2.5",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "Infografía: ¿qué leen los jóvenes?",
+      "text": "Fragmento de una infografía de una biblioteca pública ficticia. Encuesta a 600 jóvenes. Datos ficticios. Nota al pie: «Una persona puede leer en varios formatos; aquí se registra el formato que más usa».",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 130\" role=\"img\" aria-label=\"Formato de lectura más usado por grupo de edad, en porcentaje\" font-family=\"sans-serif\"><title>Formato de lectura más usado por grupo de edad, en porcentaje</title><rect x=\"10\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"23\" y=\"17\" font-size=\"9\">Libro impreso</text><rect x=\"98\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"111\" y=\"17\" font-size=\"9\">Pantalla</text><rect x=\"186\" y=\"8\" width=\"10\" height=\"10\" fill=\"#4a9b5a\"/><text x=\"199\" y=\"17\" font-size=\"9\">Audiolibro</text><rect x=\"274\" y=\"8\" width=\"10\" height=\"10\" fill=\"#b34a6d\"/><text x=\"287\" y=\"17\" font-size=\"9\">No lee</text><text x=\"65\" y=\"44\" font-size=\"10\" text-anchor=\"end\">12-14</text><rect x=\"70\" y=\"30\" width=\"126\" height=\"20\" fill=\"#2f6db3\"/><text x=\"133\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">45 %</text><rect x=\"196\" y=\"30\" width=\"98\" height=\"20\" fill=\"#e08a2c\"/><text x=\"245\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">35 %</text><rect x=\"294\" y=\"30\" width=\"14\" height=\"20\" fill=\"#4a9b5a\"/><rect x=\"308\" y=\"30\" width=\"42\" height=\"20\" fill=\"#b34a6d\"/><text x=\"329\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15 %</text><text x=\"65\" y=\"74\" font-size=\"10\" text-anchor=\"end\">15-17</text><rect x=\"70\" y=\"60\" width=\"84\" height=\"20\" fill=\"#2f6db3\"/><text x=\"112\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">30 %</text><rect x=\"154\" y=\"60\" width=\"134\" height=\"20\" fill=\"#e08a2c\"/><text x=\"221\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">48 %</text><rect x=\"288\" y=\"60\" width=\"20\" height=\"20\" fill=\"#4a9b5a\"/><rect x=\"308\" y=\"60\" width=\"42\" height=\"20\" fill=\"#b34a6d\"/><text x=\"329\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15 %</text><text x=\"65\" y=\"104\" font-size=\"10\" text-anchor=\"end\">18-20</text><rect x=\"70\" y=\"90\" width=\"62\" height=\"20\" fill=\"#2f6db3\"/><text x=\"101\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">22 %</text><rect x=\"132\" y=\"90\" width=\"154\" height=\"20\" fill=\"#e08a2c\"/><text x=\"209\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">55 %</text><rect x=\"286\" y=\"90\" width=\"36\" height=\"20\" fill=\"#4a9b5a\"/><text x=\"304\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">13 %</text><rect x=\"322\" y=\"90\" width=\"28\" height=\"20\" fill=\"#b34a6d\"/><text x=\"336\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">10 %</text></svg>",
+      "table": null
+    },
+    "stem": "¿Qué tendencia muestra la infografía a medida que aumenta la edad?",
+    "options": [
+      {
+        "label": "A",
+        "text": "El audiolibro desaparece en los mayores.",
+        "is_correct": false,
+        "distractor_diagnosis": "Invierte la tendencia.",
+        "explanation_feedback": "Incorrecta. El audiolibro sube."
+      },
+      {
+        "label": "B",
+        "text": "Baja el libro impreso y sube la lectura en pantalla.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. El impreso va de 45 a 22 % y la pantalla de 35 a 55 %."
+      },
+      {
+        "label": "C",
+        "text": "Aumenta la cantidad de jóvenes que no leen.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal el último segmento.",
+        "explanation_feedback": "Incorrecta. Baja de 15 a 10 %."
+      },
+      {
+        "label": "D",
+        "text": "Todos los formatos se mantienen iguales.",
+        "is_correct": false,
+        "distractor_diagnosis": "No compara las filas.",
+        "explanation_feedback": "Incorrecta. Hay cambios claros."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "059a62bf-32e2-5a80-be43-435612b764eb",
+    "subject": "LC",
+    "evidence_code": "LC.E3.5",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "Infografía: ¿qué leen los jóvenes?",
+      "text": "Fragmento de una infografía de una biblioteca pública ficticia. Encuesta a 600 jóvenes. Datos ficticios. Nota al pie: «Una persona puede leer en varios formatos; aquí se registra el formato que más usa».",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 130\" role=\"img\" aria-label=\"Formato de lectura más usado por grupo de edad, en porcentaje\" font-family=\"sans-serif\"><title>Formato de lectura más usado por grupo de edad, en porcentaje</title><rect x=\"10\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"23\" y=\"17\" font-size=\"9\">Libro impreso</text><rect x=\"98\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"111\" y=\"17\" font-size=\"9\">Pantalla</text><rect x=\"186\" y=\"8\" width=\"10\" height=\"10\" fill=\"#4a9b5a\"/><text x=\"199\" y=\"17\" font-size=\"9\">Audiolibro</text><rect x=\"274\" y=\"8\" width=\"10\" height=\"10\" fill=\"#b34a6d\"/><text x=\"287\" y=\"17\" font-size=\"9\">No lee</text><text x=\"65\" y=\"44\" font-size=\"10\" text-anchor=\"end\">12-14</text><rect x=\"70\" y=\"30\" width=\"126\" height=\"20\" fill=\"#2f6db3\"/><text x=\"133\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">45 %</text><rect x=\"196\" y=\"30\" width=\"98\" height=\"20\" fill=\"#e08a2c\"/><text x=\"245\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">35 %</text><rect x=\"294\" y=\"30\" width=\"14\" height=\"20\" fill=\"#4a9b5a\"/><rect x=\"308\" y=\"30\" width=\"42\" height=\"20\" fill=\"#b34a6d\"/><text x=\"329\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15 %</text><text x=\"65\" y=\"74\" font-size=\"10\" text-anchor=\"end\">15-17</text><rect x=\"70\" y=\"60\" width=\"84\" height=\"20\" fill=\"#2f6db3\"/><text x=\"112\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">30 %</text><rect x=\"154\" y=\"60\" width=\"134\" height=\"20\" fill=\"#e08a2c\"/><text x=\"221\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">48 %</text><rect x=\"288\" y=\"60\" width=\"20\" height=\"20\" fill=\"#4a9b5a\"/><rect x=\"308\" y=\"60\" width=\"42\" height=\"20\" fill=\"#b34a6d\"/><text x=\"329\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15 %</text><text x=\"65\" y=\"104\" font-size=\"10\" text-anchor=\"end\">18-20</text><rect x=\"70\" y=\"90\" width=\"62\" height=\"20\" fill=\"#2f6db3\"/><text x=\"101\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">22 %</text><rect x=\"132\" y=\"90\" width=\"154\" height=\"20\" fill=\"#e08a2c\"/><text x=\"209\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">55 %</text><rect x=\"286\" y=\"90\" width=\"36\" height=\"20\" fill=\"#4a9b5a\"/><text x=\"304\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">13 %</text><rect x=\"322\" y=\"90\" width=\"28\" height=\"20\" fill=\"#b34a6d\"/><text x=\"336\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">10 %</text></svg>",
+      "table": null
+    },
+    "stem": "¿Por qué es importante la nota al pie para interpretar los datos?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Porque demuestra que la pantalla es mejor.",
+        "is_correct": false,
+        "distractor_diagnosis": "Saca una valoración que no está.",
+        "explanation_feedback": "Incorrecta. La nota no valora formatos."
+      },
+      {
+        "label": "B",
+        "text": "Indica que un 22 % en impreso no significa que el resto nunca lea en papel.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Solo se registra el formato principal."
+      },
+      {
+        "label": "C",
+        "text": "Porque explica que la encuesta fue a 600 jóvenes.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde la nota con la ficha.",
+        "explanation_feedback": "Incorrecta. Ese dato está en otra parte."
+      },
+      {
+        "label": "D",
+        "text": "Porque dice que los datos son inventados.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde la nota con otra aclaración.",
+        "explanation_feedback": "Incorrecta. La nota trata de los formatos."
+      }
+    ],
+    "estimated_time_seconds": 80
+  },
+  {
+    "id": "8954c62d-0713-5317-8087-ad9a8daf1db0",
+    "subject": "LC",
+    "evidence_code": "LC.E2.4",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "Dos fuentes sobre el uso del celular en clase",
+      "text": "Fuente 1 (columna de opinión): «El celular en el aula es una distracción permanente. Un colegio que lo prohibió mejoró sus notas en un año».\n\nFuente 2 (resumen de un estudio con 40 colegios, datos ficticios):",
+      "svg": null,
+      "table": {
+        "caption": "Promedio en una prueba de lectura (sobre 100)",
+        "headers": [
+          "Política del colegio",
+          "Antes",
+          "Un año después"
+        ],
+        "rows": [
+          [
+            "Prohibición total",
+            "61",
+            "64"
+          ],
+          [
+            "Uso guiado por el docente",
+            "60",
+            "66"
+          ],
+          [
+            "Sin regla",
+            "62",
+            "61"
+          ]
+        ]
+      }
+    },
+    "stem": "Según la tabla, ¿qué política tuvo el mayor aumento?",
+    "options": [
+      {
+        "label": "A",
+        "text": "El uso guiado por el docente, que subió 6 puntos.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Pasa de 60 a 66."
+      },
+      {
+        "label": "B",
+        "text": "No tener regla, que subió 1 punto.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal la fila.",
+        "explanation_feedback": "Incorrecta. Ese grupo bajó de 62 a 61."
+      },
+      {
+        "label": "C",
+        "text": "Todas subieron igual.",
+        "is_correct": false,
+        "distractor_diagnosis": "No calcula las diferencias.",
+        "explanation_feedback": "Incorrecta. Los cambios son distintos."
+      },
+      {
+        "label": "D",
+        "text": "La prohibición total, que subió 3 puntos.",
+        "is_correct": false,
+        "distractor_diagnosis": "Elige el segundo aumento.",
+        "explanation_feedback": "Incorrecta. Es menor que 6."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "cdf72910-a88e-586d-8f77-ba0e71ed4607",
+    "subject": "LC",
+    "evidence_code": "LC.E3.2",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "Dos fuentes sobre el uso del celular en clase",
+      "text": "Fuente 1 (columna de opinión): «El celular en el aula es una distracción permanente. Un colegio que lo prohibió mejoró sus notas en un año».\n\nFuente 2 (resumen de un estudio con 40 colegios, datos ficticios):",
+      "svg": null,
+      "table": {
+        "caption": "Promedio en una prueba de lectura (sobre 100)",
+        "headers": [
+          "Política del colegio",
+          "Antes",
+          "Un año después"
+        ],
+        "rows": [
+          [
+            "Prohibición total",
+            "61",
+            "64"
+          ],
+          [
+            "Uso guiado por el docente",
+            "60",
+            "66"
+          ],
+          [
+            "Sin regla",
+            "62",
+            "61"
+          ]
+        ]
+      }
+    },
+    "stem": "¿Cómo se relaciona la Fuente 2 con la Fuente 1?",
+    "options": [
+      {
+        "label": "A",
+        "text": "La matiza: prohibir ayudó un poco, pero el uso guiado ayudó más.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Los datos de 40 colegios muestran un panorama más amplio."
+      },
+      {
+        "label": "B",
+        "text": "La contradice: prohibir empeora las notas.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal la tabla.",
+        "explanation_feedback": "Incorrecta. La prohibición sí subió 3 puntos."
+      },
+      {
+        "label": "C",
+        "text": "La confirma por completo: prohibir es lo mejor.",
+        "is_correct": false,
+        "distractor_diagnosis": "No compara las filas.",
+        "explanation_feedback": "Incorrecta. Otra política tuvo mejor resultado."
+      },
+      {
+        "label": "D",
+        "text": "No tienen relación porque hablan de temas distintos.",
+        "is_correct": false,
+        "distractor_diagnosis": "No ve el tema común.",
+        "explanation_feedback": "Incorrecta. Ambas tratan el celular en clase."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "4b8b059c-1392-5dcf-9845-aec6c231e4b4",
+    "subject": "LC",
+    "evidence_code": "LC.E3.1",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "Dos fuentes sobre el uso del celular en clase",
+      "text": "Fuente 1 (columna de opinión): «El celular en el aula es una distracción permanente. Un colegio que lo prohibió mejoró sus notas en un año».\n\nFuente 2 (resumen de un estudio con 40 colegios, datos ficticios):",
+      "svg": null,
+      "table": {
+        "caption": "Promedio en una prueba de lectura (sobre 100)",
+        "headers": [
+          "Política del colegio",
+          "Antes",
+          "Un año después"
+        ],
+        "rows": [
+          [
+            "Prohibición total",
+            "61",
+            "64"
+          ],
+          [
+            "Uso guiado por el docente",
+            "60",
+            "66"
+          ],
+          [
+            "Sin regla",
+            "62",
+            "61"
+          ]
+        ]
+      }
+    },
+    "stem": "¿Qué debilidad tiene el argumento de la Fuente 1?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Usa datos de demasiados colegios.",
+        "is_correct": false,
+        "distractor_diagnosis": "Invierte la debilidad.",
+        "explanation_feedback": "Incorrecta. Habla de un solo colegio."
+      },
+      {
+        "label": "B",
+        "text": "Menciona el uso guiado por docentes.",
+        "is_correct": false,
+        "distractor_diagnosis": "Le atribuye información de la Fuente 2.",
+        "explanation_feedback": "Incorrecta. La Fuente 1 no lo menciona."
+      },
+      {
+        "label": "C",
+        "text": "Generaliza a partir del caso de un solo colegio.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Un caso no basta para sacar una regla general."
+      },
+      {
+        "label": "D",
+        "text": "No expresa ninguna opinión.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ignora el tipo de texto.",
+        "explanation_feedback": "Incorrecta. Es una columna de opinión."
+      }
+    ],
+    "estimated_time_seconds": 80
+  },
+  {
+    "id": "a752402b-0c5b-5b71-9565-46de3435a34c",
+    "subject": "LC",
+    "evidence_code": "LC.E1.2",
+    "component_code": "LC.TXT.CONT.LIT",
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "Microrrelato: la ventana",
+      "text": "Texto original.\n\nTodas las tardes, la abuela se sentaba junto a la ventana y le contaba a Mateo lo que veía: un vendedor de mangos, dos perros discutiendo, una nube con forma de barco. Mateo, que no se despegaba del celular, asentía sin mirar. Cuando la abuela se mudó al pueblo, Mateo se sentó en la misma silla. Afuera solo había una pared gris. Entonces entendió que la ventana nunca había sido el paisaje.",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Qué hacía la abuela todas las tardes?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Le contaba a Mateo lo que veía por la ventana.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Lo dice la primera oración."
+      },
+      {
+        "label": "B",
+        "text": "Pintaba la pared gris.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa una acción.",
+        "explanation_feedback": "Incorrecta. No se dice nada de pintar."
+      },
+      {
+        "label": "C",
+        "text": "Vendía mangos en la calle.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde a la abuela con el vendedor.",
+        "explanation_feedback": "Incorrecta. El vendedor era parte de lo que contaba."
+      },
+      {
+        "label": "D",
+        "text": "Miraba el celular con Mateo.",
+        "is_correct": false,
+        "distractor_diagnosis": "Le atribuye la acción de Mateo.",
+        "explanation_feedback": "Incorrecta. El que miraba el celular era Mateo."
+      }
+    ],
+    "estimated_time_seconds": 45
+  },
+  {
+    "id": "f7126ebd-b33d-581a-989e-7fc5a9f7bbd5",
+    "subject": "LC",
+    "evidence_code": "LC.E1.1",
+    "component_code": "LC.TXT.CONT.LIT",
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "Microrrelato: la ventana",
+      "text": "Texto original.\n\nTodas las tardes, la abuela se sentaba junto a la ventana y le contaba a Mateo lo que veía: un vendedor de mangos, dos perros discutiendo, una nube con forma de barco. Mateo, que no se despegaba del celular, asentía sin mirar. Cuando la abuela se mudó al pueblo, Mateo se sentó en la misma silla. Afuera solo había una pared gris. Entonces entendió que la ventana nunca había sido el paisaje.",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Qué significa la frase final «la ventana nunca había sido el paisaje»?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Lo valioso era la mirada y la imaginación de la abuela, no lo que había afuera.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Afuera solo hay una pared; lo demás lo ponía ella."
+      },
+      {
+        "label": "B",
+        "text": "Que Mateo quería mudarse con la abuela al pueblo.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa un deseo.",
+        "explanation_feedback": "Incorrecta. El texto no lo dice."
+      },
+      {
+        "label": "C",
+        "text": "Que la ventana estaba rota desde hacía años.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee de forma literal.",
+        "explanation_feedback": "Incorrecta. No se dice que estuviera rota."
+      },
+      {
+        "label": "D",
+        "text": "Que la pared gris era más bonita que el paisaje.",
+        "is_correct": false,
+        "distractor_diagnosis": "Invierte la valoración.",
+        "explanation_feedback": "Incorrecta. La pared es un contraste triste."
+      }
+    ],
+    "estimated_time_seconds": 75
+  },
+  {
+    "id": "55eec301-dff3-55d2-a46b-c527d8179439",
+    "subject": "LC",
+    "evidence_code": "LC.E2.2",
+    "component_code": "LC.TXT.CONT.LIT",
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "Microrrelato: la ventana",
+      "text": "Texto original.\n\nTodas las tardes, la abuela se sentaba junto a la ventana y le contaba a Mateo lo que veía: un vendedor de mangos, dos perros discutiendo, una nube con forma de barco. Mateo, que no se despegaba del celular, asentía sin mirar. Cuando la abuela se mudó al pueblo, Mateo se sentó en la misma silla. Afuera solo había una pared gris. Entonces entendió que la ventana nunca había sido el paisaje.",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Desde qué voz se narra el relato?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Un narrador que habla con el lector en segunda persona.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa una forma.",
+        "explanation_feedback": "Incorrecta. No se usa «tú»."
+      },
+      {
+        "label": "B",
+        "text": "Un narrador en tercera persona que conoce lo que entiende Mateo.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Narra «Mateo... entendió», desde fuera pero con acceso a su mente."
+      },
+      {
+        "label": "C",
+        "text": "Mateo, en primera persona.",
+        "is_correct": false,
+        "distractor_diagnosis": "No identifica la persona gramatical.",
+        "explanation_feedback": "Incorrecta. Se habla de Mateo en tercera persona."
+      },
+      {
+        "label": "D",
+        "text": "La abuela, en primera persona.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde al personaje con la voz.",
+        "explanation_feedback": "Incorrecta. No hay «yo» en el texto."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "af2cd230-0b2a-570b-bd0d-b3bdad07aaf0",
+    "subject": "LC",
+    "evidence_code": "LC.E3.3",
+    "component_code": "LC.TXT.CONT.LIT",
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "Microrrelato: la ventana",
+      "text": "Texto original.\n\nTodas las tardes, la abuela se sentaba junto a la ventana y le contaba a Mateo lo que veía: un vendedor de mangos, dos perros discutiendo, una nube con forma de barco. Mateo, que no se despegaba del celular, asentía sin mirar. Cuando la abuela se mudó al pueblo, Mateo se sentó en la misma silla. Afuera solo había una pared gris. Entonces entendió que la ventana nunca había sido el paisaje.",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Qué crítica sugiere el relato?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Que las ciudades tienen demasiadas paredes grises.",
+        "is_correct": false,
+        "distractor_diagnosis": "Toma un detalle como tema.",
+        "explanation_feedback": "Incorrecta. La pared es un símbolo."
+      },
+      {
+        "label": "B",
+        "text": "Que los abuelos deben vivir en el pueblo.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa una tesis.",
+        "explanation_feedback": "Incorrecta. La mudanza es un hecho del relato."
+      },
+      {
+        "label": "C",
+        "text": "La falta de atención a quienes queremos por estar absortos en el celular.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Mateo no miraba y solo entiende cuando la abuela ya no está."
+      },
+      {
+        "label": "D",
+        "text": "Que las ventanas son peligrosas.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee de forma literal.",
+        "explanation_feedback": "Incorrecta. No hay ningún peligro."
+      }
+    ],
+    "estimated_time_seconds": 80
+  },
+  {
+    "id": "442adc8a-c551-57a4-981a-92f2e4ccd7de",
+    "subject": "LC",
+    "evidence_code": "LC.E1.1",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "Titular y gráfica sobre reciclaje",
+      "text": "Titular de un portal ficticio: «¡Récord! El reciclaje en la ciudad se dispara». Debajo aparece esta gráfica. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Toneladas recicladas por mes de enero a junio\" font-family=\"sans-serif\"><title>Toneladas recicladas por mes de enero a junio</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">400</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">407.5</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">415</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">422.5</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">430</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><text x=\"50\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Ene</text><text x=\"106\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Feb</text><text x=\"162\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Mar</text><text x=\"218\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Abr</text><text x=\"274\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">May</text><text x=\"330\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Jun</text><polyline points=\"50,140 106,165 162,115 218,130 274,90 330,65\" fill=\"none\" stroke=\"#2f6db3\" stroke-width=\"2\"/></svg>",
+      "table": null
+    },
+    "stem": "Según la gráfica, ¿cuántas toneladas se reciclaron en junio?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Unas 430 toneladas.",
+        "is_correct": false,
+        "distractor_diagnosis": "Toma el máximo del eje.",
+        "explanation_feedback": "Incorrecta. La línea no llega a 430."
+      },
+      {
+        "label": "B",
+        "text": "Unas 410 toneladas.",
+        "is_correct": false,
+        "distractor_diagnosis": "Toma el valor de enero.",
+        "explanation_feedback": "Incorrecta. Es el primer mes."
+      },
+      {
+        "label": "C",
+        "text": "Unas 405 toneladas.",
+        "is_correct": false,
+        "distractor_diagnosis": "Toma el valor de febrero.",
+        "explanation_feedback": "Incorrecta. Es otro mes."
+      },
+      {
+        "label": "D",
+        "text": "Unas 425 toneladas.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Es el último punto de la línea."
+      }
+    ],
+    "estimated_time_seconds": 45
+  },
+  {
+    "id": "a87f0cf0-92a7-5983-a8c1-b734b2f1499d",
+    "subject": "LC",
+    "evidence_code": "LC.E3.4",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "Titular y gráfica sobre reciclaje",
+      "text": "Titular de un portal ficticio: «¡Récord! El reciclaje en la ciudad se dispara». Debajo aparece esta gráfica. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Toneladas recicladas por mes de enero a junio\" font-family=\"sans-serif\"><title>Toneladas recicladas por mes de enero a junio</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">400</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">407.5</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">415</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">422.5</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">430</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><text x=\"50\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Ene</text><text x=\"106\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Feb</text><text x=\"162\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Mar</text><text x=\"218\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Abr</text><text x=\"274\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">May</text><text x=\"330\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Jun</text><polyline points=\"50,140 106,165 162,115 218,130 274,90 330,65\" fill=\"none\" stroke=\"#2f6db3\" stroke-width=\"2\"/></svg>",
+      "table": null
+    },
+    "stem": "¿Qué estrategia usa el portal con el titular?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Cita a una autoridad ambiental.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa una fuente.",
+        "explanation_feedback": "Incorrecta. No hay ninguna cita."
+      },
+      {
+        "label": "B",
+        "text": "Describe con precisión el aumento mostrado.",
+        "is_correct": false,
+        "distractor_diagnosis": "No compara titular y datos.",
+        "explanation_feedback": "Incorrecta. «Se dispara» exagera."
+      },
+      {
+        "label": "C",
+        "text": "Exagera un cambio pequeño para llamar la atención.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. De 410 a 425 es un aumento de menos del 4 %."
+      },
+      {
+        "label": "D",
+        "text": "Critica que el reciclaje haya bajado.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal la gráfica.",
+        "explanation_feedback": "Incorrecta. El reciclaje subió levemente."
+      }
+    ],
+    "estimated_time_seconds": 80
+  },
+  {
+    "id": "88bcfaee-a377-5caf-baf1-1c2895f37b9a",
+    "subject": "LC",
+    "evidence_code": "LC.E3.5",
+    "component_code": "LC.TXT.DISC",
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "Titular y gráfica sobre reciclaje",
+      "text": "Titular de un portal ficticio: «¡Récord! El reciclaje en la ciudad se dispara». Debajo aparece esta gráfica. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Toneladas recicladas por mes de enero a junio\" font-family=\"sans-serif\"><title>Toneladas recicladas por mes de enero a junio</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">400</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">407.5</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">415</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">422.5</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">430</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><text x=\"50\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Ene</text><text x=\"106\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Feb</text><text x=\"162\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Mar</text><text x=\"218\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Abr</text><text x=\"274\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">May</text><text x=\"330\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Jun</text><polyline points=\"50,140 106,165 162,115 218,130 274,90 330,65\" fill=\"none\" stroke=\"#2f6db3\" stroke-width=\"2\"/></svg>",
+      "table": null
+    },
+    "stem": "¿Por qué la gráfica puede dar la impresión de un gran aumento?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Porque el eje no empieza en cero y se amplían diferencias pequeñas.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Si el eje empezara en 0, la línea se vería casi plana."
+      },
+      {
+        "label": "B",
+        "text": "Porque los datos son de otra ciudad.",
+        "is_correct": false,
+        "distractor_diagnosis": "Supone un error sin base.",
+        "explanation_feedback": "Incorrecta. Nada indica otra ciudad."
+      },
+      {
+        "label": "C",
+        "text": "Porque usa colores muy llamativos.",
+        "is_correct": false,
+        "distractor_diagnosis": "Fija la atención en lo decorativo.",
+        "explanation_feedback": "Incorrecta. El color no cambia la escala."
+      },
+      {
+        "label": "D",
+        "text": "Porque muestra demasiados meses.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa un problema.",
+        "explanation_feedback": "Incorrecta. Seis meses no exageran nada."
+      }
+    ],
+    "estimated_time_seconds": 80
+  },
+  {
+    "id": "54e7477e-45bd-50e7-8966-0d5a1e117d9d",
+    "subject": "LC",
+    "evidence_code": "LC.E2.4",
+    "component_code": "LC.TXT.CONT.INF",
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "El regreso de los frailejones",
+      "text": "Texto original.\n\nLos frailejones son plantas del páramo que capturan el agua de la niebla y la liberan lentamente al suelo. Por eso se les llama «fábricas de agua». Durante décadas, la ganadería y los cultivos de papa redujeron su número en varios páramos. Como consecuencia, algunas quebradas que abastecían a pueblos cercanos empezaron a secarse en verano.\n\nEn los últimos años, comunidades campesinas, junto con universidades, han cercado zonas para que los frailejones se recuperen. El proceso es lento: un frailejón puede crecer apenas un centímetro al año.",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Por qué se llama a los frailejones «fábricas de agua»?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Porque los campesinos los cultivan como la papa.",
+        "is_correct": false,
+        "distractor_diagnosis": "Mezcla ideas del texto.",
+        "explanation_feedback": "Incorrecta. La papa es una amenaza para ellos."
+      },
+      {
+        "label": "B",
+        "text": "Porque producen agua a partir del suelo seco.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa un proceso.",
+        "explanation_feedback": "Incorrecta. Capturan agua de la niebla."
+      },
+      {
+        "label": "C",
+        "text": "Porque crecen un centímetro al año.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde dos datos.",
+        "explanation_feedback": "Incorrecta. Eso describe su crecimiento."
+      },
+      {
+        "label": "D",
+        "text": "Porque capturan el agua de la niebla y la liberan poco a poco.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Lo explica la primera oración."
+      }
+    ],
+    "estimated_time_seconds": 50
+  },
+  {
+    "id": "1e874eff-ff5a-56c7-a182-57e55a0a5948",
+    "subject": "LC",
+    "evidence_code": "LC.E2.3",
+    "component_code": "LC.TXT.CONT.INF",
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "El regreso de los frailejones",
+      "text": "Texto original.\n\nLos frailejones son plantas del páramo que capturan el agua de la niebla y la liberan lentamente al suelo. Por eso se les llama «fábricas de agua». Durante décadas, la ganadería y los cultivos de papa redujeron su número en varios páramos. Como consecuencia, algunas quebradas que abastecían a pueblos cercanos empezaron a secarse en verano.\n\nEn los últimos años, comunidades campesinas, junto con universidades, han cercado zonas para que los frailejones se recuperen. El proceso es lento: un frailejón puede crecer apenas un centímetro al año.",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Qué relación hay entre la reducción de frailejones y las quebradas que se secan?",
+    "options": [
+      {
+        "label": "A",
+        "text": "De causa y efecto entre los dos hechos.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. «Como consecuencia» une ambos hechos."
+      },
+      {
+        "label": "B",
+        "text": "De ejemplo y generalización.",
+        "is_correct": false,
+        "distractor_diagnosis": "Le asigna otra relación.",
+        "explanation_feedback": "Incorrecta. No es un caso de algo general."
+      },
+      {
+        "label": "C",
+        "text": "De orden en el tiempo, sin más relación.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ignora la relación causal.",
+        "explanation_feedback": "Incorrecta. El conector expresa consecuencia."
+      },
+      {
+        "label": "D",
+        "text": "De contraste entre dos ideas.",
+        "is_correct": false,
+        "distractor_diagnosis": "No reconoce el conector.",
+        "explanation_feedback": "Incorrecta. No se oponen; uno produce el otro."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "6a348456-9409-5014-85b9-9f2331502cbb",
+    "subject": "LC",
+    "evidence_code": "LC.E3.1",
+    "component_code": "LC.TXT.CONT.INF",
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "El regreso de los frailejones",
+      "text": "Texto original.\n\nLos frailejones son plantas del páramo que capturan el agua de la niebla y la liberan lentamente al suelo. Por eso se les llama «fábricas de agua». Durante décadas, la ganadería y los cultivos de papa redujeron su número en varios páramos. Como consecuencia, algunas quebradas que abastecían a pueblos cercanos empezaron a secarse en verano.\n\nEn los últimos años, comunidades campesinas, junto con universidades, han cercado zonas para que los frailejones se recuperen. El proceso es lento: un frailejón puede crecer apenas un centímetro al año.",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Qué implica el último dato del texto para las comunidades que cercan los páramos?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Que deben sembrar más papa para ayudar al frailejón.",
+        "is_correct": false,
+        "distractor_diagnosis": "Invierte la relación.",
+        "explanation_feedback": "Incorrecta. La papa redujo los frailejones."
+      },
+      {
+        "label": "B",
+        "text": "Que el cercado no sirve para nada.",
+        "is_correct": false,
+        "distractor_diagnosis": "Saca una conclusión opuesta.",
+        "explanation_feedback": "Incorrecta. El texto lo presenta como solución."
+      },
+      {
+        "label": "C",
+        "text": "Que en pocos meses las quebradas volverán a tener agua.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ignora la lentitud del proceso.",
+        "explanation_feedback": "Incorrecta. El texto dice que es lento."
+      },
+      {
+        "label": "D",
+        "text": "Que deben sostener la protección durante muchos años para ver resultados.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Si crecen un centímetro al año, la recuperación es lenta."
+      }
+    ],
+    "estimated_time_seconds": 80
+  }
+]

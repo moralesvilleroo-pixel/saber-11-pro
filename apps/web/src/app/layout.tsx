@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
+import { ThemePicker } from "@/components/ThemePicker";
+import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,14 +17,17 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#1f4fa8" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f131c" },
+    { media: "(prefers-color-scheme: light)", color: "#1D4ED8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1120" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CO">
+    <html lang="es-CO" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+      </head>
       <body className="min-h-dvh">
         <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:p-2">
           Saltar al contenido
@@ -39,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/inicio" className="hover:underline">
                 Mi cuenta
               </Link>
+              <ThemePicker />
             </div>
           </nav>
         </header>
