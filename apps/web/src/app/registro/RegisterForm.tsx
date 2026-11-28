@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { isMinorByBirthYear } from "@/lib/legal";
-import { browserSupabase } from "@/lib/supabase/client";
+import { browserSupabase, connectionErrorMessage } from "@/lib/supabase/client";
 
 export function RegisterForm({ policyVersion }: { policyVersion: string }) {
   const thisYear = new Date().getFullYear();
@@ -30,21 +30,28 @@ export function RegisterForm({ policyVersion }: { policyVersion: string }) {
     }
     if (!accepted) return setError("Debes aceptar la Política de Tratamiento de Datos.");
     setBusy(true);
-    const { error: err } = await browserSupabase().auth.signUp({
-      email: email.trim(),
-      password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/inicio`,
-        data: {
-          display_name: name.trim(),
-          birth_year: birthYear,
-          parent_guardian_email: minor ? guardian.trim() : "",
-          privacy_policy_version: policyVersion,
-          exam_calendar: calendar,
+    let err: { message: string } | null;
+    try {
+      ({ error: err } = await browserSupabase().auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=/inicio`,
+          data: {
+            display_name: name.trim(),
+            birth_year: birthYear,
+            parent_guardian_email: minor ? guardian.trim() : "",
+            privacy_policy_version: policyVersion,
+            exam_calendar: calendar,
+          },
         },
-      },
-    });
-    setBusy(false);
+      }));
+    } catch (e) {
+      setError(connectionErrorMessage(e));
+      return;
+    } finally {
+      setBusy(false);
+    }
     if (err) {
       setError(/registered|exists/i.test(err.message) ? "Ese correo ya tiene una cuenta. Ingresa con él." : err.message);
       return;

@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { browserSupabase } from "@/lib/supabase/client";
+import { browserSupabase, connectionErrorMessage } from "@/lib/supabase/client";
 
 export default function NewPasswordPage() {
   const router = useRouter();
@@ -13,8 +13,14 @@ export default function NewPasswordPage() {
     e.preventDefault();
     if (password.length < 8) return setError("Mínimo 8 caracteres.");
     setBusy(true);
-    const { error: err } = await browserSupabase().auth.updateUser({ password });
-    setBusy(false);
+    let err: { message: string } | null;
+    try {
+      ({ error: err } = await browserSupabase().auth.updateUser({ password }));
+    } catch (e) {
+      return setError(connectionErrorMessage(e));
+    } finally {
+      setBusy(false);
+    }
     if (err) return setError("No se pudo cambiar. Pide un enlace nuevo desde «Ingresar».");
     router.replace("/inicio");
   }
