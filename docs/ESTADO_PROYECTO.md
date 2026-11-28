@@ -2,6 +2,28 @@
 
 Registro vivo. Actualizar al cierre de cada Pull Request.
 
+## Preguntas con gráficas: Sociales y Lectura Crítica (2026-11-28)
+
+### Hecho
+- 35 preguntas de Sociales (`2026-11-lote-029-sociales-graficas`) sobre 11 contextos con gráficas: barras,
+  líneas, barras apiladas, mapa esquemático de una cuenca, caricatura de opinión, tablas y debates.
+- 28 preguntas de Lectura Crítica (`2026-11-lote-030-lectura-graficas`): infografías con gráficas,
+  tira cómica, gráfica con eje que no empieza en cero, dos fuentes contrastadas, microrrelato y textos
+  argumentativos y expositivos.
+- **Banco total: 1063 preguntas** (IN 226, CN 220, LC 232, MA 183, SC 202).
+
+### Decisiones
+- El dueño compartió dos guías comerciales escaneadas (Lectura Crítica y Sociales). Se usaron solo como
+  referencia de estilo (casos largos con varios actores, infografías, fuentes contrastadas); ninguna
+  pregunta copia ni parafrasea esas guías. Datos, lugares y personas son ficticios y se dice en el contexto.
+- Nuevo generador de gráficas SVG (barras, líneas, apiladas) de menos de 4 KB, fuera del repo.
+- «Cargar a Supabase» con aplicar falló (run #6) porque el secreto `SUPABASE` tenía la conexión directa
+  (solo IPv6). Debe usar la cadena del Session pooler (`pooler.supabase.com`). El modo probar no se conecta.
+
+### Siguiente paso
+Fusionar este PR, cambiar el secreto `SUPABASE` por la cadena del Session pooler y correr "Cargar a Supabase"
+con aplicar. Después: semanas 5-6 (Prompt 6).
+
 ## Banco de 1000 preguntas - Lectura Crítica y cierre (2026-11-28)
 
 ### Hecho

@@ -1,0 +1,2089 @@
+[
+  {
+    "id": "ff943873-3ea2-5838-aee1-063e4f733ff1",
+    "subject": "SC",
+    "evidence_code": "SC.E6.1",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Encuesta de movilidad en Villa Clara",
+      "text": "En la ciudad ficticia de Villa Clara se preguntó a 2.000 personas cómo van a su trabajo o lugar de estudio. La alcaldía quiere reducir la congestión y la contaminación. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Medio de transporte usado, en porcentaje, en 2015 y 2025\" font-family=\"sans-serif\"><title>Medio de transporte usado, en porcentaje, en 2015 y 2025</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0 %</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">10 %</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">20 %</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">30 %</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">40 %</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><rect x=\"49\" y=\"78\" width=\"20\" height=\"112\" fill=\"#2f6db3\"/><rect x=\"71\" y=\"92\" width=\"20\" height=\"98\" fill=\"#e08a2c\"/><text x=\"71\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Carro</text><rect x=\"111\" y=\"145\" width=\"20\" height=\"45\" fill=\"#2f6db3\"/><rect x=\"133\" y=\"96\" width=\"20\" height=\"94\" fill=\"#e08a2c\"/><text x=\"133\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Moto</text><rect x=\"173\" y=\"48\" width=\"20\" height=\"142\" fill=\"#2f6db3\"/><rect x=\"195\" y=\"89\" width=\"20\" height=\"101\" fill=\"#e08a2c\"/><text x=\"195\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Bus</text><rect x=\"235\" y=\"171\" width=\"20\" height=\"19\" fill=\"#2f6db3\"/><rect x=\"257\" y=\"156\" width=\"20\" height=\"34\" fill=\"#e08a2c\"/><text x=\"257\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Bici</text><rect x=\"297\" y=\"134\" width=\"20\" height=\"56\" fill=\"#2f6db3\"/><rect x=\"319\" y=\"141\" width=\"20\" height=\"49\" fill=\"#e08a2c\"/><text x=\"319\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">A pie</text><rect x=\"40\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"53\" y=\"17\" font-size=\"9\">2015</text><rect x=\"150\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"163\" y=\"17\" font-size=\"9\">2025</text></svg>",
+      "table": null
+    },
+    "stem": "Según la gráfica, ¿qué medio de transporte tuvo el mayor aumento entre 2015 y 2025?",
+    "options": [
+      {
+        "label": "A",
+        "text": "La moto, que pasó de 12 % a 25 %.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Es el único medio que más que duplicó su participación (+13 puntos)."
+      },
+      {
+        "label": "B",
+        "text": "El bus, que pasó de 27 % a 38 %.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee las barras en el orden contrario.",
+        "explanation_feedback": "Incorrecta. El bus bajó de 38 % a 27 %."
+      },
+      {
+        "label": "C",
+        "text": "El carro, que pasó de 26 % a 30 %.",
+        "is_correct": false,
+        "distractor_diagnosis": "Invierte los años de la leyenda.",
+        "explanation_feedback": "Incorrecta. El carro bajó de 30 % a 26 %."
+      },
+      {
+        "label": "D",
+        "text": "La bicicleta, que pasó de 5 % a 9 %.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde aumento relativo con el mayor aumento en puntos.",
+        "explanation_feedback": "Incorrecta. La bici sube solo 4 puntos."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "819867fc-5941-5519-a928-4c7a61f3eb09",
+    "subject": "SC",
+    "evidence_code": "SC.E6.2",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Encuesta de movilidad en Villa Clara",
+      "text": "En la ciudad ficticia de Villa Clara se preguntó a 2.000 personas cómo van a su trabajo o lugar de estudio. La alcaldía quiere reducir la congestión y la contaminación. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Medio de transporte usado, en porcentaje, en 2015 y 2025\" font-family=\"sans-serif\"><title>Medio de transporte usado, en porcentaje, en 2015 y 2025</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0 %</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">10 %</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">20 %</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">30 %</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">40 %</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><rect x=\"49\" y=\"78\" width=\"20\" height=\"112\" fill=\"#2f6db3\"/><rect x=\"71\" y=\"92\" width=\"20\" height=\"98\" fill=\"#e08a2c\"/><text x=\"71\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Carro</text><rect x=\"111\" y=\"145\" width=\"20\" height=\"45\" fill=\"#2f6db3\"/><rect x=\"133\" y=\"96\" width=\"20\" height=\"94\" fill=\"#e08a2c\"/><text x=\"133\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Moto</text><rect x=\"173\" y=\"48\" width=\"20\" height=\"142\" fill=\"#2f6db3\"/><rect x=\"195\" y=\"89\" width=\"20\" height=\"101\" fill=\"#e08a2c\"/><text x=\"195\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Bus</text><rect x=\"235\" y=\"171\" width=\"20\" height=\"19\" fill=\"#2f6db3\"/><rect x=\"257\" y=\"156\" width=\"20\" height=\"34\" fill=\"#e08a2c\"/><text x=\"257\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Bici</text><rect x=\"297\" y=\"134\" width=\"20\" height=\"56\" fill=\"#2f6db3\"/><rect x=\"319\" y=\"141\" width=\"20\" height=\"49\" fill=\"#e08a2c\"/><text x=\"319\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">A pie</text><rect x=\"40\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"53\" y=\"17\" font-size=\"9\">2015</text><rect x=\"150\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"163\" y=\"17\" font-size=\"9\">2025</text></svg>",
+      "table": null
+    },
+    "stem": "Un concejal propone subir la tarifa del bus para financiar nuevas vías. Según la tendencia de la gráfica, ¿qué efecto es más probable?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Las personas caminarían más y bajaría la contaminación.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ignora la tendencia de la gráfica.",
+        "explanation_feedback": "Incorrecta. Caminar viene bajando, no subiendo."
+      },
+      {
+        "label": "B",
+        "text": "Más personas pasarían del bus a la moto o al carro y aumentaría la congestión.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. El bus ya pierde usuarios frente a la moto; encarecerlo acelera ese cambio."
+      },
+      {
+        "label": "C",
+        "text": "Más personas usarían el bus porque tendría más recursos.",
+        "is_correct": false,
+        "distractor_diagnosis": "Supone que el precio alto atrae usuarios.",
+        "explanation_feedback": "Incorrecta. Una tarifa más alta suele alejar a los usuarios."
+      },
+      {
+        "label": "D",
+        "text": "No habría ningún cambio en la forma de moverse.",
+        "is_correct": false,
+        "distractor_diagnosis": "Desconoce el efecto del precio.",
+        "explanation_feedback": "Incorrecta. Los usuarios responden al costo del transporte."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "d75b560a-9efd-54fe-91ad-68e38c9a507c",
+    "subject": "SC",
+    "evidence_code": "SC.E4.3",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Encuesta de movilidad en Villa Clara",
+      "text": "En la ciudad ficticia de Villa Clara se preguntó a 2.000 personas cómo van a su trabajo o lugar de estudio. La alcaldía quiere reducir la congestión y la contaminación. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Medio de transporte usado, en porcentaje, en 2015 y 2025\" font-family=\"sans-serif\"><title>Medio de transporte usado, en porcentaje, en 2015 y 2025</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0 %</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">10 %</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">20 %</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">30 %</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">40 %</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><rect x=\"49\" y=\"78\" width=\"20\" height=\"112\" fill=\"#2f6db3\"/><rect x=\"71\" y=\"92\" width=\"20\" height=\"98\" fill=\"#e08a2c\"/><text x=\"71\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Carro</text><rect x=\"111\" y=\"145\" width=\"20\" height=\"45\" fill=\"#2f6db3\"/><rect x=\"133\" y=\"96\" width=\"20\" height=\"94\" fill=\"#e08a2c\"/><text x=\"133\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Moto</text><rect x=\"173\" y=\"48\" width=\"20\" height=\"142\" fill=\"#2f6db3\"/><rect x=\"195\" y=\"89\" width=\"20\" height=\"101\" fill=\"#e08a2c\"/><text x=\"195\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Bus</text><rect x=\"235\" y=\"171\" width=\"20\" height=\"19\" fill=\"#2f6db3\"/><rect x=\"257\" y=\"156\" width=\"20\" height=\"34\" fill=\"#e08a2c\"/><text x=\"257\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Bici</text><rect x=\"297\" y=\"134\" width=\"20\" height=\"56\" fill=\"#2f6db3\"/><rect x=\"319\" y=\"141\" width=\"20\" height=\"49\" fill=\"#e08a2c\"/><text x=\"319\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">A pie</text><rect x=\"40\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"53\" y=\"17\" font-size=\"9\">2015</text><rect x=\"150\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"163\" y=\"17\" font-size=\"9\">2025</text></svg>",
+      "table": null
+    },
+    "stem": "Los motociclistas dicen que la moto es la única opción barata y rápida. Los peatones se quejan de motos en los andenes. ¿Qué medida atiende ambas perspectivas?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Eliminar los andenes para ampliar las vías.",
+        "is_correct": false,
+        "distractor_diagnosis": "Empeora el problema de los peatones.",
+        "explanation_feedback": "Incorrecta. Quita el espacio que reclaman los peatones."
+      },
+      {
+        "label": "B",
+        "text": "Permitir que las motos usen los andenes en horas pico.",
+        "is_correct": false,
+        "distractor_diagnosis": "Solo atiende a los motociclistas.",
+        "explanation_feedback": "Incorrecta. Aumenta el riesgo para los peatones."
+      },
+      {
+        "label": "C",
+        "text": "Prohibir la circulación de motos en toda la ciudad.",
+        "is_correct": false,
+        "distractor_diagnosis": "Solo atiende a los peatones.",
+        "explanation_feedback": "Incorrecta. Deja sin transporte a quienes dependen de la moto."
+      },
+      {
+        "label": "D",
+        "text": "Mejorar el bus en rapidez y costo, y hacer cumplir el uso de la vía por las motos.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Ofrece una alternativa barata y rápida, y protege el espacio del peatón."
+      }
+    ],
+    "estimated_time_seconds": 100
+  },
+  {
+    "id": "aa6ed3de-2fed-5680-8963-986b47f3fa86",
+    "subject": "SC",
+    "evidence_code": "SC.E3.2",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Encuesta de movilidad en Villa Clara",
+      "text": "En la ciudad ficticia de Villa Clara se preguntó a 2.000 personas cómo van a su trabajo o lugar de estudio. La alcaldía quiere reducir la congestión y la contaminación. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Medio de transporte usado, en porcentaje, en 2015 y 2025\" font-family=\"sans-serif\"><title>Medio de transporte usado, en porcentaje, en 2015 y 2025</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0 %</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">10 %</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">20 %</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">30 %</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">40 %</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><rect x=\"49\" y=\"78\" width=\"20\" height=\"112\" fill=\"#2f6db3\"/><rect x=\"71\" y=\"92\" width=\"20\" height=\"98\" fill=\"#e08a2c\"/><text x=\"71\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Carro</text><rect x=\"111\" y=\"145\" width=\"20\" height=\"45\" fill=\"#2f6db3\"/><rect x=\"133\" y=\"96\" width=\"20\" height=\"94\" fill=\"#e08a2c\"/><text x=\"133\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Moto</text><rect x=\"173\" y=\"48\" width=\"20\" height=\"142\" fill=\"#2f6db3\"/><rect x=\"195\" y=\"89\" width=\"20\" height=\"101\" fill=\"#e08a2c\"/><text x=\"195\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Bus</text><rect x=\"235\" y=\"171\" width=\"20\" height=\"19\" fill=\"#2f6db3\"/><rect x=\"257\" y=\"156\" width=\"20\" height=\"34\" fill=\"#e08a2c\"/><text x=\"257\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Bici</text><rect x=\"297\" y=\"134\" width=\"20\" height=\"56\" fill=\"#2f6db3\"/><rect x=\"319\" y=\"141\" width=\"20\" height=\"49\" fill=\"#e08a2c\"/><text x=\"319\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">A pie</text><rect x=\"40\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"53\" y=\"17\" font-size=\"9\">2015</text><rect x=\"150\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"163\" y=\"17\" font-size=\"9\">2025</text></svg>",
+      "table": null
+    },
+    "stem": "Un periódico usa la gráfica para afirmar que «la gente de Villa Clara odia el bus». ¿Por qué esa conclusión no está bien sustentada?",
+    "options": [
+      {
+        "label": "A",
+        "text": "La encuesta mide qué medio usan, no lo que sienten por el bus.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Los datos son de uso, no de opinión; las causas del cambio pueden ser otras."
+      },
+      {
+        "label": "B",
+        "text": "Porque las gráficas de barras no sirven para comparar años.",
+        "is_correct": false,
+        "distractor_diagnosis": "Desconfía del formato y no del argumento.",
+        "explanation_feedback": "Incorrecta. Las barras agrupadas sí permiten comparar años."
+      },
+      {
+        "label": "C",
+        "text": "Porque el bus sigue siendo el medio más usado en 2025.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal la gráfica.",
+        "explanation_feedback": "Incorrecta. En 2025 el bus (27 %) está casi igual a carro y moto."
+      },
+      {
+        "label": "D",
+        "text": "Porque la encuesta solo tuvo en cuenta a los conductores.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa un sesgo de la muestra.",
+        "explanation_feedback": "Incorrecta. La encuesta fue a 2.000 personas en general."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "8fcb6a66-896d-56ee-af40-8711b98d435b",
+    "subject": "SC",
+    "evidence_code": "SC.E2.3",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "La cuenca del río Sereno",
+      "text": "El mapa muestra una cuenca ficticia. Río arriba hay una mina de oro; en el centro, cultivos; río abajo, el pueblo San Luis y un resguardo indígena que pesca en el río.\n\nMinero: «La mina da 300 empleos. Sin ella, los jóvenes se van a la ciudad».\nGobernadora del resguardo: «El río es parte de nuestra vida. Desde que llegó la mina, el pescado escasea».\nAlcalde de San Luis: «El agua del acueducto llega turbia. Necesitamos controles».",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Mapa esquemático de la cuenca del río Sereno\" font-family=\"sans-serif\"><title>Mapa esquemático de la cuenca del río Sereno</title><rect width=\"360\" height=\"220\" fill=\"#eef6e8\"/><path d=\"M20,30 C90,60 120,90 170,110 S280,150 345,200\" fill=\"none\" stroke=\"#2f6db3\" stroke-width=\"6\"/><text x=\"30\" y=\"22\" font-size=\"10\">Páramo (nacimiento)</text><rect x=\"60\" y=\"80\" width=\"70\" height=\"35\" fill=\"#c9a66b\"/><text x=\"95\" y=\"102\" font-size=\"9\" text-anchor=\"middle\">Mina</text><rect x=\"180\" y=\"55\" width=\"80\" height=\"35\" fill=\"#9bc78f\"/><text x=\"220\" y=\"77\" font-size=\"9\" text-anchor=\"middle\">Cultivos</text><rect x=\"150\" y=\"150\" width=\"90\" height=\"35\" fill=\"#e0e0e0\"/><text x=\"195\" y=\"172\" font-size=\"9\" text-anchor=\"middle\">Pueblo San Luis</text><rect x=\"270\" y=\"110\" width=\"80\" height=\"30\" fill=\"#f2d6a0\"/><text x=\"310\" y=\"129\" font-size=\"9\" text-anchor=\"middle\">Resguardo</text><text x=\"300\" y=\"212\" font-size=\"9\">→ desemboca</text></svg>",
+      "table": null
+    },
+    "stem": "Según el mapa, ¿por qué el resguardo y el pueblo pueden verse afectados por la mina?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Porque los cultivos están entre la mina y el páramo.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ubica mal los cultivos.",
+        "explanation_feedback": "Incorrecta. Los cultivos están en el centro de la cuenca."
+      },
+      {
+        "label": "B",
+        "text": "Porque el pueblo y el resguardo están en el páramo.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde la ubicación.",
+        "explanation_feedback": "Incorrecta. El páramo es el nacimiento; ellos están abajo."
+      },
+      {
+        "label": "C",
+        "text": "Porque están río abajo y reciben el agua que pasa por la mina.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. La mina está río arriba; lo que vierta baja con la corriente."
+      },
+      {
+        "label": "D",
+        "text": "Porque la mina está dentro del resguardo.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal el mapa.",
+        "explanation_feedback": "Incorrecta. La mina está lejos, río arriba."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "309e0055-95d4-5ecb-9e80-1660b43aa280",
+    "subject": "SC",
+    "evidence_code": "SC.E4.1",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "La cuenca del río Sereno",
+      "text": "El mapa muestra una cuenca ficticia. Río arriba hay una mina de oro; en el centro, cultivos; río abajo, el pueblo San Luis y un resguardo indígena que pesca en el río.\n\nMinero: «La mina da 300 empleos. Sin ella, los jóvenes se van a la ciudad».\nGobernadora del resguardo: «El río es parte de nuestra vida. Desde que llegó la mina, el pescado escasea».\nAlcalde de San Luis: «El agua del acueducto llega turbia. Necesitamos controles».",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Mapa esquemático de la cuenca del río Sereno\" font-family=\"sans-serif\"><title>Mapa esquemático de la cuenca del río Sereno</title><rect width=\"360\" height=\"220\" fill=\"#eef6e8\"/><path d=\"M20,30 C90,60 120,90 170,110 S280,150 345,200\" fill=\"none\" stroke=\"#2f6db3\" stroke-width=\"6\"/><text x=\"30\" y=\"22\" font-size=\"10\">Páramo (nacimiento)</text><rect x=\"60\" y=\"80\" width=\"70\" height=\"35\" fill=\"#c9a66b\"/><text x=\"95\" y=\"102\" font-size=\"9\" text-anchor=\"middle\">Mina</text><rect x=\"180\" y=\"55\" width=\"80\" height=\"35\" fill=\"#9bc78f\"/><text x=\"220\" y=\"77\" font-size=\"9\" text-anchor=\"middle\">Cultivos</text><rect x=\"150\" y=\"150\" width=\"90\" height=\"35\" fill=\"#e0e0e0\"/><text x=\"195\" y=\"172\" font-size=\"9\" text-anchor=\"middle\">Pueblo San Luis</text><rect x=\"270\" y=\"110\" width=\"80\" height=\"30\" fill=\"#f2d6a0\"/><text x=\"310\" y=\"129\" font-size=\"9\" text-anchor=\"middle\">Resguardo</text><text x=\"300\" y=\"212\" font-size=\"9\">→ desemboca</text></svg>",
+      "table": null
+    },
+    "stem": "¿En qué se diferencian las perspectivas del minero y de la gobernadora?",
+    "options": [
+      {
+        "label": "A",
+        "text": "El minero valora el empleo; la gobernadora, el río como base de su vida y cultura.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Cada uno defiende lo que la situación significa para su grupo."
+      },
+      {
+        "label": "B",
+        "text": "Los dos piden que los jóvenes se vayan a la ciudad.",
+        "is_correct": false,
+        "distractor_diagnosis": "Malinterpreta al minero.",
+        "explanation_feedback": "Incorrecta. Él teme que los jóvenes se vayan."
+      },
+      {
+        "label": "C",
+        "text": "Los dos rechazan la mina por la contaminación del agua.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ignora la defensa del empleo del minero.",
+        "explanation_feedback": "Incorrecta. El minero defiende la mina."
+      },
+      {
+        "label": "D",
+        "text": "El minero habla de la pesca y la gobernadora del empleo.",
+        "is_correct": false,
+        "distractor_diagnosis": "Cruza los argumentos.",
+        "explanation_feedback": "Incorrecta. Es al revés."
+      }
+    ],
+    "estimated_time_seconds": 70
+  },
+  {
+    "id": "e6ac3486-dbf6-539f-9d1f-8bb5515e968f",
+    "subject": "SC",
+    "evidence_code": "SC.E4.2",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "La cuenca del río Sereno",
+      "text": "El mapa muestra una cuenca ficticia. Río arriba hay una mina de oro; en el centro, cultivos; río abajo, el pueblo San Luis y un resguardo indígena que pesca en el río.\n\nMinero: «La mina da 300 empleos. Sin ella, los jóvenes se van a la ciudad».\nGobernadora del resguardo: «El río es parte de nuestra vida. Desde que llegó la mina, el pescado escasea».\nAlcalde de San Luis: «El agua del acueducto llega turbia. Necesitamos controles».",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Mapa esquemático de la cuenca del río Sereno\" font-family=\"sans-serif\"><title>Mapa esquemático de la cuenca del río Sereno</title><rect width=\"360\" height=\"220\" fill=\"#eef6e8\"/><path d=\"M20,30 C90,60 120,90 170,110 S280,150 345,200\" fill=\"none\" stroke=\"#2f6db3\" stroke-width=\"6\"/><text x=\"30\" y=\"22\" font-size=\"10\">Páramo (nacimiento)</text><rect x=\"60\" y=\"80\" width=\"70\" height=\"35\" fill=\"#c9a66b\"/><text x=\"95\" y=\"102\" font-size=\"9\" text-anchor=\"middle\">Mina</text><rect x=\"180\" y=\"55\" width=\"80\" height=\"35\" fill=\"#9bc78f\"/><text x=\"220\" y=\"77\" font-size=\"9\" text-anchor=\"middle\">Cultivos</text><rect x=\"150\" y=\"150\" width=\"90\" height=\"35\" fill=\"#e0e0e0\"/><text x=\"195\" y=\"172\" font-size=\"9\" text-anchor=\"middle\">Pueblo San Luis</text><rect x=\"270\" y=\"110\" width=\"80\" height=\"30\" fill=\"#f2d6a0\"/><text x=\"310\" y=\"129\" font-size=\"9\" text-anchor=\"middle\">Resguardo</text><text x=\"300\" y=\"212\" font-size=\"9\">→ desemboca</text></svg>",
+      "table": null
+    },
+    "stem": "La gobernadora dice que el río «es parte de nuestra vida». Esta afirmación muestra que su posición se basa principalmente en...",
+    "options": [
+      {
+        "label": "A",
+        "text": "un cálculo de cuánto dinero deja la pesca cada año.",
+        "is_correct": false,
+        "distractor_diagnosis": "Reduce la posición a lo económico.",
+        "explanation_feedback": "Incorrecta. Ella no habla de dinero."
+      },
+      {
+        "label": "B",
+        "text": "la defensa de los empleos que da la mina.",
+        "is_correct": false,
+        "distractor_diagnosis": "Le atribuye la posición del minero.",
+        "explanation_feedback": "Incorrecta. Ella se opone a los efectos de la mina."
+      },
+      {
+        "label": "C",
+        "text": "una norma técnica sobre calidad del agua.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde su discurso con uno técnico.",
+        "explanation_feedback": "Incorrecta. Es el alcalde quien habla de controles."
+      },
+      {
+        "label": "D",
+        "text": "una cosmovisión que da al territorio un valor cultural y espiritual, no solo económico.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Para muchos pueblos indígenas el río es identidad, no solo un recurso."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "ea4ed5d9-2911-5fc3-873f-75af674ffd7c",
+    "subject": "SC",
+    "evidence_code": "SC.E1.4",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "La cuenca del río Sereno",
+      "text": "El mapa muestra una cuenca ficticia. Río arriba hay una mina de oro; en el centro, cultivos; río abajo, el pueblo San Luis y un resguardo indígena que pesca en el río.\n\nMinero: «La mina da 300 empleos. Sin ella, los jóvenes se van a la ciudad».\nGobernadora del resguardo: «El río es parte de nuestra vida. Desde que llegó la mina, el pescado escasea».\nAlcalde de San Luis: «El agua del acueducto llega turbia. Necesitamos controles».",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Mapa esquemático de la cuenca del río Sereno\" font-family=\"sans-serif\"><title>Mapa esquemático de la cuenca del río Sereno</title><rect width=\"360\" height=\"220\" fill=\"#eef6e8\"/><path d=\"M20,30 C90,60 120,90 170,110 S280,150 345,200\" fill=\"none\" stroke=\"#2f6db3\" stroke-width=\"6\"/><text x=\"30\" y=\"22\" font-size=\"10\">Páramo (nacimiento)</text><rect x=\"60\" y=\"80\" width=\"70\" height=\"35\" fill=\"#c9a66b\"/><text x=\"95\" y=\"102\" font-size=\"9\" text-anchor=\"middle\">Mina</text><rect x=\"180\" y=\"55\" width=\"80\" height=\"35\" fill=\"#9bc78f\"/><text x=\"220\" y=\"77\" font-size=\"9\" text-anchor=\"middle\">Cultivos</text><rect x=\"150\" y=\"150\" width=\"90\" height=\"35\" fill=\"#e0e0e0\"/><text x=\"195\" y=\"172\" font-size=\"9\" text-anchor=\"middle\">Pueblo San Luis</text><rect x=\"270\" y=\"110\" width=\"80\" height=\"30\" fill=\"#f2d6a0\"/><text x=\"310\" y=\"129\" font-size=\"9\" text-anchor=\"middle\">Resguardo</text><text x=\"300\" y=\"212\" font-size=\"9\">→ desemboca</text></svg>",
+      "table": null
+    },
+    "stem": "El resguardo considera que la mina vulnera su derecho a la integridad cultural. ¿Qué debió hacerse antes de autorizar la mina?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Un cabildo abierto del Congreso.",
+        "is_correct": false,
+        "distractor_diagnosis": "Mezcla dos instituciones.",
+        "explanation_feedback": "Incorrecta. El cabildo abierto es de concejos y asambleas."
+      },
+      {
+        "label": "B",
+        "text": "Una revocatoria del mandato del alcalde.",
+        "is_correct": false,
+        "distractor_diagnosis": "Usa un mecanismo sin relación.",
+        "explanation_feedback": "Incorrecta. La revocatoria retira a un mandatario elegido."
+      },
+      {
+        "label": "C",
+        "text": "Una consulta previa con la comunidad indígena.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Es obligatoria cuando un proyecto afecta a un grupo étnico en su territorio."
+      },
+      {
+        "label": "D",
+        "text": "Un referendo nacional sobre la minería.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde el mecanismo.",
+        "explanation_feedback": "Incorrecta. El referendo aprueba o deroga normas, no consulta a un grupo étnico."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "0c5f4223-35e4-5e54-9b92-370bfb9bf6dd",
+    "subject": "SC",
+    "evidence_code": "SC.E6.2",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "mixed",
+    "context": {
+      "title": "La cuenca del río Sereno",
+      "text": "El mapa muestra una cuenca ficticia. Río arriba hay una mina de oro; en el centro, cultivos; río abajo, el pueblo San Luis y un resguardo indígena que pesca en el río.\n\nMinero: «La mina da 300 empleos. Sin ella, los jóvenes se van a la ciudad».\nGobernadora del resguardo: «El río es parte de nuestra vida. Desde que llegó la mina, el pescado escasea».\nAlcalde de San Luis: «El agua del acueducto llega turbia. Necesitamos controles».",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Mapa esquemático de la cuenca del río Sereno\" font-family=\"sans-serif\"><title>Mapa esquemático de la cuenca del río Sereno</title><rect width=\"360\" height=\"220\" fill=\"#eef6e8\"/><path d=\"M20,30 C90,60 120,90 170,110 S280,150 345,200\" fill=\"none\" stroke=\"#2f6db3\" stroke-width=\"6\"/><text x=\"30\" y=\"22\" font-size=\"10\">Páramo (nacimiento)</text><rect x=\"60\" y=\"80\" width=\"70\" height=\"35\" fill=\"#c9a66b\"/><text x=\"95\" y=\"102\" font-size=\"9\" text-anchor=\"middle\">Mina</text><rect x=\"180\" y=\"55\" width=\"80\" height=\"35\" fill=\"#9bc78f\"/><text x=\"220\" y=\"77\" font-size=\"9\" text-anchor=\"middle\">Cultivos</text><rect x=\"150\" y=\"150\" width=\"90\" height=\"35\" fill=\"#e0e0e0\"/><text x=\"195\" y=\"172\" font-size=\"9\" text-anchor=\"middle\">Pueblo San Luis</text><rect x=\"270\" y=\"110\" width=\"80\" height=\"30\" fill=\"#f2d6a0\"/><text x=\"310\" y=\"129\" font-size=\"9\" text-anchor=\"middle\">Resguardo</text><text x=\"300\" y=\"212\" font-size=\"9\">→ desemboca</text></svg>",
+      "table": null
+    },
+    "stem": "Si se cierra la mina sin otras medidas, ¿qué efecto en otra dimensión es más probable?",
+    "options": [
+      {
+        "label": "A",
+        "text": "El páramo desaparecería por falta de mineros.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa un efecto ambiental.",
+        "explanation_feedback": "Incorrecta. El páramo no depende de la mina."
+      },
+      {
+        "label": "B",
+        "text": "Desempleo en la región y migración de jóvenes a la ciudad.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Mejora lo ambiental, pero lo económico y social se resiente."
+      },
+      {
+        "label": "C",
+        "text": "La pesca del resguardo bajaría todavía más.",
+        "is_correct": false,
+        "distractor_diagnosis": "Contradice el testimonio.",
+        "explanation_feedback": "Incorrecta. La gobernadora asocia la escasez con la mina."
+      },
+      {
+        "label": "D",
+        "text": "El acueducto de San Luis dejaría de funcionar.",
+        "is_correct": false,
+        "distractor_diagnosis": "Invierte el efecto.",
+        "explanation_feedback": "Incorrecta. El agua mejoraría, no empeoraría."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "f2cd36d8-03d8-505c-8c0c-828a10660cbc",
+    "subject": "SC",
+    "evidence_code": "SC.E1.3",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "¿Quién hace qué?",
+      "text": "Una estudiante organizó en una tabla algunas noticias ficticias de una semana.",
+      "svg": null,
+      "table": {
+        "caption": "Noticias de la semana",
+        "headers": [
+          "N.º",
+          "Noticia"
+        ],
+        "rows": [
+          [
+            "1",
+            "El Congreso aprueba una ley que regula el uso de plásticos de un solo uso."
+          ],
+          [
+            "2",
+            "La Corte Constitucional declara inexequible un artículo de esa ley."
+          ],
+          [
+            "3",
+            "La Procuraduría abre investigación disciplinaria a un alcalde."
+          ],
+          [
+            "4",
+            "La Contraloría revisa en qué se gastaron los recursos de un hospital."
+          ],
+          [
+            "5",
+            "El presidente firma un decreto para reglamentar la ley de plásticos."
+          ]
+        ]
+      }
+    },
+    "stem": "¿Qué noticias corresponden a la Rama Ejecutiva y a la Rama Legislativa, en ese orden?",
+    "options": [
+      {
+        "label": "A",
+        "text": "La 2 y la 5.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde la Corte con la ejecutiva.",
+        "explanation_feedback": "Incorrecta. La Corte es de la Rama Judicial."
+      },
+      {
+        "label": "B",
+        "text": "La 5 y la 1.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. El presidente reglamenta (ejecutiva) y el Congreso hace leyes (legislativa)."
+      },
+      {
+        "label": "C",
+        "text": "La 3 y la 4.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde órganos de control con ramas.",
+        "explanation_feedback": "Incorrecta. Procuraduría y Contraloría son órganos de control."
+      },
+      {
+        "label": "D",
+        "text": "La 1 y la 2.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde el Congreso con la ejecutiva.",
+        "explanation_feedback": "Incorrecta. El Congreso es legislativo y la Corte, judicial."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "6f5109d6-ef46-5dc1-af82-b96d02265f0a",
+    "subject": "SC",
+    "evidence_code": "SC.E1.3",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "¿Quién hace qué?",
+      "text": "Una estudiante organizó en una tabla algunas noticias ficticias de una semana.",
+      "svg": null,
+      "table": {
+        "caption": "Noticias de la semana",
+        "headers": [
+          "N.º",
+          "Noticia"
+        ],
+        "rows": [
+          [
+            "1",
+            "El Congreso aprueba una ley que regula el uso de plásticos de un solo uso."
+          ],
+          [
+            "2",
+            "La Corte Constitucional declara inexequible un artículo de esa ley."
+          ],
+          [
+            "3",
+            "La Procuraduría abre investigación disciplinaria a un alcalde."
+          ],
+          [
+            "4",
+            "La Contraloría revisa en qué se gastaron los recursos de un hospital."
+          ],
+          [
+            "5",
+            "El presidente firma un decreto para reglamentar la ley de plásticos."
+          ]
+        ]
+      }
+    },
+    "stem": "¿Qué diferencia hay entre lo que hacen la Procuraduría (noticia 3) y la Contraloría (noticia 4)?",
+    "options": [
+      {
+        "label": "A",
+        "text": "La Contraloría investiga la conducta y la Procuraduría el dinero.",
+        "is_correct": false,
+        "distractor_diagnosis": "Invierte las funciones.",
+        "explanation_feedback": "Incorrecta. Es al contrario."
+      },
+      {
+        "label": "B",
+        "text": "La Procuraduría hace leyes y la Contraloría las aplica.",
+        "is_correct": false,
+        "distractor_diagnosis": "Les asigna funciones de las ramas.",
+        "explanation_feedback": "Incorrecta. Ninguna hace leyes."
+      },
+      {
+        "label": "C",
+        "text": "Las dos juzgan delitos penales de los ciudadanos.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde con la Fiscalía y los jueces.",
+        "explanation_feedback": "Incorrecta. No son órganos judiciales."
+      },
+      {
+        "label": "D",
+        "text": "La Procuraduría vigila la conducta de los servidores; la Contraloría, el uso de los recursos públicos.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Una ejerce el control disciplinario y la otra el fiscal."
+      }
+    ],
+    "estimated_time_seconds": 70
+  },
+  {
+    "id": "e6144f2a-2aaf-5c0f-a987-634228e897c9",
+    "subject": "SC",
+    "evidence_code": "SC.E1.2",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "¿Quién hace qué?",
+      "text": "Una estudiante organizó en una tabla algunas noticias ficticias de una semana.",
+      "svg": null,
+      "table": {
+        "caption": "Noticias de la semana",
+        "headers": [
+          "N.º",
+          "Noticia"
+        ],
+        "rows": [
+          [
+            "1",
+            "El Congreso aprueba una ley que regula el uso de plásticos de un solo uso."
+          ],
+          [
+            "2",
+            "La Corte Constitucional declara inexequible un artículo de esa ley."
+          ],
+          [
+            "3",
+            "La Procuraduría abre investigación disciplinaria a un alcalde."
+          ],
+          [
+            "4",
+            "La Contraloría revisa en qué se gastaron los recursos de un hospital."
+          ],
+          [
+            "5",
+            "El presidente firma un decreto para reglamentar la ley de plásticos."
+          ]
+        ]
+      }
+    },
+    "stem": "La noticia 2 muestra que en Colombia una ley aprobada por el Congreso...",
+    "options": [
+      {
+        "label": "A",
+        "text": "puede ser retirada si contradice la Constitución.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. La Constitución está por encima de la ley; la Corte vela por ello."
+      },
+      {
+        "label": "B",
+        "text": "debe aprobarse otra vez por consulta popular.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa un trámite.",
+        "explanation_feedback": "Incorrecta. No toda ley se somete a consulta."
+      },
+      {
+        "label": "C",
+        "text": "solo puede cambiarse por decreto del presidente.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde la jerarquía de normas.",
+        "explanation_feedback": "Incorrecta. Un decreto no deroga una ley."
+      },
+      {
+        "label": "D",
+        "text": "no puede ser revisada por ninguna autoridad.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ignora el control constitucional.",
+        "explanation_feedback": "Incorrecta. La Corte revisa leyes."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "89d20e7e-6866-5c86-85ba-62e1e72d99c9",
+    "subject": "SC",
+    "evidence_code": "SC.E6.1",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Participación electoral por edad",
+      "text": "La gráfica muestra el porcentaje de personas habilitadas que votaron en un país ficticio, según su edad. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Porcentaje de votantes por grupo de edad en cuatro elecciones\" font-family=\"sans-serif\"><title>Porcentaje de votantes por grupo de edad en cuatro elecciones</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0 %</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">20 %</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">40 %</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">60 %</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">80 %</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><text x=\"50\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2010</text><text x=\"143\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2014</text><text x=\"237\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2018</text><text x=\"330\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2022</text><polyline points=\"50,138 143,132 237,117 330,102\" fill=\"none\" stroke=\"#2f6db3\" stroke-width=\"2\"/><polyline points=\"50,74 143,78 237,76 330,81\" fill=\"none\" stroke=\"#e08a2c\" stroke-width=\"2\"/><rect x=\"40\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"53\" y=\"17\" font-size=\"9\">18 a 25 años</text><rect x=\"150\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"163\" y=\"17\" font-size=\"9\">Mayores de 40</text></svg>",
+      "table": null
+    },
+    "stem": "¿Qué muestra la gráfica sobre los votantes de 18 a 25 años?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Su participación bajó desde 2014.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde las series.",
+        "explanation_feedback": "Incorrecta. Es la línea de los mayores la que baja levemente."
+      },
+      {
+        "label": "B",
+        "text": "Su participación aumentó en cada elección.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Pasa de 28 % a 47 % de forma constante."
+      },
+      {
+        "label": "C",
+        "text": "Su participación se mantuvo igual.",
+        "is_correct": false,
+        "distractor_diagnosis": "No lee la pendiente.",
+        "explanation_feedback": "Incorrecta. Subió 19 puntos."
+      },
+      {
+        "label": "D",
+        "text": "Votan más que los mayores de 40 desde 2010.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal las líneas.",
+        "explanation_feedback": "Incorrecta. Siguen por debajo de los mayores de 40."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "d35ddf26-cf75-55d5-93e1-5235cc4ca0a6",
+    "subject": "SC",
+    "evidence_code": "SC.E3.2",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Participación electoral por edad",
+      "text": "La gráfica muestra el porcentaje de personas habilitadas que votaron en un país ficticio, según su edad. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Porcentaje de votantes por grupo de edad en cuatro elecciones\" font-family=\"sans-serif\"><title>Porcentaje de votantes por grupo de edad en cuatro elecciones</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0 %</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">20 %</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">40 %</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">60 %</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">80 %</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><text x=\"50\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2010</text><text x=\"143\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2014</text><text x=\"237\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2018</text><text x=\"330\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2022</text><polyline points=\"50,138 143,132 237,117 330,102\" fill=\"none\" stroke=\"#2f6db3\" stroke-width=\"2\"/><polyline points=\"50,74 143,78 237,76 330,81\" fill=\"none\" stroke=\"#e08a2c\" stroke-width=\"2\"/><rect x=\"40\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"53\" y=\"17\" font-size=\"9\">18 a 25 años</text><rect x=\"150\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"163\" y=\"17\" font-size=\"9\">Mayores de 40</text></svg>",
+      "table": null
+    },
+    "stem": "Alguien dice: «Los jóvenes votan más porque las redes sociales los motivaron». ¿Qué limitación tiene usar esta gráfica como prueba?",
+    "options": [
+      {
+        "label": "A",
+        "text": "La gráfica no muestra a los jóvenes.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal la leyenda.",
+        "explanation_feedback": "Incorrecta. La serie de 18 a 25 años está en la gráfica."
+      },
+      {
+        "label": "B",
+        "text": "Las elecciones de 2010 no cuentan.",
+        "is_correct": false,
+        "distractor_diagnosis": "Descarta datos sin razón.",
+        "explanation_feedback": "Incorrecta. Todos los años son válidos."
+      },
+      {
+        "label": "C",
+        "text": "La gráfica demuestra que las redes no influyen.",
+        "is_correct": false,
+        "distractor_diagnosis": "Saca la conclusión opuesta sin datos.",
+        "explanation_feedback": "Incorrecta. La gráfica no dice nada de redes."
+      },
+      {
+        "label": "D",
+        "text": "La gráfica muestra el aumento, pero no sus causas.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Para atribuir la causa se necesitan otros datos, como encuestas sobre motivos."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "4aa4141d-26fc-58e8-9b99-55e06e3b5bdd",
+    "subject": "SC",
+    "evidence_code": "SC.E5.1",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Participación electoral por edad",
+      "text": "La gráfica muestra el porcentaje de personas habilitadas que votaron en un país ficticio, según su edad. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Porcentaje de votantes por grupo de edad en cuatro elecciones\" font-family=\"sans-serif\"><title>Porcentaje de votantes por grupo de edad en cuatro elecciones</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0 %</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">20 %</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">40 %</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">60 %</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">80 %</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><text x=\"50\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2010</text><text x=\"143\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2014</text><text x=\"237\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2018</text><text x=\"330\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2022</text><polyline points=\"50,138 143,132 237,117 330,102\" fill=\"none\" stroke=\"#2f6db3\" stroke-width=\"2\"/><polyline points=\"50,74 143,78 237,76 330,81\" fill=\"none\" stroke=\"#e08a2c\" stroke-width=\"2\"/><rect x=\"40\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"53\" y=\"17\" font-size=\"9\">18 a 25 años</text><rect x=\"150\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"163\" y=\"17\" font-size=\"9\">Mayores de 40</text></svg>",
+      "table": null
+    },
+    "stem": "Una ONG quiere aprovechar la tendencia para fortalecer la democracia. ¿Qué acción es coherente con los datos?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Eliminar las elecciones por baja participación.",
+        "is_correct": false,
+        "distractor_diagnosis": "Propone algo antidemocrático.",
+        "explanation_feedback": "Incorrecta. La participación además va en aumento."
+      },
+      {
+        "label": "B",
+        "text": "Formar a jóvenes en mecanismos de participación más allá del voto.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Su interés electoral crece y puede extenderse a otras formas de participar."
+      },
+      {
+        "label": "C",
+        "text": "Subir la edad para votar a 25 años.",
+        "is_correct": false,
+        "distractor_diagnosis": "Contradice la tendencia positiva.",
+        "explanation_feedback": "Incorrecta. Excluiría al grupo que más crece."
+      },
+      {
+        "label": "D",
+        "text": "Dirigir campañas solo a los mayores de 40.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ignora la oportunidad.",
+        "explanation_feedback": "Incorrecta. Los jóvenes son el grupo en ascenso."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "3393cc25-2dd6-5d9b-97f3-ad6181e33e18",
+    "subject": "SC",
+    "evidence_code": "SC.E2.3",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Uso del suelo en tres municipios",
+      "text": "La gráfica muestra cómo se usa la tierra en tres municipios ficticios. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 130\" role=\"img\" aria-label=\"Porcentaje del territorio según su uso en tres municipios\" font-family=\"sans-serif\"><title>Porcentaje del territorio según su uso en tres municipios</title><rect x=\"10\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"23\" y=\"17\" font-size=\"9\">Bosque</text><rect x=\"98\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"111\" y=\"17\" font-size=\"9\">Ganadería</text><rect x=\"186\" y=\"8\" width=\"10\" height=\"10\" fill=\"#4a9b5a\"/><text x=\"199\" y=\"17\" font-size=\"9\">Cultivos</text><rect x=\"274\" y=\"8\" width=\"10\" height=\"10\" fill=\"#b34a6d\"/><text x=\"287\" y=\"17\" font-size=\"9\">Urbano</text><text x=\"65\" y=\"44\" font-size=\"10\" text-anchor=\"end\">Altamira</text><rect x=\"70\" y=\"30\" width=\"168\" height=\"20\" fill=\"#2f6db3\"/><text x=\"154\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">60 %</text><rect x=\"238\" y=\"30\" width=\"42\" height=\"20\" fill=\"#e08a2c\"/><text x=\"259\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15 %</text><rect x=\"280\" y=\"30\" width=\"56\" height=\"20\" fill=\"#4a9b5a\"/><text x=\"308\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">20 %</text><rect x=\"336\" y=\"30\" width=\"14\" height=\"20\" fill=\"#b34a6d\"/><text x=\"65\" y=\"74\" font-size=\"10\" text-anchor=\"end\">Llanoverde</text><rect x=\"70\" y=\"60\" width=\"28\" height=\"20\" fill=\"#2f6db3\"/><text x=\"84\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">10 %</text><rect x=\"98\" y=\"60\" width=\"182\" height=\"20\" fill=\"#e08a2c\"/><text x=\"189\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">65 %</text><rect x=\"280\" y=\"60\" width=\"56\" height=\"20\" fill=\"#4a9b5a\"/><text x=\"308\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">20 %</text><rect x=\"336\" y=\"60\" width=\"14\" height=\"20\" fill=\"#b34a6d\"/><text x=\"65\" y=\"104\" font-size=\"10\" text-anchor=\"end\">Puerto Sol</text><rect x=\"70\" y=\"90\" width=\"70\" height=\"20\" fill=\"#2f6db3\"/><text x=\"105\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">25 %</text><rect x=\"140\" y=\"90\" width=\"56\" height=\"20\" fill=\"#e08a2c\"/><text x=\"168\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">20 %</text><rect x=\"196\" y=\"90\" width=\"42\" height=\"20\" fill=\"#4a9b5a\"/><text x=\"217\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15 %</text><rect x=\"238\" y=\"90\" width=\"112\" height=\"20\" fill=\"#b34a6d\"/><text x=\"294\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">40 %</text></svg>",
+      "table": null
+    },
+    "stem": "¿Qué municipio tiene la mayor proporción de su territorio urbanizado?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Llanoverde.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde ganadería con urbano.",
+        "explanation_feedback": "Incorrecta. Llanoverde tiene 5 % urbano."
+      },
+      {
+        "label": "B",
+        "text": "Altamira.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde bosque con urbano.",
+        "explanation_feedback": "Incorrecta. Altamira tiene 5 % urbano."
+      },
+      {
+        "label": "C",
+        "text": "Los tres por igual.",
+        "is_correct": false,
+        "distractor_diagnosis": "No compara las barras.",
+        "explanation_feedback": "Incorrecta. Las proporciones urbanas son distintas."
+      },
+      {
+        "label": "D",
+        "text": "Puerto Sol.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. El 40 % de su territorio es urbano."
+      }
+    ],
+    "estimated_time_seconds": 45
+  },
+  {
+    "id": "ed06adf1-70f3-5b86-a65d-095d941d5da8",
+    "subject": "SC",
+    "evidence_code": "SC.E2.3",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Uso del suelo en tres municipios",
+      "text": "La gráfica muestra cómo se usa la tierra en tres municipios ficticios. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 130\" role=\"img\" aria-label=\"Porcentaje del territorio según su uso en tres municipios\" font-family=\"sans-serif\"><title>Porcentaje del territorio según su uso en tres municipios</title><rect x=\"10\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"23\" y=\"17\" font-size=\"9\">Bosque</text><rect x=\"98\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"111\" y=\"17\" font-size=\"9\">Ganadería</text><rect x=\"186\" y=\"8\" width=\"10\" height=\"10\" fill=\"#4a9b5a\"/><text x=\"199\" y=\"17\" font-size=\"9\">Cultivos</text><rect x=\"274\" y=\"8\" width=\"10\" height=\"10\" fill=\"#b34a6d\"/><text x=\"287\" y=\"17\" font-size=\"9\">Urbano</text><text x=\"65\" y=\"44\" font-size=\"10\" text-anchor=\"end\">Altamira</text><rect x=\"70\" y=\"30\" width=\"168\" height=\"20\" fill=\"#2f6db3\"/><text x=\"154\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">60 %</text><rect x=\"238\" y=\"30\" width=\"42\" height=\"20\" fill=\"#e08a2c\"/><text x=\"259\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15 %</text><rect x=\"280\" y=\"30\" width=\"56\" height=\"20\" fill=\"#4a9b5a\"/><text x=\"308\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">20 %</text><rect x=\"336\" y=\"30\" width=\"14\" height=\"20\" fill=\"#b34a6d\"/><text x=\"65\" y=\"74\" font-size=\"10\" text-anchor=\"end\">Llanoverde</text><rect x=\"70\" y=\"60\" width=\"28\" height=\"20\" fill=\"#2f6db3\"/><text x=\"84\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">10 %</text><rect x=\"98\" y=\"60\" width=\"182\" height=\"20\" fill=\"#e08a2c\"/><text x=\"189\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">65 %</text><rect x=\"280\" y=\"60\" width=\"56\" height=\"20\" fill=\"#4a9b5a\"/><text x=\"308\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">20 %</text><rect x=\"336\" y=\"60\" width=\"14\" height=\"20\" fill=\"#b34a6d\"/><text x=\"65\" y=\"104\" font-size=\"10\" text-anchor=\"end\">Puerto Sol</text><rect x=\"70\" y=\"90\" width=\"70\" height=\"20\" fill=\"#2f6db3\"/><text x=\"105\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">25 %</text><rect x=\"140\" y=\"90\" width=\"56\" height=\"20\" fill=\"#e08a2c\"/><text x=\"168\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">20 %</text><rect x=\"196\" y=\"90\" width=\"42\" height=\"20\" fill=\"#4a9b5a\"/><text x=\"217\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15 %</text><rect x=\"238\" y=\"90\" width=\"112\" height=\"20\" fill=\"#b34a6d\"/><text x=\"294\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">40 %</text></svg>",
+      "table": null
+    },
+    "stem": "En Llanoverde se debaten problemas de erosión y sequía. ¿Qué dato de la gráfica se relaciona con ese problema?",
+    "options": [
+      {
+        "label": "A",
+        "text": "La gran extensión de ganadería y la poca área de bosque.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Menos cobertura vegetal y más pastoreo suelen degradar el suelo."
+      },
+      {
+        "label": "B",
+        "text": "Que no tenga ningún área dedicada a cultivos.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ignora un segmento.",
+        "explanation_feedback": "Incorrecta. Tiene 20 % de cultivos."
+      },
+      {
+        "label": "C",
+        "text": "El alto porcentaje de territorio urbano.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal la barra.",
+        "explanation_feedback": "Incorrecta. Llanoverde tiene solo 5 % urbano."
+      },
+      {
+        "label": "D",
+        "text": "El gran porcentaje de bosque conservado.",
+        "is_correct": false,
+        "distractor_diagnosis": "Invierte el dato.",
+        "explanation_feedback": "Incorrecta. Tiene solo 10 % de bosque."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "cf9e8050-4ee5-5142-a19a-d413dd89563b",
+    "subject": "SC",
+    "evidence_code": "SC.E6.2",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Uso del suelo en tres municipios",
+      "text": "La gráfica muestra cómo se usa la tierra en tres municipios ficticios. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 130\" role=\"img\" aria-label=\"Porcentaje del territorio según su uso en tres municipios\" font-family=\"sans-serif\"><title>Porcentaje del territorio según su uso en tres municipios</title><rect x=\"10\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"23\" y=\"17\" font-size=\"9\">Bosque</text><rect x=\"98\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"111\" y=\"17\" font-size=\"9\">Ganadería</text><rect x=\"186\" y=\"8\" width=\"10\" height=\"10\" fill=\"#4a9b5a\"/><text x=\"199\" y=\"17\" font-size=\"9\">Cultivos</text><rect x=\"274\" y=\"8\" width=\"10\" height=\"10\" fill=\"#b34a6d\"/><text x=\"287\" y=\"17\" font-size=\"9\">Urbano</text><text x=\"65\" y=\"44\" font-size=\"10\" text-anchor=\"end\">Altamira</text><rect x=\"70\" y=\"30\" width=\"168\" height=\"20\" fill=\"#2f6db3\"/><text x=\"154\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">60 %</text><rect x=\"238\" y=\"30\" width=\"42\" height=\"20\" fill=\"#e08a2c\"/><text x=\"259\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15 %</text><rect x=\"280\" y=\"30\" width=\"56\" height=\"20\" fill=\"#4a9b5a\"/><text x=\"308\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">20 %</text><rect x=\"336\" y=\"30\" width=\"14\" height=\"20\" fill=\"#b34a6d\"/><text x=\"65\" y=\"74\" font-size=\"10\" text-anchor=\"end\">Llanoverde</text><rect x=\"70\" y=\"60\" width=\"28\" height=\"20\" fill=\"#2f6db3\"/><text x=\"84\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">10 %</text><rect x=\"98\" y=\"60\" width=\"182\" height=\"20\" fill=\"#e08a2c\"/><text x=\"189\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">65 %</text><rect x=\"280\" y=\"60\" width=\"56\" height=\"20\" fill=\"#4a9b5a\"/><text x=\"308\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">20 %</text><rect x=\"336\" y=\"60\" width=\"14\" height=\"20\" fill=\"#b34a6d\"/><text x=\"65\" y=\"104\" font-size=\"10\" text-anchor=\"end\">Puerto Sol</text><rect x=\"70\" y=\"90\" width=\"70\" height=\"20\" fill=\"#2f6db3\"/><text x=\"105\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">25 %</text><rect x=\"140\" y=\"90\" width=\"56\" height=\"20\" fill=\"#e08a2c\"/><text x=\"168\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">20 %</text><rect x=\"196\" y=\"90\" width=\"42\" height=\"20\" fill=\"#4a9b5a\"/><text x=\"217\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15 %</text><rect x=\"238\" y=\"90\" width=\"112\" height=\"20\" fill=\"#b34a6d\"/><text x=\"294\" y=\"104\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">40 %</text></svg>",
+      "table": null
+    },
+    "stem": "Altamira quiere convertir parte de su bosque en ganadería para generar ingresos. ¿Qué efecto en otra dimensión debe considerar?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Ninguno, porque el bosque no tiene valor económico.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ignora los servicios del bosque.",
+        "explanation_feedback": "Incorrecta. El bosque regula el agua, entre otros."
+      },
+      {
+        "label": "B",
+        "text": "Que los cultivos se dupliquen sin inversión.",
+        "is_correct": false,
+        "distractor_diagnosis": "Supone un efecto sin base.",
+        "explanation_feedback": "Incorrecta. Nada indica que los cultivos crezcan."
+      },
+      {
+        "label": "C",
+        "text": "Un aumento automático del área urbana del municipio.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa una relación.",
+        "explanation_feedback": "Incorrecta. La ganadería no urbaniza el territorio."
+      },
+      {
+        "label": "D",
+        "text": "Pérdida de fuentes de agua y biodiversidad que afecta a la población a largo plazo.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Un beneficio económico puede traer costos ambientales y sociales."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "a1ce9e55-27a9-5f49-aaf9-24a182838e66",
+    "subject": "SC",
+    "evidence_code": "SC.E3.3",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Caricatura de opinión",
+      "text": "Caricatura original publicada en un periódico escolar en 2026. El puente está sin terminar y el cartel dice «Obra iniciada en 2019».",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\" role=\"img\" aria-label=\"Caricatura: el puente de la campaña\" font-family=\"sans-serif\"><title>Caricatura: el puente de la campaña</title><rect width=\"360\" height=\"170\" fill=\"#fff\" stroke=\"#333\"/><path d=\"M20,120 L120,120 M240,120 L340,120\" stroke=\"#555\" stroke-width=\"6\"/><path d=\"M120,120 L160,105\" stroke=\"#555\" stroke-width=\"6\" stroke-dasharray=\"6 4\"/><text x=\"180\" y=\"150\" font-size=\"10\" text-anchor=\"middle\">Río</text><path d=\"M20,140 Q180,170 340,140\" stroke=\"#2f6db3\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"60\" cy=\"90\" r=\"14\" fill=\"#ffd9a8\" stroke=\"#333\"/><rect x=\"40\" y=\"20\" width=\"150\" height=\"40\" rx=\"8\" fill=\"#f6f6f6\" stroke=\"#333\"/><text x=\"115\" y=\"37\" font-size=\"10\" text-anchor=\"middle\">¡Como lo prometí,</text><text x=\"115\" y=\"51\" font-size=\"10\" text-anchor=\"middle\">el puente ya va por la mitad!</text><text x=\"60\" y=\"112\" font-size=\"9\" text-anchor=\"middle\">Alcalde</text><circle cx=\"300\" cy=\"90\" r=\"14\" fill=\"#ffd9a8\" stroke=\"#333\"/><text x=\"300\" y=\"112\" font-size=\"9\" text-anchor=\"middle\">Vecinos</text><rect x=\"235\" y=\"45\" width=\"115\" height=\"20\" fill=\"#fff8d0\" stroke=\"#333\"/><text x=\"292\" y=\"59\" font-size=\"9\" text-anchor=\"middle\">Obra iniciada en 2019</text></svg>",
+      "table": null
+    },
+    "stem": "¿Qué critica la caricatura?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Que el alcalde haya terminado la obra antes de tiempo.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee al pie de la letra.",
+        "explanation_feedback": "Incorrecta. La obra no está terminada."
+      },
+      {
+        "label": "B",
+        "text": "Que un gobernante presente como logro una obra inconclusa y muy atrasada.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. El cartel y el puente roto contradicen el tono triunfal del alcalde."
+      },
+      {
+        "label": "C",
+        "text": "Que los puentes dañen el paisaje.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa una crítica ambiental.",
+        "explanation_feedback": "Incorrecta. No hay referencia al paisaje."
+      },
+      {
+        "label": "D",
+        "text": "Que los vecinos no quieran cruzar el río.",
+        "is_correct": false,
+        "distractor_diagnosis": "Desplaza la crítica a los vecinos.",
+        "explanation_feedback": "Incorrecta. Los vecinos esperan del otro lado."
+      }
+    ],
+    "estimated_time_seconds": 70
+  },
+  {
+    "id": "5730c596-cb4e-5a3a-93d6-6ce97f7fb817",
+    "subject": "SC",
+    "evidence_code": "SC.E1.4",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Caricatura de opinión",
+      "text": "Caricatura original publicada en un periódico escolar en 2026. El puente está sin terminar y el cartel dice «Obra iniciada en 2019».",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\" role=\"img\" aria-label=\"Caricatura: el puente de la campaña\" font-family=\"sans-serif\"><title>Caricatura: el puente de la campaña</title><rect width=\"360\" height=\"170\" fill=\"#fff\" stroke=\"#333\"/><path d=\"M20,120 L120,120 M240,120 L340,120\" stroke=\"#555\" stroke-width=\"6\"/><path d=\"M120,120 L160,105\" stroke=\"#555\" stroke-width=\"6\" stroke-dasharray=\"6 4\"/><text x=\"180\" y=\"150\" font-size=\"10\" text-anchor=\"middle\">Río</text><path d=\"M20,140 Q180,170 340,140\" stroke=\"#2f6db3\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"60\" cy=\"90\" r=\"14\" fill=\"#ffd9a8\" stroke=\"#333\"/><rect x=\"40\" y=\"20\" width=\"150\" height=\"40\" rx=\"8\" fill=\"#f6f6f6\" stroke=\"#333\"/><text x=\"115\" y=\"37\" font-size=\"10\" text-anchor=\"middle\">¡Como lo prometí,</text><text x=\"115\" y=\"51\" font-size=\"10\" text-anchor=\"middle\">el puente ya va por la mitad!</text><text x=\"60\" y=\"112\" font-size=\"9\" text-anchor=\"middle\">Alcalde</text><circle cx=\"300\" cy=\"90\" r=\"14\" fill=\"#ffd9a8\" stroke=\"#333\"/><text x=\"300\" y=\"112\" font-size=\"9\" text-anchor=\"middle\">Vecinos</text><rect x=\"235\" y=\"45\" width=\"115\" height=\"20\" fill=\"#fff8d0\" stroke=\"#333\"/><text x=\"292\" y=\"59\" font-size=\"9\" text-anchor=\"middle\">Obra iniciada en 2019</text></svg>",
+      "table": null
+    },
+    "stem": "Los vecinos quieren saber cuánto dinero se ha gastado en el puente. ¿Qué mecanismo deben usar primero?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Una consulta previa.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde con un derecho étnico.",
+        "explanation_feedback": "Incorrecta. La consulta previa es para grupos étnicos."
+      },
+      {
+        "label": "B",
+        "text": "Una acción de tutela ante un juez.",
+        "is_correct": false,
+        "distractor_diagnosis": "Usa un mecanismo que no es el primero.",
+        "explanation_feedback": "Incorrecta. La tutela protege derechos fundamentales ya vulnerados."
+      },
+      {
+        "label": "C",
+        "text": "Una moción de censura.",
+        "is_correct": false,
+        "distractor_diagnosis": "Usa un control del Congreso.",
+        "explanation_feedback": "Incorrecta. La moción de censura es contra ministros."
+      },
+      {
+        "label": "D",
+        "text": "Un derecho de petición a la alcaldía.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Sirve para pedir información pública y obliga a responder en un plazo."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "46c190ac-2367-555c-bdce-609d60159781",
+    "subject": "SC",
+    "evidence_code": "SC.E1.4",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Caricatura de opinión",
+      "text": "Caricatura original publicada en un periódico escolar en 2026. El puente está sin terminar y el cartel dice «Obra iniciada en 2019».",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\" role=\"img\" aria-label=\"Caricatura: el puente de la campaña\" font-family=\"sans-serif\"><title>Caricatura: el puente de la campaña</title><rect width=\"360\" height=\"170\" fill=\"#fff\" stroke=\"#333\"/><path d=\"M20,120 L120,120 M240,120 L340,120\" stroke=\"#555\" stroke-width=\"6\"/><path d=\"M120,120 L160,105\" stroke=\"#555\" stroke-width=\"6\" stroke-dasharray=\"6 4\"/><text x=\"180\" y=\"150\" font-size=\"10\" text-anchor=\"middle\">Río</text><path d=\"M20,140 Q180,170 340,140\" stroke=\"#2f6db3\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"60\" cy=\"90\" r=\"14\" fill=\"#ffd9a8\" stroke=\"#333\"/><rect x=\"40\" y=\"20\" width=\"150\" height=\"40\" rx=\"8\" fill=\"#f6f6f6\" stroke=\"#333\"/><text x=\"115\" y=\"37\" font-size=\"10\" text-anchor=\"middle\">¡Como lo prometí,</text><text x=\"115\" y=\"51\" font-size=\"10\" text-anchor=\"middle\">el puente ya va por la mitad!</text><text x=\"60\" y=\"112\" font-size=\"9\" text-anchor=\"middle\">Alcalde</text><circle cx=\"300\" cy=\"90\" r=\"14\" fill=\"#ffd9a8\" stroke=\"#333\"/><text x=\"300\" y=\"112\" font-size=\"9\" text-anchor=\"middle\">Vecinos</text><rect x=\"235\" y=\"45\" width=\"115\" height=\"20\" fill=\"#fff8d0\" stroke=\"#333\"/><text x=\"292\" y=\"59\" font-size=\"9\" text-anchor=\"middle\">Obra iniciada en 2019</text></svg>",
+      "table": null
+    },
+    "stem": "Si el alcalde incumple de forma reiterada su programa de gobierno, los ciudadanos que lo eligieron pueden promover...",
+    "options": [
+      {
+        "label": "A",
+        "text": "una acción de tutela.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde protección de derechos con control político.",
+        "explanation_feedback": "Incorrecta. La tutela no retira mandatarios."
+      },
+      {
+        "label": "B",
+        "text": "un plebiscito nacional.",
+        "is_correct": false,
+        "distractor_diagnosis": "Usa un mecanismo del presidente.",
+        "explanation_feedback": "Incorrecta. El plebiscito lo convoca el presidente."
+      },
+      {
+        "label": "C",
+        "text": "la revocatoria del mandato.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Permite retirar a alcaldes y gobernadores que incumplen."
+      },
+      {
+        "label": "D",
+        "text": "una moción de censura al alcalde.",
+        "is_correct": false,
+        "distractor_diagnosis": "Usa un mecanismo del Congreso.",
+        "explanation_feedback": "Incorrecta. La moción de censura es para ministros."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "dcd728c2-614c-5d73-bd53-0cc6bc7856de",
+    "subject": "SC",
+    "evidence_code": "SC.E2.1",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Línea de tiempo: el voto en Colombia",
+      "text": "Un estudiante organizó hitos de la historia del derecho al voto en Colombia.",
+      "svg": null,
+      "table": {
+        "caption": "Hitos del voto",
+        "headers": [
+          "Año",
+          "Hecho"
+        ],
+        "rows": [
+          [
+            "1853",
+            "Se establece el sufragio universal masculino (luego se restringe)."
+          ],
+          [
+            "1936",
+            "Se eliminan los requisitos de saber leer y tener propiedades para que los hombres voten."
+          ],
+          [
+            "1954",
+            "Se reconoce el derecho de las mujeres a votar."
+          ],
+          [
+            "1957",
+            "Las mujeres votan por primera vez, en el plebiscito."
+          ],
+          [
+            "1975",
+            "Se reduce la edad para votar de 21 a 18 años."
+          ],
+          [
+            "1991",
+            "La nueva Constitución amplía los mecanismos de participación."
+          ]
+        ]
+      }
+    },
+    "stem": "¿Cuántos años pasaron entre el reconocimiento del voto femenino y la primera vez que votaron las mujeres?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Ninguno: votaron el mismo año.",
+        "is_correct": false,
+        "distractor_diagnosis": "No resta los años.",
+        "explanation_feedback": "Incorrecta. Hay tres años de diferencia."
+      },
+      {
+        "label": "B",
+        "text": "Cerca de un siglo, desde 1853.",
+        "is_correct": false,
+        "distractor_diagnosis": "Toma el año de 1853.",
+        "explanation_feedback": "Incorrecta. 1853 es otro hito."
+      },
+      {
+        "label": "C",
+        "text": "Tres años, de 1954 a 1957.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Es la resta entre los dos hitos."
+      },
+      {
+        "label": "D",
+        "text": "Veinte años, hasta 1975.",
+        "is_correct": false,
+        "distractor_diagnosis": "Toma el año de 1975.",
+        "explanation_feedback": "Incorrecta. 1975 es la reducción de edad."
+      }
+    ],
+    "estimated_time_seconds": 45
+  },
+  {
+    "id": "7541ae7c-1d84-5ad6-9430-cc63ea0d7490",
+    "subject": "SC",
+    "evidence_code": "SC.E2.2",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Línea de tiempo: el voto en Colombia",
+      "text": "Un estudiante organizó hitos de la historia del derecho al voto en Colombia.",
+      "svg": null,
+      "table": {
+        "caption": "Hitos del voto",
+        "headers": [
+          "Año",
+          "Hecho"
+        ],
+        "rows": [
+          [
+            "1853",
+            "Se establece el sufragio universal masculino (luego se restringe)."
+          ],
+          [
+            "1936",
+            "Se eliminan los requisitos de saber leer y tener propiedades para que los hombres voten."
+          ],
+          [
+            "1954",
+            "Se reconoce el derecho de las mujeres a votar."
+          ],
+          [
+            "1957",
+            "Las mujeres votan por primera vez, en el plebiscito."
+          ],
+          [
+            "1975",
+            "Se reduce la edad para votar de 21 a 18 años."
+          ],
+          [
+            "1991",
+            "La nueva Constitución amplía los mecanismos de participación."
+          ]
+        ]
+      }
+    },
+    "stem": "¿Qué tendencia general muestra la línea de tiempo?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Una reducción constante de los derechos políticos.",
+        "is_correct": false,
+        "distractor_diagnosis": "Invierte la tendencia.",
+        "explanation_feedback": "Incorrecta. Los hitos amplían derechos."
+      },
+      {
+        "label": "B",
+        "text": "Que solo los propietarios pueden votar desde 1936.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal el hito.",
+        "explanation_feedback": "Incorrecta. En 1936 se elimina ese requisito."
+      },
+      {
+        "label": "C",
+        "text": "Una ampliación progresiva de quiénes pueden votar y participar.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Cada hito incluye a más personas o más formas de participación."
+      },
+      {
+        "label": "D",
+        "text": "Que el voto existe igual desde 1853.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ignora los cambios.",
+        "explanation_feedback": "Incorrecta. Hubo restricciones y ampliaciones."
+      }
+    ],
+    "estimated_time_seconds": 60
+  },
+  {
+    "id": "7929123e-449b-589d-ad26-95108aab91a9",
+    "subject": "SC",
+    "evidence_code": "SC.E3.1",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Línea de tiempo: el voto en Colombia",
+      "text": "Un estudiante organizó hitos de la historia del derecho al voto en Colombia.",
+      "svg": null,
+      "table": {
+        "caption": "Hitos del voto",
+        "headers": [
+          "Año",
+          "Hecho"
+        ],
+        "rows": [
+          [
+            "1853",
+            "Se establece el sufragio universal masculino (luego se restringe)."
+          ],
+          [
+            "1936",
+            "Se eliminan los requisitos de saber leer y tener propiedades para que los hombres voten."
+          ],
+          [
+            "1954",
+            "Se reconoce el derecho de las mujeres a votar."
+          ],
+          [
+            "1957",
+            "Las mujeres votan por primera vez, en el plebiscito."
+          ],
+          [
+            "1975",
+            "Se reduce la edad para votar de 21 a 18 años."
+          ],
+          [
+            "1991",
+            "La nueva Constitución amplía los mecanismos de participación."
+          ]
+        ]
+      }
+    },
+    "stem": "Un cartel de 1955 dice: «La mujer colombiana, ahora ciudadana plena». ¿En qué contexto se ubica esta fuente?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Entre el reconocimiento del voto femenino y su primer uso.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Es posterior a 1954 y anterior a 1957."
+      },
+      {
+        "label": "B",
+        "text": "En el sufragio universal masculino de 1853.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde los derechos.",
+        "explanation_feedback": "Incorrecta. El cartel habla de la mujer."
+      },
+      {
+        "label": "C",
+        "text": "En la Constitución de 1991.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ubica la fuente en otra época.",
+        "explanation_feedback": "Incorrecta. El cartel es de 1955."
+      },
+      {
+        "label": "D",
+        "text": "En la reducción de la edad para votar.",
+        "is_correct": false,
+        "distractor_diagnosis": "Asocia la fuente con otro hito.",
+        "explanation_feedback": "Incorrecta. Eso ocurre en 1975."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "8fa93ec0-e526-5180-89a5-dc26c934e411",
+    "subject": "SC",
+    "evidence_code": "SC.E6.1",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Brechas entre la ciudad y el campo",
+      "text": "La gráfica compara indicadores de la zona urbana y la zona rural de un departamento ficticio. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Porcentaje de hogares con acceso a servicios, urbano y rural\" font-family=\"sans-serif\"><title>Porcentaje de hogares con acceso a servicios, urbano y rural</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0 %</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">25 %</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">50 %</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">75 %</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">100 %</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><rect x=\"57\" y=\"48\" width=\"20\" height=\"142\" fill=\"#2f6db3\"/><rect x=\"79\" y=\"122\" width=\"20\" height=\"68\" fill=\"#e08a2c\"/><text x=\"79\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Acueducto</text><rect x=\"134\" y=\"85\" width=\"20\" height=\"105\" fill=\"#2f6db3\"/><rect x=\"156\" y=\"168\" width=\"20\" height=\"22\" fill=\"#e08a2c\"/><text x=\"156\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Internet</text><rect x=\"212\" y=\"55\" width=\"20\" height=\"135\" fill=\"#2f6db3\"/><rect x=\"234\" y=\"115\" width=\"20\" height=\"75\" fill=\"#e08a2c\"/><text x=\"234\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Colegio cerca</text><rect x=\"289\" y=\"70\" width=\"20\" height=\"120\" fill=\"#2f6db3\"/><rect x=\"311\" y=\"145\" width=\"20\" height=\"45\" fill=\"#e08a2c\"/><text x=\"311\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Puesto salud</text><rect x=\"40\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"53\" y=\"17\" font-size=\"9\">Urbano</text><rect x=\"150\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"163\" y=\"17\" font-size=\"9\">Rural</text></svg>",
+      "table": null
+    },
+    "stem": "¿En qué servicio es mayor la diferencia entre la zona urbana y la rural?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Acueducto.",
+        "is_correct": false,
+        "distractor_diagnosis": "Calcula mal la diferencia.",
+        "explanation_feedback": "Incorrecta. Es de 50 puntos."
+      },
+      {
+        "label": "B",
+        "text": "Colegio cerca.",
+        "is_correct": false,
+        "distractor_diagnosis": "Calcula mal la diferencia.",
+        "explanation_feedback": "Incorrecta. Es de 40 puntos."
+      },
+      {
+        "label": "C",
+        "text": "Internet.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. La diferencia es de 55 puntos (70 % frente a 15 %)."
+      },
+      {
+        "label": "D",
+        "text": "Puesto de salud.",
+        "is_correct": false,
+        "distractor_diagnosis": "Calcula mal la diferencia.",
+        "explanation_feedback": "Incorrecta. Es de 50 puntos."
+      }
+    ],
+    "estimated_time_seconds": 70
+  },
+  {
+    "id": "4f02752a-0ee1-5924-8caf-c6cf72479bfc",
+    "subject": "SC",
+    "evidence_code": "SC.E6.1",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Brechas entre la ciudad y el campo",
+      "text": "La gráfica compara indicadores de la zona urbana y la zona rural de un departamento ficticio. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Porcentaje de hogares con acceso a servicios, urbano y rural\" font-family=\"sans-serif\"><title>Porcentaje de hogares con acceso a servicios, urbano y rural</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0 %</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">25 %</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">50 %</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">75 %</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">100 %</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><rect x=\"57\" y=\"48\" width=\"20\" height=\"142\" fill=\"#2f6db3\"/><rect x=\"79\" y=\"122\" width=\"20\" height=\"68\" fill=\"#e08a2c\"/><text x=\"79\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Acueducto</text><rect x=\"134\" y=\"85\" width=\"20\" height=\"105\" fill=\"#2f6db3\"/><rect x=\"156\" y=\"168\" width=\"20\" height=\"22\" fill=\"#e08a2c\"/><text x=\"156\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Internet</text><rect x=\"212\" y=\"55\" width=\"20\" height=\"135\" fill=\"#2f6db3\"/><rect x=\"234\" y=\"115\" width=\"20\" height=\"75\" fill=\"#e08a2c\"/><text x=\"234\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Colegio cerca</text><rect x=\"289\" y=\"70\" width=\"20\" height=\"120\" fill=\"#2f6db3\"/><rect x=\"311\" y=\"145\" width=\"20\" height=\"45\" fill=\"#e08a2c\"/><text x=\"311\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Puesto salud</text><rect x=\"40\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"53\" y=\"17\" font-size=\"9\">Urbano</text><rect x=\"150\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"163\" y=\"17\" font-size=\"9\">Rural</text></svg>",
+      "table": null
+    },
+    "stem": "¿Qué relación entre dimensiones ayuda a explicar los datos rurales?",
+    "options": [
+      {
+        "label": "A",
+        "text": "La dispersión de la población rural encarece llevar servicios y aumenta la desigualdad.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Lo geográfico y lo económico influyen en lo social."
+      },
+      {
+        "label": "B",
+        "text": "La población rural no necesita servicios públicos.",
+        "is_correct": false,
+        "distractor_diagnosis": "Expresa un prejuicio.",
+        "explanation_feedback": "Incorrecta. Todos tienen derecho a los servicios."
+      },
+      {
+        "label": "C",
+        "text": "La desigualdad se debe solo al clima del campo.",
+        "is_correct": false,
+        "distractor_diagnosis": "Reduce todo a una causa.",
+        "explanation_feedback": "Incorrecta. Hay factores económicos y políticos."
+      },
+      {
+        "label": "D",
+        "text": "Los servicios rurales son mejores que los urbanos.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal la gráfica.",
+        "explanation_feedback": "Incorrecta. Los rurales están por debajo en todo."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "b13eacfd-36bc-5560-a3bc-90f7b2410489",
+    "subject": "SC",
+    "evidence_code": "SC.E1.2",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Brechas entre la ciudad y el campo",
+      "text": "La gráfica compara indicadores de la zona urbana y la zona rural de un departamento ficticio. Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Porcentaje de hogares con acceso a servicios, urbano y rural\" font-family=\"sans-serif\"><title>Porcentaje de hogares con acceso a servicios, urbano y rural</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0 %</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">25 %</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">50 %</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">75 %</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">100 %</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><rect x=\"57\" y=\"48\" width=\"20\" height=\"142\" fill=\"#2f6db3\"/><rect x=\"79\" y=\"122\" width=\"20\" height=\"68\" fill=\"#e08a2c\"/><text x=\"79\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Acueducto</text><rect x=\"134\" y=\"85\" width=\"20\" height=\"105\" fill=\"#2f6db3\"/><rect x=\"156\" y=\"168\" width=\"20\" height=\"22\" fill=\"#e08a2c\"/><text x=\"156\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Internet</text><rect x=\"212\" y=\"55\" width=\"20\" height=\"135\" fill=\"#2f6db3\"/><rect x=\"234\" y=\"115\" width=\"20\" height=\"75\" fill=\"#e08a2c\"/><text x=\"234\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Colegio cerca</text><rect x=\"289\" y=\"70\" width=\"20\" height=\"120\" fill=\"#2f6db3\"/><rect x=\"311\" y=\"145\" width=\"20\" height=\"45\" fill=\"#e08a2c\"/><text x=\"311\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">Puesto salud</text><rect x=\"40\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"53\" y=\"17\" font-size=\"9\">Urbano</text><rect x=\"150\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"163\" y=\"17\" font-size=\"9\">Rural</text></svg>",
+      "table": null
+    },
+    "stem": "En un Estado Social de Derecho, ¿qué se espera frente a esta situación?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Que el Estado adopte acciones para reducir la brecha y garantizar derechos a la población rural.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. El Estado debe promover la igualdad real, no solo la formal."
+      },
+      {
+        "label": "B",
+        "text": "Que el mercado resuelva la brecha sin intervención estatal.",
+        "is_correct": false,
+        "distractor_diagnosis": "Describe un modelo distinto.",
+        "explanation_feedback": "Incorrecta. El Estado Social exige actuar."
+      },
+      {
+        "label": "C",
+        "text": "Que la población rural se traslade a la ciudad.",
+        "is_correct": false,
+        "distractor_diagnosis": "Propone una salida que no garantiza derechos.",
+        "explanation_feedback": "Incorrecta. Desconoce el derecho a permanecer en su territorio."
+      },
+      {
+        "label": "D",
+        "text": "Que solo se invierta donde hay más habitantes.",
+        "is_correct": false,
+        "distractor_diagnosis": "Profundiza la brecha.",
+        "explanation_feedback": "Incorrecta. Va contra la igualdad material."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "10a3dab3-83b0-5486-ba2c-8513e657fdfc",
+    "subject": "SC",
+    "evidence_code": "SC.E4.1",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "bajo",
+    "estimated_irt": {
+      "a": 0.9,
+      "b": -1.2,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "Debate sobre un impuesto a las bebidas azucaradas",
+      "text": "Postura 1 (asociación médica): «El impuesto bajará el consumo de azúcar y con lo recaudado se pueden financiar programas de salud».\n\nPostura 2 (gremio de tenderos): «El impuesto golpea a las tiendas de barrio y a los hogares pobres, que gastan más en estas bebidas proporcionalmente».",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Qué preocupa principalmente al gremio de tenderos?",
+    "options": [
+      {
+        "label": "A",
+        "text": "La salud de los consumidores.",
+        "is_correct": false,
+        "distractor_diagnosis": "Atribuye la postura médica.",
+        "explanation_feedback": "Incorrecta. Esa es la postura 1."
+      },
+      {
+        "label": "B",
+        "text": "La financiación de programas de salud.",
+        "is_correct": false,
+        "distractor_diagnosis": "Confunde las posturas.",
+        "explanation_feedback": "Incorrecta. Lo plantea la asociación médica."
+      },
+      {
+        "label": "C",
+        "text": "El sabor de las bebidas.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa un argumento.",
+        "explanation_feedback": "Incorrecta. No se menciona el sabor."
+      },
+      {
+        "label": "D",
+        "text": "El efecto económico en las tiendas y en los hogares pobres.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Su argumento se centra en ventas e ingresos."
+      }
+    ],
+    "estimated_time_seconds": 50
+  },
+  {
+    "id": "f0af2952-0381-5b4a-91fc-0801547dcd2d",
+    "subject": "SC",
+    "evidence_code": "SC.E4.2",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "Debate sobre un impuesto a las bebidas azucaradas",
+      "text": "Postura 1 (asociación médica): «El impuesto bajará el consumo de azúcar y con lo recaudado se pueden financiar programas de salud».\n\nPostura 2 (gremio de tenderos): «El impuesto golpea a las tiendas de barrio y a los hogares pobres, que gastan más en estas bebidas proporcionalmente».",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Por qué cada grupo destaca efectos distintos del impuesto?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Porque ninguno conoce el impuesto.",
+        "is_correct": false,
+        "distractor_diagnosis": "Descalifica sin base.",
+        "explanation_feedback": "Incorrecta. Ambos lo describen bien."
+      },
+      {
+        "label": "B",
+        "text": "Porque su rol social e intereses orientan lo que consideran más importante.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Médicos piensan en salud; comerciantes, en ventas."
+      },
+      {
+        "label": "C",
+        "text": "Porque los dos tienen el mismo interés económico.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ignora la diferencia de roles.",
+        "explanation_feedback": "Incorrecta. Sus intereses difieren."
+      },
+      {
+        "label": "D",
+        "text": "Porque uno de los dos miente sobre el impuesto.",
+        "is_correct": false,
+        "distractor_diagnosis": "Reduce el desacuerdo a mentira.",
+        "explanation_feedback": "Incorrecta. Ambos señalan efectos posibles."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "129be6af-d0d3-54e6-8236-0137fa9ce85d",
+    "subject": "SC",
+    "evidence_code": "SC.E4.3",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "continuous",
+    "context": {
+      "title": "Debate sobre un impuesto a las bebidas azucaradas",
+      "text": "Postura 1 (asociación médica): «El impuesto bajará el consumo de azúcar y con lo recaudado se pueden financiar programas de salud».\n\nPostura 2 (gremio de tenderos): «El impuesto golpea a las tiendas de barrio y a los hogares pobres, que gastan más en estas bebidas proporcionalmente».",
+      "svg": null,
+      "table": null
+    },
+    "stem": "¿Qué propuesta considera las preocupaciones de ambos grupos?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Duplicar el impuesto solo en los barrios pobres.",
+        "is_correct": false,
+        "distractor_diagnosis": "Empeora la situación de ambos.",
+        "explanation_feedback": "Incorrecta. Aumenta la carga a los más afectados."
+      },
+      {
+        "label": "B",
+        "text": "Eliminar el impuesto y no hacer nada más.",
+        "is_correct": false,
+        "distractor_diagnosis": "Atiende solo a los tenderos.",
+        "explanation_feedback": "Incorrecta. Ignora la preocupación de salud."
+      },
+      {
+        "label": "C",
+        "text": "Aplicar el impuesto y usar parte del recaudo en apoyo a tiendas y hogares vulnerables.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Protege la salud y compensa a quienes más afecta."
+      },
+      {
+        "label": "D",
+        "text": "Prohibir la venta de bebidas azucaradas en tiendas.",
+        "is_correct": false,
+        "distractor_diagnosis": "Atiende solo a la salud y afecta más a los tenderos.",
+        "explanation_feedback": "Incorrecta. Agudiza el problema económico."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "fbd502bf-a310-5207-abcc-6d0d239fbd8d",
+    "subject": "SC",
+    "evidence_code": "SC.E6.1",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Recepción de población desplazada",
+      "text": "La tabla muestra cuántas personas desplazadas recibieron cuatro ciudades ficticias en un año y cuántos cupos tenían sus albergues. Datos ficticios.",
+      "svg": null,
+      "table": {
+        "caption": "Personas recibidas y cupos de albergue",
+        "headers": [
+          "Ciudad",
+          "Personas recibidas",
+          "Cupos de albergue"
+        ],
+        "rows": [
+          [
+            "Ciudad A",
+            "12.000",
+            "3.000"
+          ],
+          [
+            "Ciudad B",
+            "4.000",
+            "3.500"
+          ],
+          [
+            "Ciudad C",
+            "8.000",
+            "1.000"
+          ],
+          [
+            "Ciudad D",
+            "2.000",
+            "2.500"
+          ]
+        ]
+      }
+    },
+    "stem": "¿Qué ciudad tiene la mayor proporción de personas recibidas sin cupo en albergue?",
+    "options": [
+      {
+        "label": "A",
+        "text": "La Ciudad C.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Solo 1.000 de 8.000 (12,5 %) tienen cupo; la Ciudad A cubre el 25 %."
+      },
+      {
+        "label": "B",
+        "text": "La Ciudad D.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee mal la tabla.",
+        "explanation_feedback": "Incorrecta. D tiene más cupos que personas."
+      },
+      {
+        "label": "C",
+        "text": "La Ciudad B.",
+        "is_correct": false,
+        "distractor_diagnosis": "No calcula la proporción.",
+        "explanation_feedback": "Incorrecta. B cubre casi el 90 %."
+      },
+      {
+        "label": "D",
+        "text": "La Ciudad A.",
+        "is_correct": false,
+        "distractor_diagnosis": "Mira solo el número absoluto.",
+        "explanation_feedback": "Incorrecta. A recibe más personas, pero cubre una proporción mayor (25 %)."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "0c1e37a1-fd29-53d9-ae14-58b82d87968a",
+    "subject": "SC",
+    "evidence_code": "SC.E1.4",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Recepción de población desplazada",
+      "text": "La tabla muestra cuántas personas desplazadas recibieron cuatro ciudades ficticias en un año y cuántos cupos tenían sus albergues. Datos ficticios.",
+      "svg": null,
+      "table": {
+        "caption": "Personas recibidas y cupos de albergue",
+        "headers": [
+          "Ciudad",
+          "Personas recibidas",
+          "Cupos de albergue"
+        ],
+        "rows": [
+          [
+            "Ciudad A",
+            "12.000",
+            "3.000"
+          ],
+          [
+            "Ciudad B",
+            "4.000",
+            "3.500"
+          ],
+          [
+            "Ciudad C",
+            "8.000",
+            "1.000"
+          ],
+          [
+            "Ciudad D",
+            "2.000",
+            "2.500"
+          ]
+        ]
+      }
+    },
+    "stem": "Una familia desplazada no recibe la atención de urgencia a la que tiene derecho y su situación pone en riesgo su vida digna. ¿Qué mecanismo es el más adecuado?",
+    "options": [
+      {
+        "label": "A",
+        "text": "El voto en las próximas elecciones.",
+        "is_correct": false,
+        "distractor_diagnosis": "Propone algo sin efecto inmediato.",
+        "explanation_feedback": "Incorrecta. No protege el derecho ahora."
+      },
+      {
+        "label": "B",
+        "text": "La iniciativa legislativa popular.",
+        "is_correct": false,
+        "distractor_diagnosis": "Usa un mecanismo para crear leyes.",
+        "explanation_feedback": "Incorrecta. No resuelve el caso concreto."
+      },
+      {
+        "label": "C",
+        "text": "La acción de tutela.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Protege de forma rápida derechos fundamentales amenazados."
+      },
+      {
+        "label": "D",
+        "text": "El cabildo abierto.",
+        "is_correct": false,
+        "distractor_diagnosis": "Usa un espacio de deliberación.",
+        "explanation_feedback": "Incorrecta. No obliga a atender el caso."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "10889ff2-394c-5b1d-afc0-5e8d2de8db84",
+    "subject": "SC",
+    "evidence_code": "SC.E3.3",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Recepción de población desplazada",
+      "text": "La tabla muestra cuántas personas desplazadas recibieron cuatro ciudades ficticias en un año y cuántos cupos tenían sus albergues. Datos ficticios.",
+      "svg": null,
+      "table": {
+        "caption": "Personas recibidas y cupos de albergue",
+        "headers": [
+          "Ciudad",
+          "Personas recibidas",
+          "Cupos de albergue"
+        ],
+        "rows": [
+          [
+            "Ciudad A",
+            "12.000",
+            "3.000"
+          ],
+          [
+            "Ciudad B",
+            "4.000",
+            "3.500"
+          ],
+          [
+            "Ciudad C",
+            "8.000",
+            "1.000"
+          ],
+          [
+            "Ciudad D",
+            "2.000",
+            "2.500"
+          ]
+        ]
+      }
+    },
+    "stem": "Un concejal dice: «Los desplazados vienen a quitarnos el trabajo». ¿Qué problema tiene esta afirmación?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Usa cifras exactas de la tabla.",
+        "is_correct": false,
+        "distractor_diagnosis": "Le atribuye datos que no usa.",
+        "explanation_feedback": "Incorrecta. No cita ninguna cifra."
+      },
+      {
+        "label": "B",
+        "text": "Propone una solución técnica a los albergues.",
+        "is_correct": false,
+        "distractor_diagnosis": "Inventa una propuesta.",
+        "explanation_feedback": "Incorrecta. No propone nada."
+      },
+      {
+        "label": "C",
+        "text": "Generaliza un prejuicio y culpa a las víctimas sin datos que lo respalden.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Presenta a todo un grupo como amenaza, sin evidencia."
+      },
+      {
+        "label": "D",
+        "text": "Reconoce los derechos de las víctimas.",
+        "is_correct": false,
+        "distractor_diagnosis": "Lee al revés la afirmación.",
+        "explanation_feedback": "Incorrecta. La afirmación no habla de derechos."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "411a18ce-2070-5de0-9b26-332452f5d9f0",
+    "subject": "SC",
+    "evidence_code": "SC.E1.1",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "medio",
+    "estimated_irt": {
+      "a": 1.1,
+      "b": 0.0,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Precio de la canasta y salario",
+      "text": "La gráfica compara el índice del precio de una canasta básica y el del salario mínimo en un país ficticio (año 2018 = 100). Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Índice de precios de la canasta y del salario mínimo, 2018 a 2024\" font-family=\"sans-serif\"><title>Índice de precios de la canasta y del salario mínimo, 2018 a 2024</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">40</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">80</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">120</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">160</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><text x=\"50\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2018</text><text x=\"143\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2020</text><text x=\"237\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2022</text><text x=\"330\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2024</text><polyline points=\"50,96 143,85 237,61 330,49\" fill=\"none\" stroke=\"#2f6db3\" stroke-width=\"2\"/><polyline points=\"50,96 143,87 237,76 330,59\" fill=\"none\" stroke=\"#e08a2c\" stroke-width=\"2\"/><rect x=\"40\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"53\" y=\"17\" font-size=\"9\">Canasta</text><rect x=\"150\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"163\" y=\"17\" font-size=\"9\">Salario</text></svg>",
+      "table": null
+    },
+    "stem": "Según la gráfica, ¿qué pasó con el poder de compra del salario entre 2020 y 2024?",
+    "options": [
+      {
+        "label": "A",
+        "text": "No se puede saber con un índice.",
+        "is_correct": false,
+        "distractor_diagnosis": "Desconfía del indicador.",
+        "explanation_feedback": "Incorrecta. El índice permite comparar."
+      },
+      {
+        "label": "B",
+        "text": "Disminuyó, porque la canasta subió más que el salario.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. La canasta pasó de 112 a 150 y el salario de 110 a 140."
+      },
+      {
+        "label": "C",
+        "text": "Se mantuvo igual, porque ambos subieron.",
+        "is_correct": false,
+        "distractor_diagnosis": "Ignora la diferencia.",
+        "explanation_feedback": "Incorrecta. Subieron en distinta medida."
+      },
+      {
+        "label": "D",
+        "text": "Aumentó, porque el salario subió cada año.",
+        "is_correct": false,
+        "distractor_diagnosis": "No compara con los precios.",
+        "explanation_feedback": "Incorrecta. Los precios subieron más."
+      }
+    ],
+    "estimated_time_seconds": 90
+  },
+  {
+    "id": "9fd043f8-7190-5fef-9bb7-b4b1740e6bce",
+    "subject": "SC",
+    "evidence_code": "SC.E5.1",
+    "component_code": null,
+    "cefr_level": null,
+    "difficulty_target": "alto",
+    "estimated_irt": {
+      "a": 1.3,
+      "b": 1.3,
+      "c": 0.25
+    },
+    "context_type": "discontinuous",
+    "context": {
+      "title": "Precio de la canasta y salario",
+      "text": "La gráfica compara el índice del precio de una canasta básica y el del salario mínimo en un país ficticio (año 2018 = 100). Datos ficticios.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"Índice de precios de la canasta y del salario mínimo, 2018 a 2024\" font-family=\"sans-serif\"><title>Índice de precios de la canasta y del salario mínimo, 2018 a 2024</title><line x1=\"40\" y1=\"190\" x2=\"355\" y2=\"190\" stroke=\"#333\"/><text x=\"36\" y=\"193\" font-size=\"9\" text-anchor=\"end\">0</text><text x=\"36\" y=\"156\" font-size=\"9\" text-anchor=\"end\">40</text><line x1=\"40\" y1=\"152\" x2=\"355\" y2=\"152\" stroke=\"#ddd\"/><text x=\"36\" y=\"118\" font-size=\"9\" text-anchor=\"end\">80</text><line x1=\"40\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#ddd\"/><text x=\"36\" y=\"80\" font-size=\"9\" text-anchor=\"end\">120</text><line x1=\"40\" y1=\"78\" x2=\"355\" y2=\"78\" stroke=\"#ddd\"/><text x=\"36\" y=\"43\" font-size=\"9\" text-anchor=\"end\">160</text><line x1=\"40\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#ddd\"/><text x=\"50\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2018</text><text x=\"143\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2020</text><text x=\"237\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2022</text><text x=\"330\" y=\"203\" font-size=\"9\" text-anchor=\"middle\">2024</text><polyline points=\"50,96 143,85 237,61 330,49\" fill=\"none\" stroke=\"#2f6db3\" stroke-width=\"2\"/><polyline points=\"50,96 143,87 237,76 330,59\" fill=\"none\" stroke=\"#e08a2c\" stroke-width=\"2\"/><rect x=\"40\" y=\"8\" width=\"10\" height=\"10\" fill=\"#2f6db3\"/><text x=\"53\" y=\"17\" font-size=\"9\">Canasta</text><rect x=\"150\" y=\"8\" width=\"10\" height=\"10\" fill=\"#e08a2c\"/><text x=\"163\" y=\"17\" font-size=\"9\">Salario</text></svg>",
+      "table": null
+    },
+    "stem": "Un economista propone subir el salario mínimo por encima de la inflación. Otro advierte que eso puede hacer que las pequeñas empresas contraten menos. ¿Qué muestra este desacuerdo?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Que la inflación no existe en ese país.",
+        "is_correct": false,
+        "distractor_diagnosis": "Niega el dato.",
+        "explanation_feedback": "Incorrecta. La gráfica muestra alza de precios."
+      },
+      {
+        "label": "B",
+        "text": "Que una medida puede evaluarse desde efectos distintos.",
+        "is_correct": true,
+        "distractor_diagnosis": null,
+        "explanation_feedback": "Correcta. Uno prioriza el poder de compra; el otro, el empleo."
+      },
+      {
+        "label": "C",
+        "text": "Que el salario no influye en el empleo.",
+        "is_correct": false,
+        "distractor_diagnosis": "Contradice al segundo economista.",
+        "explanation_feedback": "Incorrecta. Su punto es justo esa relación."
+      },
+      {
+        "label": "D",
+        "text": "Que uno de los dos no sabe leer gráficas.",
+        "is_correct": false,
+        "distractor_diagnosis": "Descalifica en vez de analizar.",
+        "explanation_feedback": "Incorrecta. Ambos argumentos son posibles."
+      }
+    ],
+    "estimated_time_seconds": 90
+  }
+]
