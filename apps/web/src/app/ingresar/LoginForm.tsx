@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { browserSupabase } from "@/lib/supabase/client";
+import { browserSupabase, connectionErrorMessage } from "@/lib/supabase/client";
 
 function nextPath(v: string): string {
   return v.startsWith("/") && !v.startsWith("//") ? v : "/inicio";
@@ -21,8 +21,15 @@ export function LoginForm({ next, linkError }: { next: string; linkError: boolea
     e.preventDefault();
     setBusy(true);
     setMessage(null);
-    const { error } = await browserSupabase().auth.signInWithPassword({ email: email.trim(), password });
-    setBusy(false);
+    let error: { message: string } | null;
+    try {
+      ({ error } = await browserSupabase().auth.signInWithPassword({ email: email.trim(), password }));
+    } catch (e) {
+      setMessage(connectionErrorMessage(e));
+      return;
+    } finally {
+      setBusy(false);
+    }
     if (error) {
       setMessage(
         /confirm/i.test(error.message)
@@ -41,10 +48,16 @@ export function LoginForm({ next, linkError }: { next: string; linkError: boolea
       return;
     }
     setBusy(true);
-    await browserSupabase().auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/auth/callback?next=/cuenta/nueva-clave`,
-    });
-    setBusy(false);
+    try {
+      await browserSupabase().auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}/auth/callback?next=/cuenta/nueva-clave`,
+      });
+    } catch (e) {
+      setMessage(connectionErrorMessage(e));
+      return;
+    } finally {
+      setBusy(false);
+    }
     setMessage("Si el correo tiene una cuenta, te llegará un enlace para crear una nueva contraseña.");
   }
 

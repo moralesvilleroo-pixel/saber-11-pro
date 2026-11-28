@@ -2,6 +2,17 @@
 
 Registro vivo. Actualizar al cierre de cada Pull Request.
 
+## Arreglo: registro colgado en "Creando..." (2026-11-28)
+
+### Hecho
+- Registro, ingreso, nueva contraseña y correo del acudiente atrapan los errores de conexión (variables de
+  Supabase sin configurar, URL mal escrita, sin internet). Antes el botón se quedaba en "Creando..." para siempre;
+  ahora muestra un mensaje claro (`connectionErrorMessage` en `lib/supabase/client.ts`).
+
+### Recordatorio
+- `NEXT_PUBLIC_*` se incrustan al compilar: después de cambiar variables en Vercel hay que hacer Redeploy de
+  Production (no del Preview).
+
 ## Semanas 5-6 - Apps de Windows y Android (2026-11-28)
 
 ### Hecho

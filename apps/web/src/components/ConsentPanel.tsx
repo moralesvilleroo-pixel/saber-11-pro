@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { browserSupabase } from "@/lib/supabase/client";
+import { browserSupabase, connectionErrorMessage } from "@/lib/supabase/client";
 
 export function ConsentPanel({ userId, guardianEmail }: { userId: string; guardianEmail: string | null }) {
   const router = useRouter();
@@ -14,11 +14,17 @@ export function ConsentPanel({ userId, guardianEmail }: { userId: string; guardi
   async function saveEmail(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
-    const { error } = await browserSupabase()
-      .from("profiles")
-      .update({ parent_guardian_email: email.trim() })
-      .eq("id", userId);
-    setBusy(false);
+    let error: { message: string } | null;
+    try {
+      ({ error } = await browserSupabase()
+        .from("profiles")
+        .update({ parent_guardian_email: email.trim() })
+        .eq("id", userId));
+    } catch (e) {
+      return setMessage({ ok: false, text: connectionErrorMessage(e) });
+    } finally {
+      setBusy(false);
+    }
     if (error) return setMessage({ ok: false, text: "No se pudo guardar el correo. Revisa que esté bien escrito." });
     setEditing(false);
     setMessage({ ok: true, text: "Correo guardado. Ahora envía la solicitud de autorización." });
