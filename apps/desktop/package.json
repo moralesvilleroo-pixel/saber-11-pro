@@ -1,0 +1,14 @@
+{
+  "name": "@icfes/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "icons": "tauri icon ../web/public/icon.svg",
+    "bundle": "pnpm --filter @icfes/offline build && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0"
+  }
+}

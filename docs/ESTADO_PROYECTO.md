@@ -2,6 +2,37 @@
 
 Registro vivo. Actualizar al cierre de cada Pull Request.
 
+## Semanas 5-6 - Apps de Windows y Android (2026-11-28)
+
+### Hecho
+- `apps/offline`: cliente sin conexión (Vite + React) que reutiliza `SessionRunner`, `QuestionCard`,
+  `ThemePicker` y `lib/study` de la web, con **todo el banco** dentro (1063 preguntas). Rutas hash, sin cuentas;
+  el progreso se guarda en el dispositivo como en la demo web. Paletas y modo oscuro incluidos.
+- `apps/desktop`: Tauri v2 que empaqueta `apps/offline`. Instalador NSIS en español (por usuario, sin
+  administrador) y MSI. CSP estricta; las gráficas siguen como `<img>` con data URI.
+- `apps/mobile`: Capacitor 8 que empaqueta `apps/offline`. `scripts/prepare-android.mjs` crea `android/`,
+  copia la web, pone los íconos (desde `apps/web/public/icon.svg`) y agrega versión y firma por variables.
+- `.github/workflows/apps.yml` ("Apps (Windows y Android)"): genera `.exe`/`.msi`, APK de prueba y, si existen
+  los secretos `ANDROID_KEYSTORE_*`, el AAB firmado para Google Play.
+- `bankFromLotes.ts`: conversión de lotes a preguntas sin APIs de servidor, compartida por la demo y las apps.
+
+### Decisiones
+- **Capacitor en lugar de Expo** para Android: reutiliza la misma interfaz web (una sola base de pantallas para
+  web, Windows y Android) en vez de reescribirla en React Native. Expo quedaba sin código todavía.
+- **Progreso en el almacenamiento local del WebView** (igual que la demo) en esta primera versión. SQLite
+  (`supabase/sqlite/local_schema.sql`) y la sincronización con cuenta quedan para cuando las cuentas estén activas.
+- Íconos y carpeta `android/` se generan en CI y no se guardan en el repo (regla de repo liviano).
+- El instalador de Windows no tiene certificado de firma de código: SmartScreen muestra un aviso.
+
+### Pendiente
+- [ ] Crear la llave de subida de Android y los secretos `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
+      `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` para generar el AAB.
+- [ ] Cuenta de Google Play Console y 12+ evaluadores para la prueba cerrada de 14 días.
+- [ ] Inicio de sesión y sincronización con la cuenta dentro de las apps.
+
+### Siguiente paso
+Probar el APK y el .exe del flujo "Apps", luego conectar cuentas y sincronización en las apps.
+
 ## Tres paletas de color con selector (2026-11-28)
 
 ### Hecho

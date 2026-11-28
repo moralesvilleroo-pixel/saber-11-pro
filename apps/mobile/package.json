@@ -1,0 +1,19 @@
+{
+  "name": "@icfes/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cap": "cap",
+    "prepare-android": "node scripts/prepare-android.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.3.7",
+    "@capacitor/core": "8.3.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.3.7",
+    "@tauri-apps/cli": "2.13.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -16,8 +16,9 @@ Monorepo Turborepo + pnpm, TypeScript estricto. Idioma del producto y de la docu
 ```
 apps/web/        Next.js 16 App Router + Tailwind 4 + PWA (Vercel Hobby, sin uso comercial).
                  Despliegue: docs/DESPLIEGUE_WEB.md. Prueba e2e del demo: apps/web/e2e/
-apps/desktop/    Tauri v2 para Windows, SQLite local (tauri-plugin-sql)
-apps/mobile/     Expo (React Native) para Android, expo-sqlite
+apps/offline/    Cliente sin conexión (Vite + React) que reutiliza componentes de apps/web y trae todo el banco
+apps/desktop/    Tauri v2 para Windows; empaqueta apps/offline (instalador en Actions > Apps)
+apps/mobile/     Capacitor 8 para Android; empaqueta apps/offline (APK y AAB en Actions > Apps)
 packages/core/   @icfes/core: logica pura compartida (sin APIs de Node ni del navegador)
   src/scoring/          Puntaje Global ICFES, estimador TRI 3PL
   src/spaced-repetition FSRS-6 (21 parametros, DSR)

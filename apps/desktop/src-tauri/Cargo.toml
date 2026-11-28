@@ -1,0 +1,23 @@
+[package]
+name = "saber11-pro"
+version = "0.1.0"
+description = "Saber11 Pro: estudia para el Saber 11 sin conexión"
+edition = "2021"
+publish = false
+
+[lib]
+name = "saber11_pro_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
