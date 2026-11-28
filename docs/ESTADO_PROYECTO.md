@@ -2,6 +2,24 @@
 
 Registro vivo. Actualizar al cierre de cada Pull Request.
 
+## Tres paletas de color con selector (2026-11-28)
+
+### Hecho
+- Botón **Colores** en la barra superior de la web: elige entre las paletas Enfoque profundo (por defecto),
+  Gamificación y Alto rendimiento, y el modo Sistema, Claro u Oscuro. Se guarda en el navegador
+  (`s11-paleta`, `s11-modo`) y un script corto en `<head>` lo aplica antes de pintar, sin destellos.
+- Los colores viven en `apps/web/src/app/globals.css` como variables por `data-palette` y `data-theme`.
+  Nuevas variables: `--accent` (rachas, gráficos) y `--cta` (botón principal).
+
+### Decisiones
+- Se usan los colores exactos del dueño. Los de estado (éxito, error, advertencia) se oscurecen lo justo,
+  solo cuando se usan como texto, para llegar a contraste 4.5:1. En Gamificación el botón principal usa el teal y el
+  naranja queda para rachas y logros, porque texto blanco sobre ese naranja no se lee bien.
+- Modo oscuro con fondos #0B1120 (Enfoque y Alto rendimiento) y #121212 (Gamificación), con colores desaturados.
+
+### Siguiente paso
+Semanas 5-6 (Prompt 6): instalador de Windows con Tauri v2 y app Android con Expo.
+
 ## Preguntas con gráficas: Sociales y Lectura Crítica (2026-11-28)
 
 ### Hecho
