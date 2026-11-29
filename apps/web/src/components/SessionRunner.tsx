@@ -1,15 +1,18 @@
 "use client";
-import { type AreaEstimate, type FsrsCard, type Rating } from "@icfes/core";
+import { type AreaEstimate, type Confidence, type FsrsCard, type Rating } from "@icfes/core";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AccountRepository } from "@/lib/study/accountRepository";
 import { DemoRepository } from "@/lib/study/demoRepository";
+import { loadMarks, toggleMark } from "@/lib/study/marks";
+import type { ReviewSet } from "@/lib/study/modes";
 import {
   estimateFromAttempts,
   fsrsFor,
   gradeAnswer,
   newId,
   planSession,
+  recentErrorIds,
   reviewCard,
   snapshotFrom,
   type PlannedSession,
@@ -54,6 +57,25 @@ const QUICK_INFO = {
     "Cinco preguntas, una por prueba. Al final verás un primer mapa de tus brechas y un estimado inicial de tu Puntaje Global.",
 };
 
+const REVIEW_INFO: Record<ReviewSet, { title: string; intro: string; empty: string }> = {
+  marked: {
+    title: "Preguntas marcadas",
+    intro: "Las preguntas que marcaste con ☆ para revisar. Cuentan como repaso: FSRS-6 ajusta cuándo vuelves a verlas.",
+    empty: "Todavía no tienes preguntas marcadas. Mientras estudias, toca ☆ Marcar (o la tecla M) en las que te dejen dudas.",
+  },
+  errors: {
+    title: "Errores recientes",
+    intro: "Las preguntas que fallaste en los últimos 14 días, la más reciente primero. Reinténtalas antes de que se te olviden.",
+    empty: "No tienes errores en los últimos 14 días. ¡Buen trabajo!",
+  },
+};
+
+const CONFIDENCE: { value: Confidence; label: string; key: string }[] = [
+  { value: "sure", label: "Seguro", key: "z" },
+  { value: "unsure", label: "Dudo", key: "x" },
+  { value: "guess", label: "Adiviné", key: "c" },
+];
+
 const OPTION_KEYS: Record<string, number> = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
 
 /** No captura teclas mientras se escribe en un campo ni con modificadores (atajos del navegador). */
@@ -81,6 +103,7 @@ interface Answer {
   question: StudyQuestion;
   selected: OptionLabel | null;
   correct: boolean;
+  confidence: Confidence | null;
 }
 
 /** Ruta de estudio que corresponde a cada inicio: cuenta, demo web o app sin conexión. */
@@ -104,6 +127,7 @@ export function SessionRunner({
   profile,
   mockScale,
   quick = false,
+  reviewSet,
   homeHref,
 }: {
   mode: StudyMode;
@@ -112,6 +136,8 @@ export function SessionRunner({
   mockScale?: number;
   /** Diagnóstico relámpago: 5 preguntas, una por prueba. */
   quick?: boolean;
+  /** Bandeja de repaso: marcadas o errores recientes. */
+  reviewSet?: ReviewSet;
   homeHref: string;
 }) {
   const repo: StudyRepository = useMemo(
@@ -126,6 +152,9 @@ export function SessionRunner({
   const [bank, setBank] = useState<StudyQuestion[]>([]);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<OptionLabel | null>(null);
+  const [confidence, setConfidence] = useState<Confidence | null>(null);
+  const markScope = source.kind === "demo" ? "demo" : source.userId;
+  const [marks, setMarks] = useState<string[]>([]);
   const [revealed, setRevealed] = useState(false);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -149,10 +178,16 @@ export function SessionRunner({
         if (cancelled) return;
         progressRef.current = progress;
         setBank(loadedBank);
+        const now = Date.now();
+        const currentMarks = loadMarks(markScope);
+        setMarks(currentMarks);
+        const subset =
+          reviewSet === "marked" ? currentMarks : reviewSet === "errors" ? recentErrorIds(progress.attempts, now) : null;
         setPlan(
-          planSession(mode, loadedBank, progress, profile, Date.now(), {
+          planSession(mode, loadedBank, progress, profile, now, {
             ...(mockScale ? { mockScale } : {}),
             ...(quick ? { quick } : {}),
+            ...(subset ? { subset } : {}),
           }),
         );
         setPhase({ name: "intro" });
@@ -163,7 +198,7 @@ export function SessionRunner({
     return () => {
       cancelled = true;
     };
-  }, [repo, mode, profile, mockScale, quick]);
+  }, [repo, mode, profile, mockScale, quick, reviewSet, markScope]);
 
   // Modo enfocado: mientras se responde se ocultan la barra superior, los enlaces y el pie de página.
   useEffect(() => {
@@ -179,13 +214,20 @@ export function SessionRunner({
   const current = plan?.items[index] ?? null;
 
   const commit = useCallback(
-    async (q: StudyQuestion, choice: OptionLabel | null, rating: Rating | null, elapsedMs: number) => {
+    async (
+      q: StudyQuestion,
+      choice: OptionLabel | null,
+      rating: Rating | null,
+      elapsedMs: number,
+      conf: Confidence | null = null,
+    ) => {
       const session = sessionRef.current;
       const progress = progressRef.current;
       if (!session || !progress) return;
       const now = Date.now();
-      const graded = gradeAnswer(q, choice, elapsedMs);
-      const finalRating = rating ?? graded.suggested;
+      const graded = gradeAnswer(q, choice, elapsedMs, conf);
+      // La confianza declarada pone tope a la calificación aunque el estudiante elija una más alta.
+      const finalRating = Math.min(rating ?? graded.suggested, graded.maxRating) as Rating;
       const prev: FsrsCard | undefined = progress.cards[q.questionId];
       const res = reviewCard(fsrs, prev, finalRating, now);
       progress.cards[q.questionId] = res.card;
@@ -205,7 +247,7 @@ export function SessionRunner({
       };
       progress.attempts.push(attempt);
       sessionAttempts.current.push(attempt);
-      setAnswers((a) => [...a, { question: q, selected: choice, correct: graded.correct }]);
+      setAnswers((a) => [...a, { question: q, selected: choice, correct: graded.correct, confidence: conf }]);
       await repo.recordAnswer(session, attempt, res.card, {
         retrievability: prev ? res.retrievabilityBefore : null,
         elapsedDays: res.elapsedDays,
@@ -283,7 +325,18 @@ export function SessionRunner({
       if (ignoreKey(e)) return;
       const key = e.key.toLowerCase();
       const advance = key === "enter" || key === "arrowright";
+      if (key === "m") {
+        e.preventDefault();
+        onToggleMark();
+        return;
+      }
       if (!revealed) {
+        const conf = selected ? CONFIDENCE.find((c) => c.key === key) : undefined;
+        if (conf && mode !== "mock_exam") {
+          e.preventDefault();
+          reveal(conf.value);
+          return;
+        }
         const i = OPTION_KEYS[key];
         const option = i === undefined ? undefined : current.options[i];
         if (option) {
@@ -302,7 +355,7 @@ export function SessionRunner({
           void next(rating.value);
         } else if (advance) {
           e.preventDefault();
-          void next(gradeAnswer(current, selected, revealedAt.current ?? 0).suggested);
+          void next(gradeAnswer(current, selected, revealedAt.current ?? 0, confidence).suggested);
         }
       } else if (advance) {
         e.preventDefault();
@@ -331,7 +384,7 @@ export function SessionRunner({
     if (!plan || !current) return;
     const elapsed = Date.now() - shownAt.current;
     if (mode === "mock_exam") await commit(current, selected, null, elapsed);
-    else await commit(current, selected, rating, revealedAt.current ?? elapsed);
+    else await commit(current, selected, rating, revealedAt.current ?? elapsed, confidence);
     revealedAt.current = null;
     if (index + 1 >= plan.items.length) {
       await finish();
@@ -339,18 +392,29 @@ export function SessionRunner({
     }
     setIndex(index + 1);
     setSelected(null);
+    setConfidence(null);
     setRevealed(false);
     shownAt.current = Date.now();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  /** Elegir opción. Fuera del simulacro, la solución se muestra después de declarar la confianza. */
   function onSelect(label: OptionLabel) {
     if (revealed) return;
     setSelected(label);
-    if (mode !== "mock_exam") {
-      revealedAt.current = Date.now() - shownAt.current;
-      setRevealed(true);
-    }
+    if (mode !== "mock_exam") revealedAt.current = Date.now() - shownAt.current;
+  }
+
+  function reveal(conf: Confidence) {
+    if (revealed || !selected) return;
+    setConfidence(conf);
+    setRevealed(true);
+  }
+
+  function onToggleMark() {
+    if (!current) return;
+    toggleMark(markScope, current.questionId);
+    setMarks(loadMarks(markScope));
   }
 
   if (phase.name === "loading") {
@@ -368,7 +432,7 @@ export function SessionRunner({
     );
   }
 
-  const info = quick ? QUICK_INFO : MODE_INFO[mode];
+  const info = quick ? QUICK_INFO : reviewSet ? REVIEW_INFO[reviewSet] : MODE_INFO[mode];
 
   if (phase.name === "intro" && plan) {
     return (
@@ -384,6 +448,9 @@ export function SessionRunner({
           </li>
         </ul>
         {plan.note && <p className="mt-4 rounded-lg bg-warn-bg p-3 text-sm text-warn">{plan.note}</p>}
+        {reviewSet && plan.items.length === 0 && (
+          <p className="mt-4 rounded-lg bg-surface-2 p-3 text-sm">{REVIEW_INFO[reviewSet].empty}</p>
+        )}
         <div className="mt-6 flex flex-wrap gap-3">
           <button type="button" className="btn-primary" onClick={start} disabled={plan.items.length === 0}>
             Empezar
@@ -473,12 +540,24 @@ export function SessionRunner({
   }
 
   if (!plan || !current) return null;
-  const graded = revealed ? gradeAnswer(current, selected, revealedAt.current ?? 0) : null;
+  const graded = revealed ? gradeAnswer(current, selected, revealedAt.current ?? 0, confidence) : null;
+  const isMarked = marks.includes(current.questionId);
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3 text-sm">
         <span className="font-semibold">{info.title}</span>
+        <button
+          type="button"
+          onClick={onToggleMark}
+          aria-pressed={isMarked}
+          className={`ml-auto inline-flex min-h-9 items-center rounded-lg border px-3 text-sm ${
+            isMarked ? "border-warn bg-warn-bg font-semibold text-warn" : "border-border hover:bg-surface-2"
+          }`}
+          title="Marcar para revisar después (tecla M)"
+        >
+          {isMarked ? "★ Marcada" : "☆ Marcar"}
+        </button>
         {remaining !== null && (
           <span className={`font-mono text-base ${remaining < 300 ? "text-bad" : ""}`} aria-live="polite">
             ⏱ {formatClock(remaining)}
@@ -501,9 +580,30 @@ export function SessionRunner({
         onSelect={onSelect}
       />
 
+      {mode !== "mock_exam" && selected && !revealed && (
+        <div className="card" aria-live="polite">
+          <p className="font-semibold">¿Qué tan seguro estás de tu respuesta?</p>
+          <p className="mt-1 text-sm text-muted">Sé honesto: si adivinaste, la verás de nuevo pronto.</p>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {CONFIDENCE.map((c) => (
+              <button
+                key={c.value}
+                type="button"
+                className={c.value === "sure" ? "btn-primary" : "btn-secondary"}
+                onClick={() => reveal(c.value)}
+              >
+                {c.label}
+                <kbd className="ml-2 hidden text-xs opacity-70 sm:inline">{c.key.toUpperCase()}</kbd>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       <p className="hidden text-xs text-muted sm:block">
         Teclado: A–D o 1–4 eligen la opción
-        {mode === "fsrs_daily" ? " · después, 1–4 califican" : ""} · Enter avanza
+        {mode !== "mock_exam" ? " · Z/X/C: Seguro, Dudo, Adiviné" : ""}
+        {mode === "fsrs_daily" ? " · después, 1–4 califican" : ""} · Enter avanza · M marca
       </p>
 
       {mode === "mock_exam" && (
@@ -527,12 +627,20 @@ export function SessionRunner({
               <p className="mt-1 text-sm text-muted">
                 ¿Qué tan difícil te pareció? Esto decide cuándo vuelves a verla. Te sugerimos la marcada.
               </p>
+              {graded.correct && graded.maxRating < 4 && (
+                <p className="mt-1 text-sm text-warn">
+                  {confidence === "guess"
+                    ? "Como adivinaste, cuenta como «Otra vez»: la repasarás pronto."
+                    : "Como dudaste, cuenta como máximo «Difícil»."}
+                </p>
+              )}
               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {RATINGS.map((r) => (
                   <button
                     key={r.value}
                     type="button"
                     onClick={() => void next(r.value)}
+                    disabled={r.value > graded.maxRating}
                     className={r.value === graded.suggested ? "btn-primary" : "btn-secondary"}
                     title={r.hint}
                   >

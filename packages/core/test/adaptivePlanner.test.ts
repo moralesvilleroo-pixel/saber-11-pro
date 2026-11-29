@@ -5,7 +5,7 @@ import {
   type PlannerInput,
   type PlannerQuestion,
 } from "../src/planner/adaptivePlanner.js";
-import { suggestRating } from "../src/spaced-repetition/rating.js";
+import { capRatingByConfidence, suggestRating } from "../src/spaced-repetition/rating.js";
 import type { SubjectCode } from "../src/schemas.js";
 
 const NOW = Date.UTC(2026, 5, 1, 12);
@@ -149,5 +149,20 @@ describe("suggestRating", () => {
     expect(suggestRating(true, 150_000, 90_000)).toBe(2);
     expect(suggestRating(true, 90_000, 90_000)).toBe(3);
     expect(suggestRating(true, 30_000, 90_000)).toBe(4);
+  });
+});
+
+describe("capRatingByConfidence", () => {
+  it("un acierto adivinado vuelve como Again y uno con duda no pasa de Hard", () => {
+    expect(capRatingByConfidence(4, true, "guess")).toBe(1);
+    expect(capRatingByConfidence(4, true, "unsure")).toBe(2);
+    expect(capRatingByConfidence(3, true, "unsure")).toBe(2);
+    expect(capRatingByConfidence(2, true, "unsure")).toBe(2);
+  });
+
+  it("no toca los aciertos seguros, los errores ni la falta de dato", () => {
+    expect(capRatingByConfidence(4, true, "sure")).toBe(4);
+    expect(capRatingByConfidence(1, false, "sure")).toBe(1);
+    expect(capRatingByConfidence(3, true, null)).toBe(3);
   });
 });
