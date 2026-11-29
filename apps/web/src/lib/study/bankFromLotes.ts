@@ -10,7 +10,9 @@ interface LoteItem {
   context_type: string;
   context: unknown;
   stem: string;
-  options: { label: string; text: string; is_correct: boolean; explanation_feedback: string }[];
+  options: { label: string; text: string; is_correct: boolean; explanation_feedback: string;
+    distractor_diagnosis?: string;
+  }[];
   estimated_irt: { a: number; b: number; c: number };
   estimated_time_seconds: number;
 }

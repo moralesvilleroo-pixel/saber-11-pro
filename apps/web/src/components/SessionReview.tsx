@@ -1,5 +1,12 @@
 "use client";
-import { classifyPace, speedAccuracyProfile, type Confidence, type SubjectCode } from "@icfes/core";
+import {
+  classifyPace,
+  ERROR_TAGS,
+  speedAccuracyProfile,
+  type Confidence,
+  type ErrorTag,
+  type SubjectCode,
+} from "@icfes/core";
 import { useState } from "react";
 import type { OptionLabel, StudyQuestion } from "@/lib/study/types";
 import { QuestionCard, SUBJECT_NAMES } from "./QuestionCard";
@@ -83,6 +90,34 @@ function SpeedCard({ answers }: { answers: SessionAnswer[] }) {
   );
 }
 
+/** Agrupa las respuestas falladas por el tipo de trampa del distractor elegido. */
+function ErrorTypesCard({ answers }: { answers: SessionAnswer[] }) {
+  const counts = new Map<ErrorTag, number>();
+  for (const a of answers) {
+    if (a.correct || a.selected === null) continue;
+    const tag = a.question.options.find((o) => o.label === a.selected)?.errorTag;
+    if (tag) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+  const top = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).slice(0, 4);
+  if (top.length === 0) return null;
+  return (
+    <section className="card" aria-labelledby="trampas">
+      <h2 id="trampas" className="text-lg font-semibold">
+        Tus errores más frecuentes
+      </h2>
+      <ul className="mt-2 space-y-1">
+        {top.map(([tag, n]) => (
+          <li key={tag} className="flex justify-between gap-3">
+            <span>{ERROR_TAGS[tag]}</span>
+            <span className="font-semibold text-bad">{n}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-xs text-muted">Según la trampa de la opción que elegiste en cada pregunta fallada.</p>
+    </section>
+  );
+}
+
 /** Revisión al terminar, filtrable por falladas, acertadas con duda, lentas o prueba. */
 export function SessionReview({ answers, isMock }: { answers: SessionAnswer[]; isMock: boolean }) {
   const [filter, setFilter] = useState<Filter>(isMock ? "todas" : "falladas");
@@ -102,6 +137,7 @@ export function SessionReview({ answers, isMock }: { answers: SessionAnswer[]; i
 
   return (
     <>
+      <ErrorTypesCard answers={answers} />
       <SpeedCard answers={answers} />
       {answers.length > 0 && (
         <section className="space-y-3" aria-labelledby="repaso">

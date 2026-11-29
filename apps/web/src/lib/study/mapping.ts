@@ -1,4 +1,4 @@
-import type { SubjectCode } from "@icfes/core";
+import { classifyDistractor, type SubjectCode } from "@icfes/core";
 import type { OptionLabel, QuestionTable, StudyQuestion } from "./types";
 
 /** Fila de `get_questions_since` (o del lote JSON ya adaptado). */
@@ -45,19 +45,26 @@ function parseTable(v: unknown): QuestionTable | null {
 export function questionFromRow(row: QuestionRow, evidence: EvidenceInfo | undefined): StudyQuestion | null {
   if (row.status === "retired" || !evidence || !SUBJECTS.has(row.subject_id)) return null;
   if (!Array.isArray(row.options) || row.options.length !== 4) return null;
-  const options = row.options.map((o: Record<string, unknown>) => ({
-    label: String(o.label) as OptionLabel,
-    text: String(o.text ?? ""),
-    isCorrect: o.is_correct === true,
-    feedback: String(o.explanation_feedback ?? ""),
-  }));
+  const subject = row.subject_id as SubjectCode;
+  const options = row.options.map((o: Record<string, unknown>) => {
+    const isCorrect = o.is_correct === true;
+    // En la base el diagnostico viaja como distractor_type; en los lotes JSON, como distractor_diagnosis.
+    const diagnosis = str(o.distractor_type) ?? str(o.distractor_diagnosis);
+    return {
+      label: String(o.label) as OptionLabel,
+      text: String(o.text ?? ""),
+      isCorrect,
+      feedback: String(o.explanation_feedback ?? ""),
+      errorTag: !isCorrect && diagnosis ? classifyDistractor(subject, diagnosis) : null,
+    };
+  });
   if (!options.every((o) => LABELS.has(o.label)) || options.filter((o) => o.isCorrect).length !== 1) return null;
   const ctx = (typeof row.context_content === "object" && row.context_content !== null
     ? row.context_content
     : {}) as Record<string, unknown>;
   return {
     questionId: row.id,
-    subject: row.subject_id as SubjectCode,
+    subject,
     competencyCode: evidence.competencyCode,
     evidenceId: evidence.code,
     irt: { a: row.irt_a, b: row.irt_b, c: row.irt_c },

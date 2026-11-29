@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DemoEvidenceInsights } from "@/components/EvidenceInsights";
 import { ResetDemoButton } from "@/components/ResetDemoButton";
 import { ReviewTray } from "@/components/ReviewTray";
 import { StudyMenu } from "@/components/StudyMenu";
@@ -20,6 +21,7 @@ export default function DemoPage() {
       </section>
       <StudyMenu basePath="/demo/estudiar" />
       <ReviewTray basePath="/demo/estudiar" scope="demo" />
+      <DemoEvidenceInsights rescueHref="/demo/estudiar?modo=rescate" />
       <section className="card text-sm">
         <p>
           ¿Quieres que tu progreso se guarde y te siga en el celular y el computador?{" "}

@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AccountRepository } from "@/lib/study/accountRepository";
 import { DemoRepository } from "@/lib/study/demoRepository";
+import { EVIDENCES_PER_SUBJECT } from "@/lib/study/evidenceNames";
 import { loadMarks, toggleMark } from "@/lib/study/marks";
 import type { ReviewSet } from "@/lib/study/modes";
 import {
@@ -20,6 +21,7 @@ import {
   newId,
   planSession,
   recentErrorIds,
+  rescueIds,
   reviewCard,
   snapshotFrom,
   type PlannedSession,
@@ -75,6 +77,12 @@ const REVIEW_INFO: Record<ReviewSet, { title: string; intro: string; empty: stri
     title: "Errores recientes",
     intro: "Las preguntas que fallaste en los últimos 14 días, la más reciente primero. Reinténtalas antes de que se te olviden.",
     empty: "No tienes errores en los últimos 14 días. ¡Buen trabajo!",
+  },
+  rescue: {
+    title: "Sesión de rescate",
+    intro:
+      "Hazla antes de un simulacro: unas 15 preguntas con los repasos que estás por olvidar y tus evidencias más débiles, las que más suben el Puntaje Global.",
+    empty: "Aún no hay nada que rescatar. Haz primero el diagnóstico o una sesión diaria.",
   },
 };
 
@@ -189,7 +197,13 @@ export function SessionRunner({
         const currentMarks = loadMarks(markScope);
         setMarks(currentMarks);
         const subset =
-          reviewSet === "marked" ? currentMarks : reviewSet === "errors" ? recentErrorIds(progress.attempts, now) : null;
+          reviewSet === "marked"
+            ? currentMarks
+            : reviewSet === "errors"
+              ? recentErrorIds(progress.attempts, now)
+              : reviewSet === "rescue"
+                ? rescueIds(loadedBank, progress, profile, now, EVIDENCES_PER_SUBJECT)
+                : null;
         setPlan(
           planSession(mode, loadedBank, progress, profile, now, {
             ...(mockScale ? { mockScale } : {}),

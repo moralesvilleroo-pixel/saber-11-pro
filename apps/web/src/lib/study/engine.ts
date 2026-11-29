@@ -3,16 +3,19 @@ import {
   buildDiagnostic,
   buildMockExam,
   buildQuickDiagnostic,
+  buildRescueSession,
   capRatingByConfidence,
   createNewCard,
   estimateAreaScores,
   evidenceMasteryFromAttempts,
+  evidenceProgress,
   Fsrs6,
   getDynamicTargetRetention,
   scoresForPlanner,
   suggestRating,
   type AreaEstimate,
   type Confidence,
+  type EvidenceProgress,
   type FsrsCard,
   type PlanSource,
   type Rating,
@@ -218,6 +221,32 @@ export function recentErrorIds(attempts: readonly AttemptRecord[], now: number):
     .sort((x, y) => y.answeredAt - x.answeredAt)
     .map((a) => a.questionId);
 }
+
+/**
+ * Sesion de rescate antes de un simulacro: tarjetas FSRS con menor recuperabilidad y preguntas nuevas de las
+ * evidencias con mas ganancia posible.
+ */
+export function rescueIds(
+  bank: readonly StudyQuestion[],
+  progress: Progress,
+  profile: StudyProfile,
+  now: number,
+  evidencesPerSubject: Partial<Record<SubjectCode, number>>,
+): string[] {
+  const fsrs = fsrsFor(profile, now);
+  const byId = new Map(bank.map((q) => [q.questionId, q]));
+  const cards = Object.entries(progress.cards).flatMap(([id, card]) => {
+    const q = byId.get(id);
+    return q ? [{ questionId: id, subject: q.subject, retrievability: fsrs.retrievability(card, now) }] : [];
+  });
+  const weak = evidenceProgress(progress.attempts, evidencesPerSubject, now)
+    .filter((e) => e.potentialGain > 0)
+    .map((e) => e.evidenceId);
+  const unseen = bank.filter((q) => !progress.cards[q.questionId]);
+  return buildRescueSession({ cards, weakEvidences: weak, unseen });
+}
+
+export type { EvidenceProgress };
 
 export function reviewCard(fsrs: Fsrs6, card: FsrsCard | undefined, rating: Rating, now: number) {
   return fsrs.review(card ?? createNewCard(now), rating, now);
