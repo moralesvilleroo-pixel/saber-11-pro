@@ -1,5 +1,12 @@
 "use client";
-import { type AreaEstimate, type Confidence, type FsrsCard, type Rating } from "@icfes/core";
+import {
+  MOCK_SECONDS_PER_ITEM,
+  trailingErrorStreak,
+  type AreaEstimate,
+  type Confidence,
+  type FsrsCard,
+  type Rating,
+} from "@icfes/core";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AccountRepository } from "@/lib/study/accountRepository";
@@ -30,6 +37,7 @@ import type {
 import { browserSupabase } from "@/lib/supabase/client";
 import { QuestionCard, SUBJECT_NAMES } from "./QuestionCard";
 import { ScoreSummary } from "./ScoreSummary";
+import { SessionReview, type SessionAnswer } from "./SessionReview";
 
 export type RepositorySource = { kind: "demo"; bank: StudyQuestion[] } | { kind: "account"; userId: string };
 
@@ -76,6 +84,9 @@ const CONFIDENCE: { value: Confidence; label: string; key: string }[] = [
   { value: "guess", label: "Adiviné", key: "c" },
 ];
 
+/** Fallos seguidos que disparan la sugerencia de pausa o cambio de prueba. */
+const STREAK_ALERT = 4;
+
 const OPTION_KEYS: Record<string, number> = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
 
 /** No captura teclas mientras se escribe en un campo ni con modificadores (atajos del navegador). */
@@ -99,12 +110,6 @@ type Phase =
   | { name: "running" }
   | { name: "finished"; estimate: AreaEstimate };
 
-interface Answer {
-  question: StudyQuestion;
-  selected: OptionLabel | null;
-  correct: boolean;
-  confidence: Confidence | null;
-}
 
 /** Ruta de estudio que corresponde a cada inicio: cuenta, demo web o app sin conexión. */
 function studyPathFor(homeHref: string): string {
@@ -156,9 +161,11 @@ export function SessionRunner({
   const markScope = source.kind === "demo" ? "demo" : source.userId;
   const [marks, setMarks] = useState<string[]>([]);
   const [revealed, setRevealed] = useState(false);
-  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [answers, setAnswers] = useState<SessionAnswer[]>([]);
   const [remaining, setRemaining] = useState<number | null>(null);
   const [syncNote, setSyncNote] = useState<string | null>(null);
+  const [clock, setClock] = useState(0);
+  const [streakDismissedAt, setStreakDismissedAt] = useState(-1);
 
   const progressRef = useRef<Progress | null>(null);
   const sessionRef = useRef<SessionRecord | null>(null);
@@ -210,6 +217,13 @@ export function SessionRunner({
     };
   }, [phase.name]);
 
+  // Reloj de ritmo: cuánto lleva la pregunta actual.
+  useEffect(() => {
+    if (phase.name !== "running") return;
+    const t = window.setInterval(() => setClock(Date.now()), 1000);
+    return () => window.clearInterval(t);
+  }, [phase.name]);
+
   const fsrs = useMemo(() => fsrsFor(profile, Date.now()), [profile]);
   const current = plan?.items[index] ?? null;
 
@@ -247,14 +261,27 @@ export function SessionRunner({
       };
       progress.attempts.push(attempt);
       sessionAttempts.current.push(attempt);
-      setAnswers((a) => [...a, { question: q, selected: choice, correct: graded.correct, confidence: conf }]);
+      const expectedTimeMs = (mode === "mock_exam" ? MOCK_SECONDS_PER_ITEM : q.estimatedTimeSeconds) * 1000;
+      const marked = loadMarks(markScope).includes(q.questionId);
+      setAnswers((a) => [
+        ...a,
+        {
+          question: q,
+          selected: choice,
+          correct: graded.correct,
+          confidence: conf,
+          marked,
+          responseTimeMs: elapsedMs,
+          expectedTimeMs,
+        },
+      ]);
       await repo.recordAnswer(session, attempt, res.card, {
         retrievability: prev ? res.retrievabilityBefore : null,
         elapsedDays: res.elapsedDays,
         scheduledDays: res.scheduledDays,
       });
     },
-    [fsrs, mode, repo],
+    [fsrs, mode, repo, markScope],
   );
 
   const finish = useCallback(async () => {
@@ -465,7 +492,6 @@ export function SessionRunner({
 
   if (phase.name === "finished") {
     const correct = answers.filter((a) => a.correct).length;
-    const toReview = mode === "mock_exam" ? answers : answers.filter((a) => !a.correct);
     return (
       <div className="space-y-4">
         <div className="card">
@@ -506,30 +532,7 @@ export function SessionRunner({
             </div>
           </section>
         )}
-        {toReview.length > 0 && (
-          <section className="space-y-3" aria-labelledby="repaso">
-            <h2 id="repaso" className="text-lg font-semibold">
-              {mode === "mock_exam" ? "Revisa tus respuestas" : "Vuelve sobre tus errores"}
-            </h2>
-            {toReview.map((a, i) => (
-              <details key={a.question.questionId} className="card">
-                <summary className="cursor-pointer font-medium">
-                  {a.correct ? "✓" : "✗"} {a.question.stem}
-                </summary>
-                <div className="mt-3">
-                  <QuestionCard
-                    question={a.question}
-                    index={i}
-                    total={toReview.length}
-                    selected={a.selected}
-                    revealed
-                    onSelect={() => undefined}
-                  />
-                </div>
-              </details>
-            ))}
-          </section>
-        )}
+        <SessionReview answers={answers} isMock={mode === "mock_exam"} />
         <div className="flex flex-wrap gap-3">
           <Link href={homeHref} className="btn-primary">
             Volver al inicio
@@ -542,6 +545,10 @@ export function SessionRunner({
   if (!plan || !current) return null;
   const graded = revealed ? gradeAnswer(current, selected, revealedAt.current ?? 0, confidence) : null;
   const isMarked = marks.includes(current.questionId);
+  const expectedSeconds = mode === "mock_exam" ? MOCK_SECONDS_PER_ITEM : current.estimatedTimeSeconds;
+  const spentSeconds = Math.max(0, ((revealed && revealedAt.current !== null ? shownAt.current + revealedAt.current : clock) - shownAt.current) / 1000);
+  const streak = mode === "mock_exam" ? 0 : trailingErrorStreak(answers.map((a) => a.correct));
+  const showStreak = streak >= STREAK_ALERT && answers.length - streakDismissedAt >= STREAK_ALERT;
 
   return (
     <div className="space-y-4">
@@ -570,6 +577,28 @@ export function SessionRunner({
           style={{ width: `${(index / plan.items.length) * 100}%` }}
         />
       </div>
+
+      <p className="flex items-center justify-between text-xs text-muted" aria-hidden="true">
+        <span className={spentSeconds > expectedSeconds * 1.5 ? "font-semibold text-warn" : ""}>
+          Ritmo: {formatClock(spentSeconds)} de {formatClock(expectedSeconds)} sugeridos
+        </span>
+        {spentSeconds > expectedSeconds * 1.5 && <span className="text-warn">Si dudas, elige y sigue</span>}
+      </p>
+
+      {showStreak && (
+        <div className="rounded-lg bg-warn-bg p-3 text-sm text-warn" role="status">
+          <p className="font-semibold">Llevas {streak} fallos seguidos.</p>
+          <p className="mt-1">El cansancio también cuenta. Toma una pausa de 2 minutos o cambia de prueba.</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" className="btn-secondary" onClick={() => setStreakDismissedAt(answers.length)}>
+              Sigo
+            </button>
+            <Link href={homeHref} className="btn-secondary">
+              Cambiar de prueba
+            </Link>
+          </div>
+        </div>
+      )}
 
       <QuestionCard
         question={current}

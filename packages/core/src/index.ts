@@ -7,4 +7,5 @@ export * from "./spaced-repetition/rating.js";
 export * from "./planner/adaptivePlanner.js";
 export * from "./item-bank/itemSchema.js";
 export * from "./session/sessionBuilder.js";
+export * from "./session/pacing.js";
 export * from "./sync/fsrsRow.js";

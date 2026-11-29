@@ -25,8 +25,16 @@ Osman pidió 13 mejoras de UX, FSRS-6 y simulacros; se entregan en PR pequeños 
   en simulacro. Las marcas viven en el dispositivo (`lib/study/marks.ts`, por cuenta), no se sincronizan.
 - e2e del demo cubre confianza, marcadas, errores y diagnóstico relámpago.
 
+### Hecho (grupo 3)
+- **Ritmo por pregunta**: "Ritmo: m:ss de m:ss sugeridos" (tiempo estimado de la pregunta; en simulacro
+  `MOCK_SECONDS_PER_ITEM` ≈ 107 s), en color de alerta pasado 1,5x.
+- **Alerta de racha de fallos**: 4 errores seguidos (fuera del simulacro) sugieren pausa o cambiar de prueba
+  (`trailingErrorStreak`).
+- **Precisión vs. velocidad** al terminar (`speedAccuracyProfile` en core: precipitado / lento / equilibrado).
+- **Revisión filtrable** (`SessionReview`): Todas, Falladas, Acertadas con duda (confianza Dudo/Adiviné o ☆ marcada,
+  que en el simulacro hace de "duda"), Lentas y por prueba.
+
 ### Siguiente
-- Grupo 3: ritmo por pregunta, precisión vs. velocidad, revisión filtrable post-simulacro.
 - Grupo 4: etiquetas de error en distractores, evolución por evidencia, sesión de rescate.
 - Grupo 5: simulacro en dos sesiones con pausas y rachas por consistencia.
 
