@@ -110,6 +110,27 @@ const review = await page.getByRole("heading", { name: "Revisa tus respuestas" }
 if (!review) fail("el simulacro no muestra la revision al final");
 console.log(`OK simulacro: ${mock} preguntas, ${timeText}`);
 
+// Resistencia progresiva: nivel 2 en dos sesiones con pausa controlada
+await page.goto(`${BASE}/demo/estudiar?modo=simulacro&escala=media`);
+if (!(await page.getByRole("heading", { name: "Resistencia progresiva" }).isVisible())) fail("falta la escalera de resistencia");
+await page.getByText(/2 sesiones/).waitFor({ timeout: 5000 }).catch(() => fail("el nivel 2 no se divide en dos sesiones"));
+await page.getByRole("button", { name: "Empezar" }).click();
+await page.locator("article ul button").first().click();
+await page.getByRole("button", { name: "Siguiente" }).click();
+await page.getByRole("button", { name: "Terminar la sesión 1" }).click();
+await page.getByRole("heading", { name: "Pausa controlada" }).waitFor({ timeout: 5000 }).catch(() => fail("no hay pausa entre sesiones"));
+await page.getByRole("button", { name: /Empezar la sesión 2/ }).click();
+await page.getByText(/sesión 2 de 2/).waitFor({ timeout: 5000 }).catch(() => fail("no arranca la sesión 2"));
+await page.getByRole("button", { name: "Terminar simulacro" }).click();
+await page.getByRole("heading", { name: "Revisa tus respuestas" }).waitFor({ timeout: 10_000 }).catch(() => fail("el simulacro en dos sesiones no cierra"));
+console.log("OK simulacro en dos sesiones con pausa");
+
+// Racha por constancia (la sesion diaria de arriba ya cuenta hoy)
+await page.goto(`${BASE}/demo`);
+await page.getByRole("heading", { name: "Racha de constancia" }).waitFor({ timeout: 5000 }).catch(() => fail("falta la racha de constancia"));
+if (!(await page.getByText("Hoy ya cumpliste. ¡Bien!").isVisible())) fail("la sesion diaria completa no cuenta para la racha");
+console.log("OK racha de constancia");
+
 const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("saber11:demo:progress:v1") ?? "{}"));
 console.log(`OK progreso local: ${stored.attempts?.length} intentos, ${Object.keys(stored.cards ?? {}).length} tarjetas`);
 

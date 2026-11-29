@@ -4,6 +4,8 @@ import {
   buildMockExam,
   buildQuickDiagnostic,
   buildRescueSession,
+  mockLevelForScale,
+  splitMockExam,
   capRatingByConfidence,
   createNewCard,
   estimateAreaScores,
@@ -16,6 +18,7 @@ import {
   type AreaEstimate,
   type Confidence,
   type EvidenceProgress,
+  type MockPart,
   type FsrsCard,
   type PlanSource,
   type Rating,
@@ -35,6 +38,9 @@ export interface PlannedSession {
   timeLimitSeconds: number | null;
   /** Mensaje para el estudiante cuando el banco no alcanza para lo pedido. */
   note: string | null;
+  /** Simulacro: sesiones (partes) con su tiempo y la pausa controlada entre ellas. */
+  mockParts?: MockPart[];
+  breakSeconds?: number;
 }
 
 export function daysUntil(dateIso: string | null, now: number): number {
@@ -122,7 +128,9 @@ export function planSession(
   }
 
   if (mode === "mock_exam") {
-    const plan = buildMockExam(bank, { scale: options.mockScale ?? 1 });
+    const level = mockLevelForScale(options.mockScale ?? 1);
+    const plan = buildMockExam(bank, { scale: level.scale });
+    const mockParts = splitMockExam(plan.items.length, plan.timeLimitSeconds, level.parts);
     const missing = Object.entries(plan.coverage)
       .filter(([, c]) => c.planned === 0)
       .map(([s]) => s);
@@ -131,6 +139,8 @@ export function planSession(
       items: plan.items,
       sources: Object.fromEntries(plan.items.map((q) => [q.questionId, "mock_exam" as const])),
       timeLimitSeconds: plan.timeLimitSeconds,
+      mockParts,
+      breakSeconds: mockParts.length > 1 ? level.breakSeconds : 0,
       note:
         missing.length > 0
           ? `Aún no hay preguntas de ${missing.join(", ")}; el simulacro incluye solo las pruebas con material.`

@@ -31,8 +31,8 @@ export function isQuickSlug(slug: string | string[] | undefined): boolean {
   return (Array.isArray(slug) ? slug[0] : slug) === "relampago";
 }
 
-/** "media" = media sesion del simulacro (PRD 3.5: resistencia progresiva). */
+/** Resistencia progresiva (PRD 3.5): "cuarto" = nivel 1, "media" = nivel 2, "completo" o nada = nivel 3. */
 export function mockScaleFromParam(v: string | string[] | undefined): number | undefined {
   const s = Array.isArray(v) ? v[0] : v;
-  return s === "media" ? 0.5 : s === "cuarto" ? 0.25 : undefined;
+  return s === "media" ? 0.5 : s === "cuarto" ? 0.25 : s === "completo" ? 1 : undefined;
 }

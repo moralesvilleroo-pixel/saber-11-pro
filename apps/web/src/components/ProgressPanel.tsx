@@ -6,6 +6,7 @@ import { estimateFromAttempts } from "@/lib/study/engine";
 import { browserSupabase } from "@/lib/supabase/client";
 import type { AttemptRecord } from "@/lib/study/types";
 import { EvidenceInsights } from "./EvidenceInsights";
+import { HabitStreak } from "./HabitStreak";
 import { ScoreSummary } from "./ScoreSummary";
 
 interface Stats {
@@ -71,6 +72,7 @@ export function ProgressPanel({ userId }: { userId: string }) {
           Hay {stats.pending} respuestas guardadas en este dispositivo que se enviarán cuando haya conexión.
         </p>
       )}
+      <HabitStreak attempts={stats.attempts} scope={userId} />
       <ScoreSummary estimate={stats.estimate} title="Tu estimación actual" />
       <EvidenceInsights attempts={stats.attempts} rescueHref="/estudiar?modo=rescate" />
     </div>

@@ -1,4 +1,5 @@
 import type { FsrsCard } from "@icfes/core";
+import { clearHabits } from "./habits";
 import { readJson, writeJson } from "./localStore";
 import type { AttemptRecord, Progress, ScoreSnapshot, SessionRecord, StudyQuestion, StudyRepository, SyncState } from "./types";
 
@@ -42,4 +43,5 @@ export class DemoRepository implements StudyRepository {
 
 export function resetDemoProgress(): void {
   writeJson(KEY, EMPTY);
+  clearHabits("demo");
 }

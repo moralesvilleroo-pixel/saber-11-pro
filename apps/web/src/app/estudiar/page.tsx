@@ -20,7 +20,7 @@ export default async function StudyPage({
   const reviewSet = reviewSetFromSlug(params.modo);
   return (
     <SessionRunner
-      key={String(params.modo)}
+      key={`${String(params.modo)}-${String(params.escala ?? "")}`}
       mode={mode}
       quick={isQuickSlug(params.modo)}
       {...(reviewSet ? { reviewSet } : {})}

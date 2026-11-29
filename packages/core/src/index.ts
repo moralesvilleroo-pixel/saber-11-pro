@@ -10,4 +10,5 @@ export * from "./item-bank/errorTags.js";
 export * from "./session/sessionBuilder.js";
 export * from "./session/pacing.js";
 export * from "./session/evidenceProgress.js";
+export * from "./session/endurance.js";
 export * from "./sync/fsrsRow.js";
