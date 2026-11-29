@@ -131,6 +131,20 @@ export function buildDiagnostic<T extends BankQuestion>(pool: readonly T[], size
   return out;
 }
 
+/**
+ * Diagnóstico relámpago (antes del registro): una pregunta por prueba, en el orden del examen,
+ * la de dificultad más cercana a la media (b ≈ 0) para que el primer estimado sea lo más informativo posible.
+ */
+export function buildQuickDiagnostic<T extends BankQuestion>(pool: readonly T[]): T[] {
+  const bySubject = groupBySubject(pool);
+  return SUBJECT_CODES.flatMap((s) => {
+    const best = [...bySubject[s]].sort(
+      (a, b) => Math.abs(a.irt.b) - Math.abs(b.irt.b) || cmp(a.questionId, b.questionId),
+    )[0];
+    return best ? [best] : [];
+  });
+}
+
 export interface MockExamPlan<T> {
   items: T[];
   timeLimitSeconds: number;

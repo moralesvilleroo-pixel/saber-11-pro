@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:p-2">
           Saltar al contenido
         </a>
-        <header className="border-b border-border bg-surface">
+        <header className="site-chrome border-b border-border bg-surface">
           <nav className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
             <Link href="/" className="text-lg font-bold text-primary">
               Saber11 Pro
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="contenido" className="mx-auto max-w-3xl px-4 py-6">
           {children}
         </main>
-        <footer className="mx-auto max-w-3xl px-4 pb-8 pt-4 text-sm text-muted">
+        <footer className="site-chrome mx-auto max-w-3xl px-4 pb-8 pt-4 text-sm text-muted">
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/privacidad" className="hover:underline">
               Política de Tratamiento de Datos

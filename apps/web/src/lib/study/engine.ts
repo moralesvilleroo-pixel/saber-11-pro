@@ -2,6 +2,7 @@ import {
   buildDailyPlan,
   buildDiagnostic,
   buildMockExam,
+  buildQuickDiagnostic,
   createNewCard,
   estimateAreaScores,
   evidenceMasteryFromAttempts,
@@ -73,8 +74,19 @@ export function planSession(
   progress: Progress,
   profile: StudyProfile,
   now: number,
-  options: { mockScale?: number } = {},
+  options: { mockScale?: number; quick?: boolean } = {},
 ): PlannedSession {
+  if (mode === "diagnostic" && options.quick) {
+    const items = buildQuickDiagnostic(bank);
+    return {
+      mode,
+      items,
+      sources: Object.fromEntries(items.map((q) => [q.questionId, "diagnostic" as const])),
+      timeLimitSeconds: null,
+      note: null,
+    };
+  }
+
   if (mode === "diagnostic") {
     const items = buildDiagnostic(bank, DIAGNOSTIC_SIZE);
     return {

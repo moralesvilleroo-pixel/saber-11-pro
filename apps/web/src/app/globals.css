@@ -290,3 +290,8 @@ body {
 .prose-text p + p {
   margin-top: 0.75rem;
 }
+
+/* Modo enfocado: mientras se responde solo quedan el enunciado, las opciones, el cronómetro y la acción. */
+html[data-focus="on"] .site-chrome {
+  display: none;
+}

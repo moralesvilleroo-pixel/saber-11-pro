@@ -48,6 +48,21 @@ const MODE_INFO: Record<StudyMode, { title: string; intro: string }> = {
   },
 };
 
+const QUICK_INFO = {
+  title: "Diagnóstico relámpago",
+  intro:
+    "Cinco preguntas, una por prueba. Al final verás un primer mapa de tus brechas y un estimado inicial de tu Puntaje Global.",
+};
+
+const OPTION_KEYS: Record<string, number> = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+
+/** No captura teclas mientras se escribe en un campo ni con modificadores (atajos del navegador). */
+function ignoreKey(e: KeyboardEvent): boolean {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return true;
+  const el = e.target as HTMLElement | null;
+  return !!el && (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName));
+}
+
 const RATINGS: { value: Rating; label: string; hint: string }[] = [
   { value: 1, label: "Otra vez", hint: "Fallé o no la sabía" },
   { value: 2, label: "Difícil", hint: "Acerté con mucho esfuerzo" },
@@ -68,6 +83,11 @@ interface Answer {
   correct: boolean;
 }
 
+/** Ruta de estudio que corresponde a cada inicio: cuenta, demo web o app sin conexión. */
+function studyPathFor(homeHref: string): string {
+  return homeHref === "/demo" ? "/demo/estudiar" : "/estudiar";
+}
+
 function formatClock(totalSeconds: number): string {
   const s = Math.max(0, Math.floor(totalSeconds));
   const h = Math.floor(s / 3600);
@@ -83,12 +103,15 @@ export function SessionRunner({
   source,
   profile,
   mockScale,
+  quick = false,
   homeHref,
 }: {
   mode: StudyMode;
   source: RepositorySource;
   profile: StudyProfile;
   mockScale?: number;
+  /** Diagnóstico relámpago: 5 preguntas, una por prueba. */
+  quick?: boolean;
   homeHref: string;
 }) {
   const repo: StudyRepository = useMemo(
@@ -126,7 +149,12 @@ export function SessionRunner({
         if (cancelled) return;
         progressRef.current = progress;
         setBank(loadedBank);
-        setPlan(planSession(mode, loadedBank, progress, profile, Date.now(), mockScale ? { mockScale } : {}));
+        setPlan(
+          planSession(mode, loadedBank, progress, profile, Date.now(), {
+            ...(mockScale ? { mockScale } : {}),
+            ...(quick ? { quick } : {}),
+          }),
+        );
         setPhase({ name: "intro" });
       } catch (e) {
         if (!cancelled) setPhase({ name: "error", message: e instanceof Error ? e.message : String(e) });
@@ -135,7 +163,17 @@ export function SessionRunner({
     return () => {
       cancelled = true;
     };
-  }, [repo, mode, profile, mockScale]);
+  }, [repo, mode, profile, mockScale, quick]);
+
+  // Modo enfocado: mientras se responde se ocultan la barra superior, los enlaces y el pie de página.
+  useEffect(() => {
+    if (phase.name !== "running") return;
+    const root = document.documentElement;
+    root.dataset.focus = "on";
+    return () => {
+      delete root.dataset.focus;
+    };
+  }, [phase.name]);
 
   const fsrs = useMemo(() => fsrsFor(profile, Date.now()), [profile]);
   const current = plan?.items[index] ?? null;
@@ -237,6 +275,44 @@ export function SessionRunner({
     return () => window.removeEventListener("online", onOnline);
   }, [repo]);
 
+  // Atajos de teclado: A-D o 1-4 eligen opción; tras ver la respuesta, 1-4 califican en la sesión diaria;
+  // Enter o flecha derecha avanzan (con la calificación sugerida en la sesión diaria).
+  useEffect(() => {
+    if (phase.name !== "running" || !current) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (ignoreKey(e)) return;
+      const key = e.key.toLowerCase();
+      const advance = key === "enter" || key === "arrowright";
+      if (!revealed) {
+        const i = OPTION_KEYS[key];
+        const option = i === undefined ? undefined : current.options[i];
+        if (option) {
+          e.preventDefault();
+          onSelect(option.label);
+        } else if (advance && mode === "mock_exam") {
+          e.preventDefault();
+          void next(null);
+        }
+        return;
+      }
+      if (mode === "fsrs_daily") {
+        const rating = RATINGS.find((r) => String(r.value) === key);
+        if (rating) {
+          e.preventDefault();
+          void next(rating.value);
+        } else if (advance) {
+          e.preventDefault();
+          void next(gradeAnswer(current, selected, revealedAt.current ?? 0).suggested);
+        }
+      } else if (advance) {
+        e.preventDefault();
+        void next(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   function start() {
     if (!plan) return;
     sessionRef.current = {
@@ -292,7 +368,7 @@ export function SessionRunner({
     );
   }
 
-  const info = MODE_INFO[mode];
+  const info = quick ? QUICK_INFO : MODE_INFO[mode];
 
   if (phase.name === "intro" && plan) {
     return (
@@ -334,8 +410,35 @@ export function SessionRunner({
         </div>
         <ScoreSummary
           estimate={phase.estimate}
-          title={mode === "fsrs_daily" ? "Tu estimación con todo lo que has respondido" : "Estimación de esta sesión"}
+          title={
+            quick
+              ? "Tu mapa de brechas inicial"
+              : mode === "fsrs_daily"
+                ? "Tu estimación con todo lo que has respondido"
+                : "Estimación de esta sesión"
+          }
         />
+        {quick && (
+          <section className="card space-y-3">
+            <p className="leading-relaxed">
+              Con una pregunta por prueba este estimado es solo un punto de partida. El diagnóstico completo (45
+              preguntas) y la sesión diaria afinan tu puntaje y te dicen qué estudiar primero.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {repo.kind === "demo" && (
+                <Link href="/registro" className="btn-primary">
+                  Crear cuenta gratis
+                </Link>
+              )}
+              <Link
+                href={`${studyPathFor(homeHref)}?modo=diagnostico`}
+                className={repo.kind === "demo" ? "btn-secondary" : "btn-primary"}
+              >
+                Hacer el diagnóstico completo
+              </Link>
+            </div>
+          </section>
+        )}
         {toReview.length > 0 && (
           <section className="space-y-3" aria-labelledby="repaso">
             <h2 id="repaso" className="text-lg font-semibold">
@@ -397,6 +500,11 @@ export function SessionRunner({
         revealed={revealed}
         onSelect={onSelect}
       />
+
+      <p className="hidden text-xs text-muted sm:block">
+        Teclado: A–D o 1–4 eligen la opción
+        {mode === "fsrs_daily" ? " · después, 1–4 califican" : ""} · Enter avanza
+      </p>
 
       {mode === "mock_exam" && (
         <div className="flex flex-wrap gap-3">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { SessionRunner } from "@/components/SessionRunner";
 import { requireProfile } from "@/lib/auth";
-import { mockScaleFromParam, modeFromSlug } from "@/lib/study/modes";
+import { isQuickSlug, mockScaleFromParam, modeFromSlug } from "@/lib/study/modes";
 
 export const metadata: Metadata = { title: "Estudiar" };
 export const dynamic = "force-dynamic";
@@ -19,8 +19,9 @@ export default async function StudyPage({
   const scale = mockScaleFromParam(params.escala);
   return (
     <SessionRunner
-      key={mode}
+      key={`${mode}-${isQuickSlug(params.modo) ? "q" : ""}`}
       mode={mode}
+      quick={isQuickSlug(params.modo)}
       source={{ kind: "account", userId: user.id }}
       profile={{
         displayName: profile.display_name,

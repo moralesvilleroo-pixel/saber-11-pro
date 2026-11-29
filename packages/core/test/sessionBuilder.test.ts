@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   apportion,
   buildDiagnostic,
+  buildQuickDiagnostic,
   buildMockExam,
   estimateAreaScores,
   evidenceMasteryFromAttempts,
@@ -37,6 +38,23 @@ describe("apportion", () => {
 
   it("no inventa material: si el total supera la suma de topes, entrega los topes", () => {
     expect(apportion(50, { a: 1, b: 1 }, { a: 3, b: 4 })).toEqual({ a: 3, b: 4 });
+  });
+});
+
+describe("buildQuickDiagnostic", () => {
+  it("toma una pregunta por prueba, en el orden del examen, con b cercano a 0", () => {
+    const d = buildQuickDiagnostic(FULL_POOL);
+    expect(d.map((q) => q.subject)).toEqual(["LC", "MA", "SC", "CN", "IN"]);
+    expect(d.every((q) => q.irt.b === 0)).toBe(true);
+  });
+
+  it("omite las pruebas sin preguntas", () => {
+    const d = buildQuickDiagnostic([...bank("MA", 5), ...bank("IN", 5)]);
+    expect(d.map((q) => q.subject)).toEqual(["MA", "IN"]);
+  });
+
+  it("es determinista", () => {
+    expect(buildQuickDiagnostic(FULL_POOL)).toEqual(buildQuickDiagnostic([...FULL_POOL].reverse()));
   });
 });
 
