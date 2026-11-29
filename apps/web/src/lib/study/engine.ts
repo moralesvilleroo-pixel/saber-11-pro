@@ -3,6 +3,7 @@ import {
   buildDiagnostic,
   buildMockExam,
   buildQuickDiagnostic,
+  capRatingByConfidence,
   createNewCard,
   estimateAreaScores,
   evidenceMasteryFromAttempts,
@@ -11,6 +12,7 @@ import {
   scoresForPlanner,
   suggestRating,
   type AreaEstimate,
+  type Confidence,
   type FsrsCard,
   type PlanSource,
   type Rating,
@@ -74,8 +76,23 @@ export function planSession(
   progress: Progress,
   profile: StudyProfile,
   now: number,
-  options: { mockScale?: number; quick?: boolean } = {},
+  options: { mockScale?: number; quick?: boolean; subset?: readonly string[] } = {},
 ): PlannedSession {
+  if (options.subset) {
+    const byId = new Map(bank.map((q) => [q.questionId, q]));
+    const items = options.subset.flatMap((id) => {
+      const q = byId.get(id);
+      return q ? [q] : [];
+    }).slice(0, REVIEW_SET_MAX);
+    return {
+      mode,
+      items,
+      sources: Object.fromEntries(items.map((q) => [q.questionId, "error_reinforcement" as const])),
+      timeLimitSeconds: null,
+      note: null,
+    };
+  }
+
   if (mode === "diagnostic" && options.quick) {
     const items = buildQuickDiagnostic(bank);
     return {
@@ -166,11 +183,40 @@ export function planSession(
 export interface GradedAnswer {
   correct: boolean;
   suggested: Rating;
+  /** Calificación máxima que admite la confianza declarada (4 si no hay tope). */
+  maxRating: Rating;
 }
 
-export function gradeAnswer(q: StudyQuestion, selected: OptionLabel | null, responseTimeMs: number): GradedAnswer {
+export function gradeAnswer(
+  q: StudyQuestion,
+  selected: OptionLabel | null,
+  responseTimeMs: number,
+  confidence: Confidence | null = null,
+): GradedAnswer {
   const correct = selected !== null && q.options.some((o) => o.label === selected && o.isCorrect);
-  return { correct, suggested: suggestRating(correct, responseTimeMs, q.estimatedTimeSeconds * 1000) };
+  const raw = suggestRating(correct, responseTimeMs, q.estimatedTimeSeconds * 1000);
+  return {
+    correct,
+    suggested: capRatingByConfidence(raw, correct, confidence),
+    maxRating: capRatingByConfidence(4, correct, confidence),
+  };
+}
+
+/** Máximo de preguntas en una sesión de marcadas o errores recientes. */
+export const REVIEW_SET_MAX = 30;
+const RECENT_ERROR_DAYS = 14;
+
+/** Preguntas cuyo último intento fue un error en los últimos 14 días, la más reciente primero. */
+export function recentErrorIds(attempts: readonly AttemptRecord[], now: number): string[] {
+  const latest = new Map<string, AttemptRecord>();
+  for (const a of attempts) {
+    const prev = latest.get(a.questionId);
+    if (!prev || a.answeredAt >= prev.answeredAt) latest.set(a.questionId, a);
+  }
+  return [...latest.values()]
+    .filter((a) => !a.correct && now - a.answeredAt <= RECENT_ERROR_DAYS * DAY_MS)
+    .sort((x, y) => y.answeredAt - x.answeredAt)
+    .map((a) => a.questionId);
 }
 
 export function reviewCard(fsrs: Fsrs6, card: FsrsCard | undefined, rating: Rating, now: number) {

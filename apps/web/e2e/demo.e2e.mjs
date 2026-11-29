@@ -25,6 +25,8 @@ async function answerAll({ rate }) {
     if (rate === "mock") {
       await page.getByRole("button", { name: /^(Siguiente|Omitir)$/ }).click();
     } else {
+      // Antes de ver la solucion se declara la confianza
+      await page.getByRole("button", { name: /^Seguro/ }).click();
       // Retroalimentacion de las cuatro opciones visible tras responder
       const feedback = await page.locator("article ul li p").count();
       if (feedback !== 4) fail(`se esperaban 4 retroalimentaciones y hay ${feedback}`);
@@ -42,7 +44,11 @@ await page.goto(`${BASE}/demo`);
 await page.getByRole("link", { name: /Sesión diaria/ }).click();
 await page.getByRole("button", { name: "Empezar" }).click();
 if (SHOTS) await page.screenshot({ path: `${SHOTS}/1-pregunta.png`, fullPage: true });
+await page.getByRole("button", { name: "☆ Marcar" }).click();
 await page.locator("article ul button").first().click();
+await page.getByRole("button", { name: /^Seguro/ }).waitFor({ timeout: 5000 }).catch(() => fail("no pide la confianza"));
+if ((await page.locator("article ul li p").count()) !== 0) fail("muestra la solucion antes de pedir la confianza");
+await page.getByRole("button", { name: /^Seguro/ }).click();
 if (SHOTS) await page.screenshot({ path: `${SHOTS}/2-feedback.png`, fullPage: true });
 await page.getByRole("button", { name: "Bien", exact: true }).click();
 const daily = 1 + (await answerAll({ rate: "fsrs" }));
@@ -55,6 +61,22 @@ if (!(await page.getByText("Lectura Crítica").first().isVisible())) fail("el re
 await page.goto(`${BASE}/demo/estudiar?modo=diaria`);
 const second = await page.getByText(/^\d+ preguntas$/).textContent();
 console.log(`OK segunda sesion diaria planea: ${second}`);
+
+// Bandeja de repaso: la marcada y los errores de la sesion
+await page.goto(`${BASE}/demo/estudiar?modo=marcadas`);
+const marked = await page.getByText(/^\d+ preguntas$/).textContent();
+if (marked !== "1 preguntas") fail(`marcadas: se esperaba 1 y hay ${marked}`);
+await page.goto(`${BASE}/demo/estudiar?modo=errores`);
+const errorsPlanned = await page.getByText(/^\d+ preguntas$/).textContent();
+console.log(`OK bandeja: ${marked} marcadas, ${errorsPlanned} con error reciente`);
+
+// Diagnostico relampago: una pregunta por prueba
+await page.goto(`${BASE}/demo/estudiar?modo=relampago`);
+await page.getByRole("button", { name: "Empezar" }).click();
+const quick = await answerAll({ rate: "auto" });
+if (quick !== 5) fail(`el diagnostico relampago tuvo ${quick} preguntas`);
+if (!(await page.getByText("Tu mapa de brechas inicial").isVisible())) fail("falta el mapa de brechas");
+console.log("OK diagnostico relampago: 5 preguntas");
 
 await page.goto(`${BASE}/demo/estudiar?modo=diagnostico`);
 await page.getByRole("button", { name: "Empezar" }).click();

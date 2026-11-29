@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ConsentPanel } from "@/components/ConsentPanel";
 import { ProgressPanel } from "@/components/ProgressPanel";
 import { SettingsForm } from "@/components/SettingsForm";
+import { ReviewTray } from "@/components/ReviewTray";
 import { StudyMenu } from "@/components/StudyMenu";
 import { requireProfile } from "@/lib/auth";
 
@@ -24,6 +25,7 @@ export default async function HomePage() {
       {canStudy ? (
         <>
           <StudyMenu basePath="/estudiar" />
+          <ReviewTray basePath="/estudiar" scope={user.id} />
           <ProgressPanel userId={user.id} />
           <SettingsForm
             userId={user.id}

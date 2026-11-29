@@ -38,6 +38,8 @@ Guía de Orientación Saber 11 vigente antes de mostrarse al estudiante como dat
 2. **Repetición espaciada FSRS-6.** Cada pregunta respondida se vuelve tarjeta con estado DSR
    (dificultad, estabilidad, recuperabilidad). Calificación 1 Again, 2 Hard, 3 Good, 4 Easy.
    La calificación se propone a partir de acierto y tiempo; el estudiante puede ajustarla.
+   Antes de ver la solución el estudiante marca su confianza (Seguro, Dudo, Adiviné): un acierto adivinado
+   se califica 1 y uno con duda como máximo 2, aunque elija una calificación más alta (pedido de Osman, 2026-11-28).
 3. **Práctica intercalada.** Las sesiones mezclan al menos dos pruebas o competencias distintas;
    no hay bloques largos de un solo tipo de problema (salvo micro-lecciones de refuerzo).
 4. **Autoexplicación tras el error** en Matemáticas y Ciencias: pasos guiados para el concepto fallado.

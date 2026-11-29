@@ -1,10 +1,11 @@
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ResetDemoButton } from "@/components/ResetDemoButton";
+import { ReviewTray } from "@/components/ReviewTray";
 import { SessionRunner } from "@/components/SessionRunner";
 import { StudyMenu } from "@/components/StudyMenu";
 import { ThemePicker } from "@/components/ThemePicker";
-import { isQuickSlug, mockScaleFromParam, modeFromSlug } from "@/lib/study/modes";
+import { isQuickSlug, mockScaleFromParam, modeFromSlug, reviewSetFromSlug } from "@/lib/study/modes";
 import { fullBank } from "./bank";
 import "./styles.css";
 
@@ -42,6 +43,7 @@ function Home() {
         </p>
       </section>
       <StudyMenu basePath="/estudiar" />
+      <ReviewTray basePath="/estudiar" scope="demo" />
       <section className="card text-sm">
         <p className="text-muted">
           Lectura Crítica {bySubject.get("LC") ?? 0} · Matemáticas {bySubject.get("MA") ?? 0} · Sociales{" "}
@@ -62,11 +64,13 @@ function Study({ params }: { params: URLSearchParams }) {
     return null;
   }
   const scale = mockScaleFromParam(params.get("escala") ?? undefined);
+  const reviewSet = reviewSetFromSlug(params.get("modo") ?? undefined);
   return (
     <SessionRunner
-      key={`${mode}-${scale ?? ""}-${params.get("modo") ?? ""}`}
+      key={`${params.get("modo") ?? ""}-${scale ?? ""}`}
       mode={mode}
       quick={isQuickSlug(params.get("modo") ?? undefined)}
+      {...(reviewSet ? { reviewSet } : {})}
       source={{ kind: "demo", bank: fullBank() }}
       profile={{ displayName: null, dailyStudyMinutes: 15, targetExamDate: null, targetGlobalScore: null }}
       {...(scale ? { mockScale: scale } : {})}

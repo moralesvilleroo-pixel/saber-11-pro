@@ -16,8 +16,16 @@ Osman pidió 13 mejoras de UX, FSRS-6 y simulacros; se entregan en PR pequeños 
 - **Atajos de teclado**: A–D o 1–4 eligen opción; tras la respuesta, 1–4 califican en la sesión diaria; Enter o →
   avanzan (con la calificación sugerida en la diaria). Se ignoran en campos de texto y con modificadores.
 
+### Hecho (grupo 2)
+- **Medidor de confianza**: fuera del simulacro, tras elegir opción se pide Seguro/Dudo/Adiviné (teclas Z/X/C)
+  antes de mostrar la solución. `capRatingByConfidence` (core): acierto adivinado → 1, con duda → máx. 2, aunque el
+  estudiante elija más alto (PRD 2.2 actualizado). No se guarda la confianza en la base: queda en la calificación.
+- **Bandeja de repaso** (`ReviewTray` en demo, inicio y app): `?modo=marcadas` y `?modo=errores` (último intento
+  fallido en 14 días, máx. 30), como sesión diaria con FSRS-6. Botón ☆ Marcar (tecla M) en toda pregunta, también
+  en simulacro. Las marcas viven en el dispositivo (`lib/study/marks.ts`, por cuenta), no se sincronizan.
+- e2e del demo cubre confianza, marcadas, errores y diagnóstico relámpago.
+
 ### Siguiente
-- Grupo 2: bandeja de marcadas y errores recientes; medidor de confianza (Seguro/Dudo/Adiviné) conectado a FSRS-6.
 - Grupo 3: ritmo por pregunta, precisión vs. velocidad, revisión filtrable post-simulacro.
 - Grupo 4: etiquetas de error en distractores, evolución por evidencia, sesión de rescate.
 - Grupo 5: simulacro en dos sesiones con pausas y rachas por consistencia.
