@@ -1,0 +1,28 @@
+name: Verificar web
+
+# Revisa desde fuera si la web de producción quedó conectada a Supabase.
+# /inicio sin sesión redirige a /ingresar si las cuentas están activas, o a /configuracion-pendiente si no.
+on:
+  workflow_dispatch:
+    inputs:
+      sitio:
+        description: "Dirección de la web"
+        default: "https://saber-11-pro-v1l3.vercel.app"
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cuentas activas
+        env:
+          SITIO: ${{ inputs.sitio }}
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$SITIO/registro")
+          echo "/registro responde $code"
+          destino=$(curl -s -o /dev/null -w "%{redirect_url}" "$SITIO/inicio")
+          echo "/inicio redirige a: $destino"
+          case "$destino" in
+            *ingresar*) echo "OK: las cuentas están conectadas a Supabase." ;;
+            *configuracion-pendiente*) echo "::error::La web no encuentra una URL o llave pública válida de Supabase."; exit 1 ;;
+            *) echo "::error::Respuesta inesperada de /inicio."; exit 1 ;;
+          esac
