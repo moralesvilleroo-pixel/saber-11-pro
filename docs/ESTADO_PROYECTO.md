@@ -2,6 +2,16 @@
 
 Registro vivo. Actualizar al cierre de cada Pull Request.
 
+## Arreglo: "Invalid supabaseUrl" en producción (2026-11-28)
+
+### Hecho
+- `lib/env.ts` valida las variables públicas: la URL debe ser `https://<ref>.supabase.co` (si falta o está mal,
+  usa la del proyecto, que es pública) y la llave debe ser pública (`sb_publishable_` o JWT con rol `anon`).
+  Acepta comillas, espacios, `/rest/v1` y las dos variables intercambiadas. Una llave `service_role` o
+  `sb_secret_` nunca se usa en el cliente.
+- `proxy.ts` usa la misma validación y no tumba la página si Supabase no responde (antes daba ERR_INVALID_RESPONSE).
+- Flujo "Verificar web" (manual): comprueba desde GitHub que `/inicio` redirige a `/ingresar` (cuentas activas).
+
 ## Arreglo: registro colgado en "Creando..." (2026-11-28)
 
 ### Hecho

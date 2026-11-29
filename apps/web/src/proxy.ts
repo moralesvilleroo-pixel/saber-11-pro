@@ -1,14 +1,14 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { publicEnv } from "./lib/env";
 
 /** Refresca la sesion de Supabase en cada visita a paginas privadas (cookies httpOnly). */
 export async function proxy(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const env = publicEnv();
   let response = NextResponse.next({ request });
-  if (!url || !key) return response;
+  if (!env) return response;
 
-  const supabase = createServerClient(url, key, {
+  const supabase = createServerClient(env.url, env.anonKey, {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (list) => {
@@ -18,7 +18,11 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  await supabase.auth.getUser();
+  try {
+    await supabase.auth.getUser();
+  } catch {
+    // Si Supabase no responde, la página sigue cargando y muestra su propio error.
+  }
   return response;
 }
 
