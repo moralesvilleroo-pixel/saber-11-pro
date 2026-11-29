@@ -112,7 +112,7 @@ console.log(`OK simulacro: ${mock} preguntas, ${timeText}`);
 
 // Resistencia progresiva: nivel 2 en dos sesiones con pausa controlada
 await page.goto(`${BASE}/demo/estudiar?modo=simulacro&escala=media`);
-if (!(await page.getByRole("heading", { name: "Resistencia progresiva" }).isVisible())) fail("falta la escalera de resistencia");
+await page.getByRole("heading", { name: "Resistencia progresiva" }).waitFor({ timeout: 10_000 }).catch(() => fail("falta la escalera de resistencia"));
 await page.getByText(/2 sesiones/).waitFor({ timeout: 5000 }).catch(() => fail("el nivel 2 no se divide en dos sesiones"));
 await page.getByRole("button", { name: "Empezar" }).click();
 await page.locator("article ul button").first().click();
@@ -128,7 +128,7 @@ console.log("OK simulacro en dos sesiones con pausa");
 // Racha por constancia (la sesion diaria de arriba ya cuenta hoy)
 await page.goto(`${BASE}/demo`);
 await page.getByRole("heading", { name: "Racha de constancia" }).waitFor({ timeout: 5000 }).catch(() => fail("falta la racha de constancia"));
-if (!(await page.getByText("Hoy ya cumpliste. ¡Bien!").isVisible())) fail("la sesion diaria completa no cuenta para la racha");
+if (!(await page.getByText("Hoy ya cumpliste. ¡Bien!").waitFor({ timeout: 5000 }).then(() => true, () => false))) fail("la sesion diaria completa no cuenta para la racha");
 console.log("OK racha de constancia");
 
 const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("saber11:demo:progress:v1") ?? "{}"));
