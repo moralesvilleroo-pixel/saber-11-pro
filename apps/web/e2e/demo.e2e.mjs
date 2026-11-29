@@ -70,6 +70,23 @@ await page.goto(`${BASE}/demo/estudiar?modo=errores`);
 const errorsPlanned = await page.getByText(/^\d+ preguntas$/).textContent();
 console.log(`OK bandeja: ${marked} marcadas, ${errorsPlanned} con error reciente`);
 
+// Tipos de error: los distractores muestran su trampa al revelar
+await page.goto(`${BASE}/demo`);
+await page.getByRole("heading", { name: "Dónde puedes subir más" }).waitFor({ timeout: 5000 }).catch(() => fail("falta la evolución por evidencia"));
+const gains = await page.getByText(/puntos de Puntaje Global si la dominas/).count();
+console.log(`OK evolucion por evidencia: ${gains} evidencias con ganancia`);
+
+// Sesion de rescate antes del simulacro
+await page.goto(`${BASE}/demo/estudiar?modo=rescate`);
+const rescue = await page.getByText(/^\d+ preguntas$/).textContent();
+if (rescue === "0 preguntas") fail("la sesion de rescate esta vacia");
+await page.getByRole("button", { name: "Empezar" }).click();
+await page.locator("article ul button").first().click();
+await page.getByRole("button", { name: /^Seguro/ }).click();
+const traps = await page.getByText(/^Trampa:/).count();
+if (traps < 1) fail("no se muestran los tipos de error de los distractores");
+console.log(`OK rescate: ${rescue}; ${traps} trampas visibles`);
+
 // Diagnostico relampago: una pregunta por prueba
 await page.goto(`${BASE}/demo/estudiar?modo=relampago`);
 await page.getByRole("button", { name: "Empezar" }).click();

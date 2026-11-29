@@ -17,6 +17,11 @@ const ITEMS = [
     text: "Preguntas de todas las pruebas con banco disponible para estimar tu punto de partida.",
   },
   {
+    slug: "rescate",
+    title: "Rescate antes del simulacro",
+    text: "Unas 15 preguntas: lo que estás por olvidar y tus evidencias más débiles, las que más suben el puntaje.",
+  },
+  {
     slug: "simulacro",
     title: "Simulacro",
     text: "Con cronómetro y sin retroalimentación hasta el final, como el día del examen.",

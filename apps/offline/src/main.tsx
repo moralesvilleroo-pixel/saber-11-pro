@@ -1,5 +1,6 @@
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { DemoEvidenceInsights } from "@/components/EvidenceInsights";
 import { ResetDemoButton } from "@/components/ResetDemoButton";
 import { ReviewTray } from "@/components/ReviewTray";
 import { SessionRunner } from "@/components/SessionRunner";
@@ -44,6 +45,7 @@ function Home() {
       </section>
       <StudyMenu basePath="/estudiar" />
       <ReviewTray basePath="/estudiar" scope="demo" />
+      <DemoEvidenceInsights rescueHref="/estudiar?modo=rescate" />
       <section className="card text-sm">
         <p className="text-muted">
           Lectura Crítica {bySubject.get("LC") ?? 0} · Matemáticas {bySubject.get("MA") ?? 0} · Sociales{" "}

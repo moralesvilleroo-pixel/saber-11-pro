@@ -1,4 +1,4 @@
-import type { BankQuestion, FsrsCard, Rating, SubjectCode } from "@icfes/core";
+import type { BankQuestion, ErrorTag, FsrsCard, Rating, SubjectCode } from "@icfes/core";
 
 export type OptionLabel = "A" | "B" | "C" | "D";
 export type StudyMode = "diagnostic" | "fsrs_daily" | "mock_exam";
@@ -14,6 +14,8 @@ export interface StudyOption {
   text: string;
   isCorrect: boolean;
   feedback: string;
+  /** Solo en distractores: tipo de error que suele llevar a elegirlo (ERROR_TAGS de @icfes/core). */
+  errorTag: ErrorTag | null;
 }
 
 /** Pregunta lista para mostrar. `evidenceId` es el codigo MBE (p. ej. MA.E2.1). */

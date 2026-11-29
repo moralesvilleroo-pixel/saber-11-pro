@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { AccountRepository } from "@/lib/study/accountRepository";
 import { estimateFromAttempts } from "@/lib/study/engine";
 import { browserSupabase } from "@/lib/supabase/client";
+import type { AttemptRecord } from "@/lib/study/types";
+import { EvidenceInsights } from "./EvidenceInsights";
 import { ScoreSummary } from "./ScoreSummary";
 
 interface Stats {
@@ -12,6 +14,7 @@ interface Stats {
   bank: number;
   estimate: AreaEstimate;
   pending: number;
+  attempts: AttemptRecord[];
 }
 
 export function ProgressPanel({ userId }: { userId: string }) {
@@ -34,6 +37,7 @@ export function ProgressPanel({ userId }: { userId: string }) {
           bank: bank.length,
           estimate: estimateFromAttempts(progress.attempts, bank),
           pending: sync.pending,
+          attempts: progress.attempts,
         });
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : String(e));
@@ -68,6 +72,7 @@ export function ProgressPanel({ userId }: { userId: string }) {
         </p>
       )}
       <ScoreSummary estimate={stats.estimate} title="Tu estimación actual" />
+      <EvidenceInsights attempts={stats.attempts} rescueHref="/estudiar?modo=rescate" />
     </div>
   );
 }

@@ -34,8 +34,20 @@ Osman pidió 13 mejoras de UX, FSRS-6 y simulacros; se entregan en PR pequeños 
 - **Revisión filtrable** (`SessionReview`): Todas, Falladas, Acertadas con duda (confianza Dudo/Adiviné o ☆ marcada,
   que en el simulacro hace de "duda"), Lentas y por prueba.
 
+### Hecho (grupo 4)
+- Tipos de error: `classifyDistractor` (core, `item-bank/errorTags.ts`) traduce el `distractor_diagnosis` de
+  cada distractor (en la base viaja como `distractor_type`) a 8 etiquetas fijas (`ERROR_TAGS`): dato no
+  sustentado, salto lógico, gráfica o tabla, procedimiento, lectura parcial, interpretación, gramática,
+  confusión de conceptos. Clasificación por reglas, sin columnas nuevas. Al revelar, cada distractor muestra
+  "Trampa: …" y la revisión final agrupa "Tus errores más frecuentes".
+- Evolución por evidencia: `evidenceProgress` (core) da dominio, aciertos, cambio frente a hace 7 días y
+  ganancia posible en Puntaje Global (llevar la evidencia a 0,85; supone evidencias de igual peso dentro de la
+  prueba y usa los pesos 3/1 sobre 13). Tarjeta "Dónde puedes subir más" en /inicio, /demo y la app sin conexión.
+- Sesión de rescate (`?modo=rescate`): `buildRescueSession` toma ~60 % tarjetas FSRS con recuperabilidad < 0,9
+  (la menor primero) y completa con preguntas nuevas de las evidencias con más ganancia; 15 preguntas,
+  intercalando pruebas. Se guarda como sesión diaria.
+
 ### Siguiente
-- Grupo 4: etiquetas de error en distractores, evolución por evidencia, sesión de rescate.
 - Grupo 5: simulacro en dos sesiones con pausas y rachas por consistencia.
 
 ## Arreglo: "Invalid supabaseUrl" en producción (2026-11-28)

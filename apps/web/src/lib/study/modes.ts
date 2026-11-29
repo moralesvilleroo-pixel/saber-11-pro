@@ -7,14 +7,18 @@ export const MODE_SLUGS: Record<string, StudyMode> = {
   simulacro: "mock_exam",
   marcadas: "fsrs_daily",
   errores: "fsrs_daily",
+  rescate: "fsrs_daily",
 };
 
-/** Bandeja de repaso: preguntas marcadas o errores recientes (se repasan como sesión diaria, con FSRS-6). */
-export type ReviewSet = "marked" | "errors";
+/**
+ * Bandeja de repaso: preguntas marcadas, errores recientes o rescate antes del simulacro
+ * (se repasan como sesión diaria, con FSRS-6).
+ */
+export type ReviewSet = "marked" | "errors" | "rescue";
 
 export function reviewSetFromSlug(slug: string | string[] | undefined): ReviewSet | null {
   const s = Array.isArray(slug) ? slug[0] : slug;
-  return s === "marcadas" ? "marked" : s === "errores" ? "errors" : null;
+  return s === "marcadas" ? "marked" : s === "errores" ? "errors" : s === "rescate" ? "rescue" : null;
 }
 
 export function modeFromSlug(slug: string | string[] | undefined): StudyMode | null {

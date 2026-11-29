@@ -1,4 +1,5 @@
 "use client";
+import { ERROR_TAGS } from "@icfes/core";
 import type { OptionLabel, StudyQuestion } from "@/lib/study/types";
 
 export const SUBJECT_NAMES: Record<string, string> = {
@@ -118,6 +119,15 @@ export function QuestionCard({ question: q, index, total, selected, revealed, on
                     o.isCorrect ? "text-ok" : isSelected ? "text-bad" : "text-muted"
                   }`}
                 >
+                  {o.errorTag && (
+                    <span
+                      className={`mr-2 inline-block rounded-full border px-2 py-0.5 text-xs font-semibold ${
+                        isSelected ? "border-bad" : "border-border"
+                      }`}
+                    >
+                      Trampa: {ERROR_TAGS[o.errorTag]}
+                    </span>
+                  )}
                   {o.feedback}
                 </p>
               )}
