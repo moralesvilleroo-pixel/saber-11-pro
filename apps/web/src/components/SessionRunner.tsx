@@ -1,10 +1,18 @@
 "use client";
 import {
+  consistencyStreak,
+  consistentDays,
+  dayKey,
+  MOCK_LEVELS,
   MOCK_SECONDS_PER_ITEM,
+  mockLevelForScale,
+  nextMockLevel,
   trailingErrorStreak,
   type AreaEstimate,
   type Confidence,
+  type ConsistencyStreak,
   type FsrsCard,
+  type MockLevel,
   type Rating,
 } from "@icfes/core";
 import Link from "next/link";
@@ -12,6 +20,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AccountRepository } from "@/lib/study/accountRepository";
 import { DemoRepository } from "@/lib/study/demoRepository";
 import { EVIDENCES_PER_SUBJECT } from "@/lib/study/evidenceNames";
+import { loadCycleDays, loadMockLevels, saveCycleDay, saveMockLevel } from "@/lib/study/habits";
 import { loadMarks, toggleMark } from "@/lib/study/marks";
 import type { ReviewSet } from "@/lib/study/modes";
 import {
@@ -116,8 +125,15 @@ type Phase =
   | { name: "error"; message: string }
   | { name: "intro" }
   | { name: "running" }
+  | { name: "break"; until: number }
   | { name: "finished"; estimate: AreaEstimate };
 
+
+const LEVEL_TEXT: Record<MockLevel, { slug: string; title: string; text: string }> = {
+  1: { slug: "cuarto", title: "Nivel 1: un cuarto", text: "Una sola sesión, para tomar ritmo." },
+  2: { slug: "media", title: "Nivel 2: la mitad", text: "Dos sesiones con una pausa de 5 minutos." },
+  3: { slug: "completo", title: "Nivel 3: examen completo", text: "Dos sesiones con una pausa de 15 minutos, como el día del examen." },
+};
 
 /** Ruta de estudio que corresponde a cada inicio: cuenta, demo web o app sin conexión. */
 function studyPathFor(homeHref: string): string {
@@ -174,6 +190,10 @@ export function SessionRunner({
   const [syncNote, setSyncNote] = useState<string | null>(null);
   const [clock, setClock] = useState(0);
   const [streakDismissedAt, setStreakDismissedAt] = useState(-1);
+  /** Parte (sesión) actual del simulacro. */
+  const [part, setPart] = useState(0);
+  const [mockLevels, setMockLevels] = useState<MockLevel[]>([]);
+  const [habit, setHabit] = useState<ConsistencyStreak | null>(null);
 
   const progressRef = useRef<Progress | null>(null);
   const sessionRef = useRef<SessionRecord | null>(null);
@@ -196,6 +216,7 @@ export function SessionRunner({
         const now = Date.now();
         const currentMarks = loadMarks(markScope);
         setMarks(currentMarks);
+        setMockLevels(loadMockLevels(markScope));
         const subset =
           reviewSet === "marked"
             ? currentMarks
@@ -316,6 +337,15 @@ export function SessionRunner({
       ),
     );
     setPhase({ name: "finished", estimate });
+    const today = dayKey(session.endedAt);
+    if (mode === "mock_exam" && plan) {
+      const answered = sessionAttempts.current.filter((a) => a.selected !== null).length;
+      if (answered * 2 >= plan.items.length) saveMockLevel(markScope, mockLevelForScale(mockScale ?? 1).level);
+    }
+    if (mode === "fsrs_daily") {
+      if (!Object.values(progress.cards).some((c) => c.dueAt <= session.endedAt!)) saveCycleDay(markScope, today);
+      setHabit(consistencyStreak([...consistentDays(progress.attempts), ...loadCycleDays(markScope)], today));
+    }
     await repo.finishSession(session, snapshotFrom(estimate, source, session.endedAt), detail);
     const state = await repo.sync();
     if (repo.kind === "account") {
@@ -325,7 +355,7 @@ export function SessionRunner({
           : "Progreso guardado en tu cuenta.",
       );
     }
-  }, [bank, mode, repo]);
+  }, [bank, mode, repo, plan, mockScale, markScope]);
 
   // Cronometro del simulacro
   useEffect(() => {
@@ -340,16 +370,62 @@ export function SessionRunner({
     return () => window.clearInterval(t);
   });
 
-  /** Cierra el simulacro: la pregunta actual con lo marcado y las restantes como omitidas. */
+  /** Fin de la sesión actual del simulacro: índice (excluido) de su última pregunta. */
+  function partEnd(): number {
+    return plan?.mockParts?.[part]?.end ?? plan?.items.length ?? 0;
+  }
+
+  /**
+   * Cierra la sesión actual del simulacro (por tiempo o a pedido): la pregunta actual con lo marcado y las
+   * restantes de esa sesión como omitidas. Si queda otra sesión, sigue la pausa controlada.
+   */
   async function closeMock() {
     if (!plan || closing.current) return;
     closing.current = true;
-    for (let i = index; i < plan.items.length; i++) {
+    const end = partEnd();
+    for (let i = index; i < end; i++) {
       const q = plan.items[i];
       if (q) await commit(q, i === index ? selected : null, null, i === index ? Date.now() - shownAt.current : 0);
     }
-    await finish();
+    if (end < plan.items.length) startBreak();
+    else await finish();
   }
+
+  function startBreak() {
+    if (!plan) return;
+    deadline.current = null;
+    setRemaining(null);
+    const seconds = plan.breakSeconds ?? 0;
+    if (seconds <= 0) startPart(part + 1);
+    else setPhase({ name: "break", until: Date.now() + seconds * 1000 });
+  }
+
+  function startPart(p: number) {
+    const info = plan?.mockParts?.[p];
+    if (!info) return;
+    setPart(p);
+    setIndex(info.start);
+    setSelected(null);
+    setConfidence(null);
+    setRevealed(false);
+    closing.current = false;
+    shownAt.current = Date.now();
+    deadline.current = Date.now() + info.timeLimitSeconds * 1000;
+    setPhase({ name: "running" });
+    window.scrollTo({ top: 0 });
+  }
+
+  // Pausa controlada entre las dos sesiones del simulacro: al terminar el tiempo empieza la segunda.
+  useEffect(() => {
+    if (phase.name !== "break") return;
+    const tick = () => {
+      setClock(Date.now());
+      if (Date.now() >= phase.until) startPart(part + 1);
+    };
+    tick();
+    const t = window.setInterval(tick, 1000);
+    return () => window.clearInterval(t);
+  });
 
   // Enviar lo pendiente al recuperar la conexion
   useEffect(() => {
@@ -416,7 +492,13 @@ export function SessionRunner({
       endedAt: null,
       plannedItems: plan.items.length,
     };
-    deadline.current = plan.timeLimitSeconds ? Date.now() + plan.timeLimitSeconds * 1000 : null;
+    const first = plan.mockParts?.[0];
+    setPart(0);
+    deadline.current = first
+      ? Date.now() + first.timeLimitSeconds * 1000
+      : plan.timeLimitSeconds
+        ? Date.now() + plan.timeLimitSeconds * 1000
+        : null;
     shownAt.current = Date.now();
     setPhase({ name: "running" });
   }
@@ -429,6 +511,10 @@ export function SessionRunner({
     revealedAt.current = null;
     if (index + 1 >= plan.items.length) {
       await finish();
+      return;
+    }
+    if (mode === "mock_exam" && index + 1 >= partEnd()) {
+      startBreak();
       return;
     }
     setIndex(index + 1);
@@ -483,12 +569,53 @@ export function SessionRunner({
         <ul className="mt-4 space-y-1 text-sm text-muted" role="list">
           <li>{plan.items.length} preguntas</li>
           {plan.timeLimitSeconds !== null && <li>Tiempo: {formatClock(plan.timeLimitSeconds)}</li>}
+          {plan.mockParts && plan.mockParts.length > 1 && (
+            <li>
+              {plan.mockParts.length} sesiones (
+              {plan.mockParts.map((p) => `${p.end - p.start} preguntas en ${formatClock(p.timeLimitSeconds)}`).join(" y ")}
+              ) con una pausa controlada de {Math.round((plan.breakSeconds ?? 0) / 60)} minutos
+            </li>
+          )}
           <li>
             Pruebas:{" "}
             {[...new Set(plan.items.map((q) => q.subject))].map((s) => SUBJECT_NAMES[s]).join(", ") || "ninguna"}
           </li>
         </ul>
         {plan.note && <p className="mt-4 rounded-lg bg-warn-bg p-3 text-sm text-warn">{plan.note}</p>}
+        {mode === "mock_exam" && (
+          <section className="mt-5" aria-labelledby="resistencia">
+            <h2 id="resistencia" className="font-semibold">
+              Resistencia progresiva
+            </h2>
+            <p className="mt-1 text-sm text-muted">Sube de nivel cuando completes el anterior respondiendo al menos la mitad.</p>
+            <ul className="mt-2 space-y-2" role="list">
+              {MOCK_LEVELS.map((l) => {
+                const t = LEVEL_TEXT[l.level];
+                const current = mockLevelForScale(mockScale ?? 1).level === l.level;
+                const done = mockLevels.includes(l.level);
+                const suggested = nextMockLevel(mockLevels) === l.level && !done;
+                return (
+                  <li key={l.level}>
+                    <Link
+                      href={`${studyPathFor(homeHref)}?modo=simulacro&escala=${t.slug}`}
+                      aria-current={current ? "true" : undefined}
+                      className={`block rounded-lg border p-3 text-sm transition-colors hover:border-primary ${
+                        current ? "border-primary bg-surface-2" : "border-border"
+                      }`}
+                    >
+                      <span className="font-semibold">
+                        {done ? "✓ " : ""}
+                        {t.title}
+                      </span>
+                      {suggested && <span className="ml-2 text-xs font-semibold text-ok">Sugerido</span>}
+                      <span className="block text-muted">{t.text}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
         {reviewSet && plan.items.length === 0 && (
           <p className="mt-4 rounded-lg bg-surface-2 p-3 text-sm">{REVIEW_INFO[reviewSet].empty}</p>
         )}
@@ -504,6 +631,32 @@ export function SessionRunner({
     );
   }
 
+  if (phase.name === "break" && plan) {
+    const left = Math.max(0, (phase.until - clock) / 1000);
+    const done = plan.mockParts?.[part];
+    const answeredInPart = done
+      ? answers.slice(-(done.end - done.start)).filter((a) => a.selected !== null).length
+      : 0;
+    return (
+      <div className="card text-center">
+        <h1 className="text-2xl font-bold">Pausa controlada</h1>
+        <p className="mt-2">
+          Terminaste la sesión {part + 1}: respondiste {answeredInPart} de {done ? done.end - done.start : 0}.
+        </p>
+        <p className="mt-4 font-mono text-4xl" aria-live="polite">
+          {formatClock(left)}
+        </p>
+        <p className="mt-4 text-sm leading-relaxed text-muted">
+          Toma agua, estírate y mira lejos de la pantalla. Como en el examen, no puedes revisar tus respuestas hasta el
+          final. Cuando acabe la pausa empieza la sesión {part + 2}.
+        </p>
+        <button type="button" className="btn-primary mt-5" onClick={() => startPart(part + 1)}>
+          Empezar la sesión {part + 2} ahora
+        </button>
+      </div>
+    );
+  }
+
   if (phase.name === "finished") {
     const correct = answers.filter((a) => a.correct).length;
     return (
@@ -513,6 +666,12 @@ export function SessionRunner({
           <p className="mt-2">
             Acertaste <strong>{correct}</strong> de {answers.length}.
           </p>
+          {habit && habit.current > 0 && (
+            <p className="mt-2 font-semibold text-ok">
+              Racha de constancia: {habit.current} {habit.current === 1 ? "día" : "días"}
+              {habit.doneToday ? " (hoy cumplido)" : ""}
+            </p>
+          )}
           {syncNote && <p className="mt-2 text-sm text-muted">{syncNote}</p>}
         </div>
         <ScoreSummary
@@ -567,7 +726,10 @@ export function SessionRunner({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3 text-sm">
-        <span className="font-semibold">{info.title}</span>
+        <span className="font-semibold">
+          {info.title}
+          {plan.mockParts && plan.mockParts.length > 1 ? ` · sesión ${part + 1} de ${plan.mockParts.length}` : ""}
+        </span>
         <button
           type="button"
           onClick={onToggleMark}
@@ -655,7 +817,7 @@ export function SessionRunner({
             {selected ? "Siguiente" : "Omitir"}
           </button>
           <button type="button" className="btn-secondary" onClick={() => void closeMock()}>
-            Terminar simulacro
+            {partEnd() < plan.items.length ? `Terminar la sesión ${part + 1}` : "Terminar simulacro"}
           </button>
         </div>
       )}

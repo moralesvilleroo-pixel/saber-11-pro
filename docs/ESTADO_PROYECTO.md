@@ -47,8 +47,20 @@ Osman pidió 13 mejoras de UX, FSRS-6 y simulacros; se entregan en PR pequeños 
   (la menor primero) y completa con preguntas nuevas de las evidencias con más ganancia; 15 preguntas,
   intercalando pruebas. Se guarda como sesión diaria.
 
+### Hecho (grupo 5)
+- Resistencia progresiva (`session/endurance.ts`): nivel 1 = un cuarto en una sesión (`escala=cuarto`), nivel 2 =
+  la mitad en dos sesiones con pausa de 5 min (`escala=media`), nivel 3 = completo en dos sesiones con pausa de
+  15 min (`escala=completo` o sin escala). `splitMockExam` reparte preguntas y tiempo. Cada sesión tiene su
+  cronómetro; entre ambas hay una pausa controlada (cuenta regresiva, sin ver respuestas; al terminar arranca la
+  segunda). El intro del simulacro muestra la escalera y sugiere el siguiente nivel; un nivel cuenta como hecho
+  si se respondió al menos la mitad (guardado por cuenta en este dispositivo, `s11-simulacros-*`).
+- Racha por constancia: un día cuenta si hubo al menos 10 respuestas de sesión diaria (derivado de los intentos,
+  que sí se sincronizan) o si al cerrar una sesión diaria no quedó ningún repaso vencido (`s11-ciclos-*`). Si hoy
+  aún no se cumple, la racha sigue viva con lo de ayer. Tarjeta en /inicio, /demo y la app sin conexión, y línea
+  en el resumen de la sesión diaria.
+
 ### Siguiente
-- Grupo 5: simulacro en dos sesiones con pausas y rachas por consistencia.
+- Las 13 mejoras están entregadas. Pendiente del usuario: secretos del keystore Android y cuenta de Play Console.
 
 ## Arreglo: "Invalid supabaseUrl" en producción (2026-11-28)
 

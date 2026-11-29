@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { DemoRepository } from "@/lib/study/demoRepository";
 import { EVIDENCE_NAMES, EVIDENCES_PER_SUBJECT } from "@/lib/study/evidenceNames";
 import type { AttemptRecord } from "@/lib/study/types";
+import { HabitStreak } from "./HabitStreak";
 import { SUBJECT_NAMES } from "./QuestionCard";
 
 const SHOWN = 5;
@@ -69,7 +70,7 @@ export function EvidenceInsights({ attempts, rescueHref }: { attempts: readonly 
   );
 }
 
-/** Versión para la demo y la app sin conexión: lee el progreso guardado en este dispositivo. */
+/** Versión para la demo y la app sin conexión: racha y evidencias con el progreso de este dispositivo. */
 export function DemoEvidenceInsights({ rescueHref }: { rescueHref: string }) {
   const [attempts, setAttempts] = useState<AttemptRecord[]>([]);
   useEffect(() => {
@@ -81,5 +82,10 @@ export function DemoEvidenceInsights({ rescueHref }: { rescueHref: string }) {
       cancelled = true;
     };
   }, []);
-  return <EvidenceInsights attempts={attempts} rescueHref={rescueHref} />;
+  return (
+    <>
+      <HabitStreak attempts={attempts} scope="demo" />
+      <EvidenceInsights attempts={attempts} rescueHref={rescueHref} />
+    </>
+  );
 }

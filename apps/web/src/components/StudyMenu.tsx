@@ -24,7 +24,7 @@ const ITEMS = [
   {
     slug: "simulacro",
     title: "Simulacro",
-    text: "Con cronómetro y sin retroalimentación hasta el final, como el día del examen.",
+    text: "Con cronómetro y por niveles: de un cuarto del examen al examen completo en dos sesiones con pausa.",
   },
 ] as const;
 
