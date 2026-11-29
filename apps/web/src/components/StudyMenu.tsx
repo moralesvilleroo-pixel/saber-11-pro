@@ -2,6 +2,11 @@ import Link from "next/link";
 
 const ITEMS = [
   {
+    slug: "relampago",
+    title: "Diagnóstico relámpago",
+    text: "5 preguntas, una por prueba: tu mapa de brechas y un primer estimado del Puntaje Global.",
+  },
+  {
     slug: "diaria",
     title: "Sesión diaria",
     text: "Repasos que estás por olvidar, práctica intercalada de tus puntos débiles y refuerzo de errores.",
@@ -20,7 +25,7 @@ const ITEMS = [
 
 export function StudyMenu({ basePath }: { basePath: string }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-3" role="list">
+    <ul className="grid gap-3 sm:grid-cols-2" role="list">
       {ITEMS.map((i) => (
         <li key={i.slug}>
           <Link

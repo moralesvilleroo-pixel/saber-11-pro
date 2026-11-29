@@ -29,7 +29,10 @@ export default function Home() {
           competencias y evidencias que evalúa el Icfes.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/registro" className="btn-primary">
+          <Link href="/demo/estudiar?modo=relampago" className="btn-primary">
+            Diagnóstico relámpago: 5 preguntas
+          </Link>
+          <Link href="/registro" className="btn-secondary">
             Crear cuenta gratis
           </Link>
           <Link href="/demo" className="btn-secondary">

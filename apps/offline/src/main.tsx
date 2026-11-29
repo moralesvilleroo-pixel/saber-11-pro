@@ -4,7 +4,7 @@ import { ResetDemoButton } from "@/components/ResetDemoButton";
 import { SessionRunner } from "@/components/SessionRunner";
 import { StudyMenu } from "@/components/StudyMenu";
 import { ThemePicker } from "@/components/ThemePicker";
-import { mockScaleFromParam, modeFromSlug } from "@/lib/study/modes";
+import { isQuickSlug, mockScaleFromParam, modeFromSlug } from "@/lib/study/modes";
 import { fullBank } from "./bank";
 import "./styles.css";
 
@@ -64,8 +64,9 @@ function Study({ params }: { params: URLSearchParams }) {
   const scale = mockScaleFromParam(params.get("escala") ?? undefined);
   return (
     <SessionRunner
-      key={`${mode}-${scale ?? ""}`}
+      key={`${mode}-${scale ?? ""}-${params.get("modo") ?? ""}`}
       mode={mode}
+      quick={isQuickSlug(params.get("modo") ?? undefined)}
       source={{ kind: "demo", bank: fullBank() }}
       profile={{ displayName: null, dailyStudyMinutes: 15, targetExamDate: null, targetGlobalScore: null }}
       {...(scale ? { mockScale: scale } : {})}
@@ -78,7 +79,7 @@ function App() {
   const { path, params } = useRoute();
   return (
     <>
-      <header className="border-b border-border bg-surface pt-[env(safe-area-inset-top)]">
+      <header className="site-chrome border-b border-border bg-surface pt-[env(safe-area-inset-top)]">
         <nav className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
           <a href="#/" className="text-lg font-bold text-primary">
             Saber11 Pro
@@ -89,7 +90,7 @@ function App() {
       <main id="contenido" className="mx-auto max-w-3xl px-4 py-6">
         {path === "/estudiar" ? <Study params={params} /> : <Home />}
       </main>
-      <footer className="mx-auto max-w-3xl px-4 pb-8 pt-4 text-sm text-muted">
+      <footer className="site-chrome mx-auto max-w-3xl px-4 pb-8 pt-4 text-sm text-muted">
         Proyecto educativo sin ánimo de lucro. Las preguntas son originales y no provienen de cuadernillos del Icfes. No
         está afiliado al Icfes.
       </footer>

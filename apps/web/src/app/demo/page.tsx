@@ -13,8 +13,8 @@ export default function DemoPage() {
       <section>
         <h1 className="text-2xl font-bold">Prueba Saber11 Pro sin cuenta</h1>
         <p className="mt-2 leading-relaxed">
-          La demo usa {total} preguntas originales de Lectura Crítica y Matemáticas. Tus respuestas se guardan solo en
-          este navegador: no se envía nada a ningún servidor.
+          La demo usa {total} preguntas originales de las cinco pruebas. Tus respuestas se guardan solo en este
+          navegador: no se envía nada a ningún servidor. Empieza por el diagnóstico relámpago.
         </p>
       </section>
       <StudyMenu basePath="/demo/estudiar" />

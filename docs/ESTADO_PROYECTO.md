@@ -2,6 +2,26 @@
 
 Registro vivo. Actualizar al cierre de cada Pull Request.
 
+## Mejoras de estudio, grupo 1 (2026-11-28)
+
+Osman pidió 13 mejoras de UX, FSRS-6 y simulacros; se entregan en PR pequeños por grupos.
+
+### Hecho
+- **Diagnóstico relámpago** (`?modo=relampago`): 5 preguntas, una por prueba, con b ≈ 0
+  (`buildQuickDiagnostic` en core). Al final muestra el mapa de brechas, el estimado de PG y una invitación a
+  crear cuenta o hacer el diagnóstico completo. Es el botón principal de la portada y el primero del menú.
+  Se guarda como sesión `diagnostic` (sin cambios de esquema).
+- **Modo enfocado**: mientras se responde, `html[data-focus=on]` oculta la barra superior y el pie (`.site-chrome`),
+  en la web y en las apps.
+- **Atajos de teclado**: A–D o 1–4 eligen opción; tras la respuesta, 1–4 califican en la sesión diaria; Enter o →
+  avanzan (con la calificación sugerida en la diaria). Se ignoran en campos de texto y con modificadores.
+
+### Siguiente
+- Grupo 2: bandeja de marcadas y errores recientes; medidor de confianza (Seguro/Dudo/Adiviné) conectado a FSRS-6.
+- Grupo 3: ritmo por pregunta, precisión vs. velocidad, revisión filtrable post-simulacro.
+- Grupo 4: etiquetas de error en distractores, evolución por evidencia, sesión de rescate.
+- Grupo 5: simulacro en dos sesiones con pausas y rachas por consistencia.
+
 ## Arreglo: "Invalid supabaseUrl" en producción (2026-11-28)
 
 ### Hecho

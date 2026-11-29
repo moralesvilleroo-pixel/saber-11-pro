@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { SessionRunner } from "@/components/SessionRunner";
 import { demoBank } from "@/lib/study/demoBank";
-import { mockScaleFromParam, modeFromSlug } from "@/lib/study/modes";
+import { isQuickSlug, mockScaleFromParam, modeFromSlug } from "@/lib/study/modes";
 
 export const metadata: Metadata = { title: "Estudiar (demo)" };
 
@@ -17,8 +17,9 @@ export default async function DemoStudyPage({
   const scale = mockScaleFromParam(params.escala);
   return (
     <SessionRunner
-      key={mode}
+      key={`${mode}-${isQuickSlug(params.modo) ? "q" : ""}`}
       mode={mode}
+      quick={isQuickSlug(params.modo)}
       source={{ kind: "demo", bank: demoBank() }}
       profile={{ displayName: null, dailyStudyMinutes: 15, targetExamDate: null, targetGlobalScore: null }}
       {...(scale ? { mockScale: scale } : {})}
